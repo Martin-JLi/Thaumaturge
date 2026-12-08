@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -55,16 +56,16 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.EventPriority;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingDropsEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.player.AttackEntityEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.player.PlayerEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.player.PlayerInteractEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.BlockDropsEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.block.BreakBlockEvent;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = TTIds.MODID)
@@ -102,9 +103,9 @@ public final class InfusionEnchantmentEvents {
     private static final Map<Direction.Axis, List<Vec3i>> PLANE_STEPS = planeSteps();
     private static final ThreadLocal<Boolean> EXPANDING = ThreadLocal.withInitial(() -> false);
     private static final List<NuggetChance> NUGGET_CHANCES = Stream
-            .of(new NuggetChance(state -> state.is(BlockTags.DIAMOND_ORES), 0.05), new NuggetChance(state -> state.is(BlockTags.EMERALD_ORES), 0.075),
-                    new NuggetChance(state -> state.is(BlockTags.LAPIS_ORES), 0.01), new NuggetChance(state -> state.is(BlockTags.COAL_ORES), 0.001),
-                    new NuggetChance(state -> state.is(BlockTags.REDSTONE_ORES), 0.01), new NuggetChance(state -> state.is(TTBlocks.ORE_QUARTZ), 0.05),
+            .of(new NuggetChance(state -> state.is(BlockItemTags.DIAMOND_ORES.block()), 0.05), new NuggetChance(state -> state.is(BlockItemTags.EMERALD_ORES.block()), 0.075),
+                    new NuggetChance(state -> state.is(BlockItemTags.LAPIS_ORES.block()), 0.01), new NuggetChance(state -> state.is(BlockItemTags.COAL_ORES.block()), 0.001),
+                    new NuggetChance(state -> state.is(BlockItemTags.REDSTONE_ORES.block()), 0.01), new NuggetChance(state -> state.is(TTBlocks.ORE_QUARTZ), 0.05),
                     new NuggetChance(state -> state.is(Tags.Blocks.ORES_QUARTZ), 0.01), new NuggetChance(state -> state.is(TTBlockTags.ORES_AMBER), 0.05))
             .sorted(Comparator.comparingDouble(NuggetChance::chance).reversed()).toList();
 

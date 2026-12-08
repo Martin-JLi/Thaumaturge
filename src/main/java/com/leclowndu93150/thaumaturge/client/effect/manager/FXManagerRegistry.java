@@ -1,16 +1,15 @@
 package com.leclowndu93150.thaumaturge.client.effect.manager;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import java.util.List;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.tick.LevelTickEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class FXManagerRegistry {
@@ -32,15 +31,14 @@ public final class FXManagerRegistry {
             m.tickAll(cl);
     }
 
-    @SubscribeEvent
-    public static void onRender(RenderLevelStageEvent.AfterWeather event) {
+    /** Submits every manager's live effects; called from {@code WorldRenderHooks} during level submit collection. */
+    public static void submit(LevelRenderContext context) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null)
             return;
-        Camera camera = mc.gameRenderer.getMainCamera();
-        PoseStack poseStack = event.getPoseStack();
+        Camera camera = mc.gameRenderer.mainCamera();
         float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         for (AbstractFXManager<?> m : MANAGERS)
-            m.renderAll(poseStack, camera, partialTick);
+            m.renderAll(context.submitNodeCollector(), camera, partialTick);
     }
 }

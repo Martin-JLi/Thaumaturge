@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.content.spell.SpellText;
 import com.leclowndu93150.thaumaturge.content.spell.engine.SpellEngine;
@@ -57,7 +58,7 @@ public final class SpellCasting {
         }
         if (level instanceof ServerLevel && cast(player, wand, focus, spell, summary, 1.0F, 1.0F)) {
             startCooldown(player, wand, summary.cooldown());
-            player.swing(hand);
+            EntityActions.swing(player, hand);
         }
         return InteractionResult.SUCCESS;
     }

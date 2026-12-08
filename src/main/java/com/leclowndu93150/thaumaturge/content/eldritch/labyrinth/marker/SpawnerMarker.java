@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 public record SpawnerMarker(EntityType<?> entity) implements LabyrinthMarker {
     public static final MapCodec<SpawnerMarker> CODEC = BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("entity").xmap(SpawnerMarker::new, SpawnerMarker::entity);
@@ -27,6 +28,6 @@ public record SpawnerMarker(EntityType<?> entity) implements LabyrinthMarker {
 
     @Override
     public void stamp(MarkerStampContext context, BlockPos pos) {
-        context.placeEntity(pos, Blocks.SPAWNER.defaultBlockState(), BlockEntityType.MOB_SPAWNER).ifPresent(spawner -> spawner.setEntityId(entity, context.random()));
+        context.placeEntity(pos, Blocks.SPAWNER.defaultBlockState(), BlockEntityTypes.MOB_SPAWNER).ifPresent(spawner -> spawner.setEntityId(entity, context.random()));
     }
 }

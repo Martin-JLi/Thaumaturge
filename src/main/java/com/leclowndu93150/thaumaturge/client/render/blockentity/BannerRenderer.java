@@ -116,8 +116,8 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
 
     private static void orient(BannerRenderState state, PoseStack poseStack) {
         poseStack.translate(POSE_X, POSE_Y, POSE_X);
-        poseStack.mulPose(Axis.XP.rotationDegrees(HALF_TURN));
-        poseStack.mulPose(Axis.YP.rotationDegrees(HALF_TURN + state.yawDegrees));
+        poseStack.rotate(Axis.XP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.YP.rotationDegrees(HALF_TURN + state.yawDegrees));
         if (state.onWall) {
             poseStack.translate(0.0F, WALL_OFFSET_Y, WALL_OFFSET_Z);
         }
@@ -126,9 +126,13 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
     private void submitBody(BannerRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
         RenderType layer = RenderTypes.entityCutout(state.color == UNDYED ? CULTIST_TEXTURE : BLANK_TEXTURE);
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(HALF_TURN));
-        collector.submitModel(frame, state, poseStack, layer, state.lightCoords, OverlayTexture.NO_OVERLAY, UNTINTED, null, OUTLINE_NONE, state.breakProgress);
-        collector.submitModel(cloth, state, poseStack, layer, state.lightCoords, OverlayTexture.NO_OVERLAY, state.color, null, OUTLINE_NONE, state.breakProgress);
+        poseStack.rotate(Axis.YP.rotationDegrees(HALF_TURN));
+        collector.submitModel(frame, state, poseStack, layer, state.lightCoords, OverlayTexture.NO_OVERLAY, UNTINTED, null, OUTLINE_NONE);
+        collector.submitModel(cloth, state, poseStack, layer, state.lightCoords, OverlayTexture.NO_OVERLAY, state.color, null, OUTLINE_NONE);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(frame, state, poseStack, layer, state.lightCoords, OverlayTexture.NO_OVERLAY, UNTINTED, state.breakProgress);
+            collector.order(1).submitCrumblingOverlay(cloth, state, poseStack, layer, state.lightCoords, OverlayTexture.NO_OVERLAY, state.color, state.breakProgress);
+        }
         poseStack.popPose();
     }
 
@@ -153,7 +157,7 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
         int light = state.lightCoords;
         RenderType layer = RenderTypes.entityTranslucent(texture);
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.YP.rotationDegrees(HALF_TURN));
         for (int segment = 0; segment < EMBLEM_SEGMENTS; segment++) {
             int part = segment;
             poseStack.pushPose();

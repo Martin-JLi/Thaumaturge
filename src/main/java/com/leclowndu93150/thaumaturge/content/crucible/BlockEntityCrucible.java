@@ -33,11 +33,11 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.NeoForge;
+import com.leclowndu93150.thaumaturge.platform.neoforge.fluids.FluidStack;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.fluid.FluidResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.fluid.FluidStacksResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 
 public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements ReadOnlyAspectContainer {

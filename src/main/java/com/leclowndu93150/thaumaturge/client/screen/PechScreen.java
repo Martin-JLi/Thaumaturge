@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.screen.widget.TTGauge;
 import com.leclowndu93150.thaumaturge.content.pech.MenuPech;
@@ -16,7 +17,7 @@ public class PechScreen extends AbstractTTContainerScreen<MenuPech> {
     private static final int SHEET_SIZE = 256;
     private static final int IMAGE_WIDTH = 175;
     private static final int IMAGE_HEIGHT = 232;
-    private static final int LEFT_BUTTON = 0;
+    private static final int LEFT_BUTTON = InputConstants.MOUSE_BUTTON_LEFT;
 
     private static final int TRADE_X = 67;
     private static final int TRADE_Y = 24;

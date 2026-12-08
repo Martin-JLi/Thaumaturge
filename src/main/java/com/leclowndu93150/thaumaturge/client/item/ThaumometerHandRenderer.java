@@ -20,10 +20,10 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RenderHandEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class ThaumometerHandRenderer {
@@ -95,16 +95,16 @@ public final class ThaumometerHandRenderer {
         float yaw = Mth.lerp(partial, player.yRotO, player.getYRot());
         float xBob = Mth.lerp(partial, player.xBobO, player.xBob);
         float yBob = Mth.lerp(partial, player.yBobO, player.yBob);
-        poseStack.mulPose(Axis.XP.rotationDegrees((pitch - xBob) * DRIFT_FACTOR));
-        poseStack.mulPose(Axis.YP.rotationDegrees((yaw - yBob) * DRIFT_FACTOR));
+        poseStack.rotate(Axis.XP.rotationDegrees((pitch - xBob) * DRIFT_FACTOR));
+        poseStack.rotate(Axis.YP.rotationDegrees((yaw - yBob) * DRIFT_FACTOR));
         if (!player.isInvisible()) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
+            poseStack.rotate(Axis.YP.rotationDegrees(90.0F));
             renderMapHand(mc, player, poseStack, collector, light, HumanoidArm.RIGHT);
             renderMapHand(mc, player, poseStack, collector, light, HumanoidArm.LEFT);
             poseStack.popPose();
         }
-        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.sin(sqrtSwing * (float) Math.PI) * 20.0F * SWING_SCALE));
+        poseStack.rotate(Axis.XP.rotationDegrees(Mth.sin(sqrtSwing * (float) Math.PI) * 20.0F * SWING_SCALE));
         renderLens(mc, player, event.getItemStack(), poseStack, collector, light);
         poseStack.popPose();
     }
@@ -121,8 +121,8 @@ public final class ThaumometerHandRenderer {
         poseStack.translate(invert * ONE_HAND_SHIFT, -ONE_HAND_SHIFT, 0.0F);
         if (!player.isInvisible()) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.ZP.rotationDegrees(invert * ONE_HAND_ARM_ROLL));
-            ((ItemInHandRendererInvoker) mc.gameRenderer.itemInHandRenderer).thaumaturge$renderPlayerArm(poseStack, collector, light, equip, swing, arm);
+            poseStack.rotate(Axis.ZP.rotationDegrees(invert * ONE_HAND_ARM_ROLL));
+            ((ItemInHandRendererInvoker) mc.gameRenderer.firstPersonHandsAndItemsRenderer).thaumaturge$renderPlayerArm(poseStack, collector, light, equip, swing, arm, event.getPlayerState());
             poseStack.popPose();
         }
         float sqrtSwing = Mth.sqrt(swing);
@@ -130,8 +130,8 @@ public final class ThaumometerHandRenderer {
         poseStack.translate(invert * ONE_HAND_X, ONE_HAND_Y + equip * ONE_HAND_EQUIP_DIP, ONE_HAND_Z);
         poseStack.translate(invert * ONE_HAND_SWING_X * xSwing, ONE_HAND_SWING_Y * Mth.sin(sqrtSwing * (float) (Math.PI * 2)) - ONE_HAND_SWING_DROP * xSwing,
                 ONE_HAND_SWING_Z * Mth.sin(swing * (float) Math.PI));
-        poseStack.mulPose(Axis.XP.rotationDegrees(xSwing * ONE_HAND_SWING_PITCH));
-        poseStack.mulPose(Axis.YP.rotationDegrees(invert * xSwing * ONE_HAND_SWING_YAW));
+        poseStack.rotate(Axis.XP.rotationDegrees(xSwing * ONE_HAND_SWING_PITCH));
+        poseStack.rotate(Axis.YP.rotationDegrees(invert * xSwing * ONE_HAND_SWING_YAW));
         poseStack.scale(ONE_HAND_SCALE, ONE_HAND_SCALE, ONE_HAND_SCALE);
         renderLens(mc, player, event.getItemStack(), poseStack, collector, light);
         poseStack.popPose();
@@ -154,9 +154,9 @@ public final class ThaumometerHandRenderer {
         AvatarRenderer<AbstractClientPlayer> renderer = mc.getEntityRenderDispatcher().getPlayerRenderer(player);
         poseStack.pushPose();
         float invert = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
-        poseStack.mulPose(Axis.YP.rotationDegrees(HAND_YAW));
-        poseStack.mulPose(Axis.XP.rotationDegrees(HAND_PITCH));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(invert * HAND_ROLL));
+        poseStack.rotate(Axis.YP.rotationDegrees(HAND_YAW));
+        poseStack.rotate(Axis.XP.rotationDegrees(HAND_PITCH));
+        poseStack.rotate(Axis.ZP.rotationDegrees(invert * HAND_ROLL));
         poseStack.translate(invert * HAND_X, HAND_Y, HAND_Z);
         Identifier skinTexture = player.getSkin().body().texturePath();
         if (arm == HumanoidArm.RIGHT) {

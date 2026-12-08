@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.world.tree;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -18,18 +17,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 public final class BlockWideTrunkLog extends RotatedPillarBlock {
-    public static final MapCodec<BlockWideTrunkLog> CODEC = simpleCodec(BlockWideTrunkLog::new);
     private static final int REFRESH_RADIUS = 2;
     private static final int REFRESH_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     public BlockWideTrunkLog(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(TrunkQuadrant.PROPERTY, TrunkQuadrant.SINGLE));
-    }
-
-    @Override
-    public MapCodec<BlockWideTrunkLog> codec() {
-        return CODEC;
     }
 
     @Override

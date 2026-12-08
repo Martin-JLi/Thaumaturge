@@ -1,13 +1,14 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:fog.glsl>
-#moj_import <minecraft:globals.glsl>
+#include <minecraft:fog.glsl>
+#include <minecraft:globals.glsl>
 
-in vec3 viewRay;
-in float sphericalVertexDistance;
-in float cylindricalVertexDistance;
+layout(location = 0) in vec3 viewRay;
+layout(location = 1) in float sphericalVertexDistance;
+layout(location = 2) in float cylindricalVertexDistance;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 const float TAU = 6.28318530718;
 const int STAR_LAYERS = 6;

@@ -9,7 +9,7 @@ import net.minecraft.core.ClientAsset;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerSkin;
-import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.renderstate.AvatarRenderStateModifier;
 
 public final class DonatorCapeModifier extends AvatarRenderStateModifier {
     private static final ClientAsset.ResourceTexture CAPE = new ClientAsset.ResourceTexture(TTIds.rl("entity/thaumaturge_cape"));

@@ -9,10 +9,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.fml.event.lifecycle.FMLCommonSetupEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = TTIds.MODID)

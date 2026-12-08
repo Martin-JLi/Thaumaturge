@@ -15,11 +15,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.item.ItemExpireEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.EntityJoinLevelEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.item.ItemExpireEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class BathSaltsEvents {
@@ -46,7 +46,7 @@ public final class BathSaltsEvents {
     public static void onEntityJoin(EntityJoinLevelEvent event) {
         ItemEntity salts = saltsOrNull(event.getEntity());
         if (salts != null) {
-            salts.lifespan = LIFESPAN_TICKS;
+            salts.setLifespan(LIFESPAN_TICKS);
         }
     }
 

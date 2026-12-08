@@ -15,10 +15,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RenderHandEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class WandHandRenderer {
@@ -77,12 +77,12 @@ public final class WandHandRenderer {
 
     private static void applyCarryPose(PoseStack poseStack, float mirror, float equip, float swing) {
         poseStack.translate(mirror * 0.7F * BASE_SCALE, -0.65F * BASE_SCALE - equip * 0.6F, -0.9F * BASE_SCALE);
-        poseStack.mulPose(Axis.YP.rotationDegrees(mirror * 45.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(mirror * 45.0F));
         float snap = Mth.sin(swing * swing * Mth.PI);
         float arc = Mth.sin(Mth.sqrt(swing) * Mth.PI);
-        poseStack.mulPose(Axis.YP.rotationDegrees(mirror * -snap * 20.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(mirror * -arc * 20.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-arc * 80.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(mirror * -snap * 20.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(mirror * -arc * 20.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(-arc * 80.0F));
         poseStack.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
     }
 
@@ -90,21 +90,21 @@ public final class WandHandRenderer {
         float drawTicks = Math.max(0.0F, useTicks - 1.0F);
         float draw = drawTicks / 20.0F;
         draw = Math.min(1.0F, (draw * draw + draw * 2.0F) / 3.0F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(mirror * -18.0F));
-        poseStack.mulPose(Axis.YP.rotationDegrees(mirror * -12.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-8.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(mirror * -18.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(mirror * -12.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(-8.0F));
         poseStack.translate(mirror * -0.9F, 0.2F, 0.0F);
         if (draw > 0.1F) {
             poseStack.translate(0.0F, Mth.sin((drawTicks - 0.1F) * 1.3F) * 0.01F * (draw - 0.1F), 0.0F);
         }
         poseStack.translate(0.0F, 0.0F, draw * 0.1F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(mirror * -335.0F));
-        poseStack.mulPose(Axis.YP.rotationDegrees(mirror * -50.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(mirror * -335.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(mirror * -50.0F));
         poseStack.translate(0.0F, 0.5F, 0.0F);
         poseStack.scale(1.0F, 1.0F, 1.0F + draw * 0.2F);
         poseStack.translate(0.0F, -0.5F, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(mirror * 50.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(mirror * 335.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(mirror * 50.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(mirror * 335.0F));
     }
 
     private static void applyModelBasis(PoseStack poseStack, float mirror, boolean staff) {
@@ -114,17 +114,17 @@ public final class WandHandRenderer {
         }
         poseStack.translate(mirror * 0.5F, 1.5F, 0.5F);
         poseStack.scale(1.0F, 1.1F, 1.0F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(180.0F));
     }
 
     private static void applyUseWave(PoseStack poseStack, float mirror, float useTicks) {
         float tilt = Math.min(useTicks, USE_TILT_MAX_TICKS);
         poseStack.translate(0.0F, 1.0F, 0.0F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(10.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(mirror * 10.0F));
-        poseStack.mulPose(Axis.XN.rotationDegrees(USE_TILT_DEGREES * (tilt / USE_TILT_MAX_TICKS)));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(mirror * Mth.sin(useTicks / WAVE_ROLL_PERIOD) * WAVE_DEGREES));
-        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.sin(useTicks / WAVE_PITCH_PERIOD) * WAVE_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(10.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(mirror * 10.0F));
+        poseStack.rotate(Axis.XN.rotationDegrees(USE_TILT_DEGREES * (tilt / USE_TILT_MAX_TICKS)));
+        poseStack.rotate(Axis.ZP.rotationDegrees(mirror * Mth.sin(useTicks / WAVE_ROLL_PERIOD) * WAVE_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(Mth.sin(useTicks / WAVE_PITCH_PERIOD) * WAVE_DEGREES));
         poseStack.translate(0.0F, -1.0F, 0.0F);
     }
 }

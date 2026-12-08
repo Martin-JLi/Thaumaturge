@@ -7,7 +7,6 @@ import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSporeSwarm
 import com.leclowndu93150.thaumaturge.content.taint.flux.BlockFluxGoo;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Arrays;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
@@ -24,8 +23,6 @@ import net.minecraft.world.phys.AABB;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
 
 public final class BlockTaintCrust extends AbstractTaintBlock {
-    public static final MapCodec<BlockTaintCrust> CODEC = simpleCodec(BlockTaintCrust::new);
-
     private static final int BIOME_DECAY_ONE_IN = 20;
     private static final int CREEP_DEPTH = 3;
     private static final int SWARMER_ONE_IN = 200;
@@ -37,11 +34,6 @@ public final class BlockTaintCrust extends AbstractTaintBlock {
 
     public BlockTaintCrust(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<BlockTaintCrust> codec() {
-        return CODEC;
     }
 
     @Override

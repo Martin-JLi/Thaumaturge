@@ -10,14 +10,15 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.BlockTagsProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredBlock;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
 
 public final class TTBlockTagsProvider extends BlockTagsProvider {
     public TTBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -45,7 +46,7 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(TTBlockTags.ARCANE_WORKBENCH_CHARGER_HOSTS).add(TTBlocks.ARCANE_WORKBENCH.get()).add(TTBlocks.FOCAL_MANIPULATOR.get());
         tag(TTBlockTags.PHYSICAL_FLUX).add(TTBlocks.FLUX_GOO.get()).add(TTBlocks.FLUX_GAS.get());
         tag(TTBlockTags.FLUX_SCRUBBABLE).addTag(TTBlockTags.PHYSICAL_FLUX);
-        tag(TTBlockTags.CANDLES).addAll(TTBlocks.CANDLES.values().stream().map(DeferredHolder::get));
+        tag(TTBlockTags.CANDLES).addAll(TTBlocks.CANDLES.values().stream().map(DeferredHolder::getKey));
         tag(TTBlockTags.RESEARCH_BONUS_ORDO).addTag(TTBlockTags.CANDLES).addTag(BlockTags.BUTTONS).addTag(BlockTags.RAILS).addTag(BlockTags.FLOWER_POTS)
                 .add(Blocks.TORCH, Blocks.WALL_TORCH, Blocks.SOUL_TORCH, Blocks.SOUL_WALL_TORCH, Blocks.COPPER_TORCH, Blocks.COPPER_WALL_TORCH, Blocks.REDSTONE_TORCH, Blocks.REDSTONE_WALL_TORCH)
                 .add(Blocks.REDSTONE_WIRE, Blocks.LEVER, Blocks.REPEATER, Blocks.COMPARATOR, Blocks.LADDER, Blocks.TRIPWIRE, Blocks.TRIPWIRE_HOOK)
@@ -166,7 +167,7 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.LOGS).add(TTBlocks.TAINT_LOG.get());
 
-        tag(BlockTags.LOGS_THAT_BURN).addTag(TTBlockTags.GREATWOOD_LOGS).addTag(TTBlockTags.SILVERWOOD_LOGS);
+        tag(BlockItemTags.LOGS_THAT_BURN.block()).addTag(TTBlockTags.GREATWOOD_LOGS).addTag(TTBlockTags.SILVERWOOD_LOGS);
 
         tag(BlockTags.LEAVES).add(TTBlocks.LEAVES_GREATWOOD.get()).add(TTBlocks.LEAVES_SILVERWOOD.get());
 
@@ -180,7 +181,7 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_HOE).add(TTBlocks.LEAVES_GREATWOOD.get()).add(TTBlocks.LEAVES_SILVERWOOD.get());
 
         tag(TTBlockTags.CRUCIBLE_HEAT_SOURCES).add(Blocks.LAVA).add(Blocks.FIRE).add(Blocks.CAMPFIRE).add(Blocks.SOUL_FIRE).add(Blocks.SOUL_CAMPFIRE).add(Blocks.MAGMA_BLOCK)
-                .addAll(TTBlocks.NITORS.values().stream().map(DeferredHolder::get));
+                .addAll(TTBlocks.NITORS.values().stream().map(DeferredHolder::getKey));
 
         tag(TTBlockTags.SCAN_CLAY).add(Blocks.CLAY).addTag(BlockTags.TERRACOTTA);
 

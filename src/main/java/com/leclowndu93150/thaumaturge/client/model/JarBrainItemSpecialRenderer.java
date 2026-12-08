@@ -44,7 +44,7 @@ public final class JarBrainItemSpecialRenderer implements NoDataSpecialModelRend
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
         poseStack.pushPose();
         poseStack.translate(CENTER, FRAME_Y, CENTER);
-        poseStack.mulPose(Axis.XP.rotationDegrees(FLIP_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(FLIP_DEGREES));
         submitBrain(poseStack, collector, lightCoords);
         submitBrine(poseStack, collector, lightCoords);
         poseStack.popPose();
@@ -53,7 +53,7 @@ public final class JarBrainItemSpecialRenderer implements NoDataSpecialModelRend
     private void submitBrain(PoseStack poseStack, SubmitNodeCollector collector, int light) {
         poseStack.pushPose();
         poseStack.translate(0.0F, BRAIN_Y, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(BRAIN_YAW_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(BRAIN_YAW_DEGREES));
         poseStack.scale(BRAIN_SCALE, BRAIN_SCALE, BRAIN_SCALE);
         RenderType type = RenderTypes.entityCutout(BRAIN_TEXTURE);
         collector.submitModelPart(brain.root(), poseStack, type, light, OverlayTexture.NO_OVERLAY, null);

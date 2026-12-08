@@ -5,9 +5,9 @@ import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.NoteBlockEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.NoteBlockEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class ArcaneEarEvents {

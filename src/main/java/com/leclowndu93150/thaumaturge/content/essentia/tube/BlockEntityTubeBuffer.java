@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.casters.IInteractWithCaster;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.essentia.cadence.IntervalTimer;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.buffer.BufferSides;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.buffer.BufferSuctionPolicy;
@@ -130,7 +131,7 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity imple
         int arm = resolveClickPart(BlockEssentiaTransport.resolveSubHit(level.getBlockState(pos), hit, pos), hit.getDirection());
         boolean handled = handleCasterClick(arm, player.isShiftKeyDown());
         if (handled) {
-            player.swing(hand);
+            EntityActions.swing(player, hand);
         }
         return handled;
     }

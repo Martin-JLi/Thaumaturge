@@ -16,6 +16,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
@@ -29,7 +30,7 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
 import org.jspecify.annotations.Nullable;
 
 public final class SalisMundusRecipe extends CustomRecipe {
@@ -54,11 +55,15 @@ public final class SalisMundusRecipe extends CustomRecipe {
         return TTRecipeSerializers.SALIS_MUNDUS.get();
     }
 
+    private static SlotDisplay redstoneDust() {
+        // TagSlotDisplay now needs the bound tag rather than its key.
+        return BuiltInRegistries.ITEM.get(Tags.Items.DUSTS_REDSTONE).<SlotDisplay>map(SlotDisplay.TagSlotDisplay::new).orElseGet(() -> new SlotDisplay.ItemSlotDisplay(Items.REDSTONE));
+    }
+
     @Override
     public List<RecipeDisplay> display() {
         SlotDisplay crystal = new SlotDisplay.ItemSlotDisplay(TTItems.ESSENTIA_CRYSTAL.get());
-        List<SlotDisplay> ingredients = List.of(new SlotDisplay.ItemSlotDisplay(Items.FLINT), new SlotDisplay.ItemSlotDisplay(Items.BOWL), new SlotDisplay.TagSlotDisplay(Tags.Items.DUSTS_REDSTONE),
-                crystal, crystal, crystal);
+        List<SlotDisplay> ingredients = List.of(new SlotDisplay.ItemSlotDisplay(Items.FLINT), new SlotDisplay.ItemSlotDisplay(Items.BOWL), redstoneDust(), crystal, crystal, crystal);
         return List.of(new ShapelessCraftingRecipeDisplay(ingredients, new SlotDisplay.ItemSlotDisplay(TTItems.SALIS_MUNDUS.get()), new SlotDisplay.ItemSlotDisplay(Items.CRAFTING_TABLE)));
     }
 

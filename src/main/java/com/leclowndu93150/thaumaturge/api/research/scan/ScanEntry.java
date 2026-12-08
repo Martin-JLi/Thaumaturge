@@ -6,7 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -47,11 +47,10 @@ public record ScanEntry(Identifier key, Optional<HolderSet<Block>> blocks, Optio
     /**
      * Codec used for both datapack loading and network sync.
      */
-    public static final Codec<ScanEntry> CODEC = RecordCodecBuilder.create(instance -> instance
-            .group(Identifier.CODEC.fieldOf("key").forGetter(ScanEntry::key), RegistryCodecs.homogeneousList(Registries.BLOCK).optionalFieldOf("blocks").forGetter(ScanEntry::blocks),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("items").forGetter(ScanEntry::items),
-                    RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).optionalFieldOf("entities").forGetter(ScanEntry::entities))
-            .apply(instance, ScanEntry::new));
+    public static final Codec<ScanEntry> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(Identifier.CODEC.fieldOf("key").forGetter(ScanEntry::key), RegistryCodecs.holderSet(Registries.BLOCK).optionalFieldOf("blocks").forGetter(ScanEntry::blocks),
+                    RegistryCodecs.holderSet(Registries.ITEM).optionalFieldOf("items").forGetter(ScanEntry::items),
+                    RegistryCodecs.holderSet(Registries.ENTITY_TYPE).optionalFieldOf("entities").forGetter(ScanEntry::entities)).apply(instance, ScanEntry::new));
 
     /**
      * @param player the scanning player, for level access

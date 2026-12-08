@@ -56,7 +56,9 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
-import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.fabric.constants.FabricTypes;
+import mezz.jei.api.fabric.ingredients.fluids.IJeiFluidIngredient;
+import mezz.jei.api.fabric.ingredients.fluids.JeiFluidIngredient;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IExtraIngredientRegistration;
@@ -86,8 +88,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.minecraft.world.level.material.Fluid;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import org.jspecify.annotations.Nullable;
 
 @JeiPlugin
@@ -124,8 +127,8 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
 
     @Override
     public void registerExtraIngredients(IExtraIngredientRegistration registration) {
-        registration.addExtraIngredients(NeoForgeTypes.FLUID_STACK, List.of(new FluidStack(TTFluids.FLUX_GOO_SOURCE.get(), FluidType.BUCKET_VOLUME),
-                new FluidStack(TTFluids.PURIFYING_SOURCE.get(), FluidType.BUCKET_VOLUME), new FluidStack(TTFluids.LIQUID_DEATH_SOURCE.get(), FluidType.BUCKET_VOLUME)));
+        registration.addExtraIngredients(FabricTypes.FLUID_STACK,
+                List.<IJeiFluidIngredient>of(bucketOf(TTFluids.FLUX_GOO_SOURCE.get()), bucketOf(TTFluids.PURIFYING_SOURCE.get()), bucketOf(TTFluids.LIQUID_DEATH_SOURCE.get())));
         RegistryAccess registryAccess = clientRegistryAccess();
         if (registryAccess == null) {
             return;
@@ -146,6 +149,10 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
             }
         }
         registration.addExtraItemStacks(notes);
+    }
+
+    private static IJeiFluidIngredient bucketOf(Fluid fluid) {
+        return new JeiFluidIngredient(FluidVariant.of(fluid), FluidConstants.BUCKET);
     }
 
     private static ItemStack displayNote(Identifier entry, int ordinal, int color, boolean complete) {
@@ -171,7 +178,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
         List<Holder<IAspect>> all = new ArrayList<>(registry.size());
         registry.listElements().forEach(all::add);
         registration.register(
-                AspectIngredientType.INSTANCE, all.stream().sorted(Comparator.comparingInt(e -> clientRegistryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getId(e.getKey())))
+                AspectIngredientType.INSTANCE, all.stream().sorted(Comparator.comparingInt(e -> clientRegistryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getId(e.value())))
                         .sorted(Comparator.comparing(h -> !h.value().isPrimal())).map(aspect -> new AspectInstance(aspect, 1)).toList(),
                 AspectIngredientHelper.INSTANCE, AspectIngredientRenderer.INSTANCE, AspectInstance.CODEC);
     }
@@ -323,7 +330,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
             });
         });
 
-        invertedIndex.entrySet().stream().sorted(Comparator.comparingInt(e -> clientRegistryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getId(e.getKey().getKey())))
+        invertedIndex.entrySet().stream().sorted(Comparator.comparingInt(e -> clientRegistryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getId(e.getKey().value())))
                 .sorted(Comparator.comparing(e -> !clientRegistryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(e.getKey().getKey()).value().isPrimal())).forEach((e) -> {
                     Holder<IAspect> aspect = e.getKey();
                     List<ItemStack> stacks = e.getValue().stream().map(it -> it.copyWithCount(index.get(it).amountOf(aspect))).filter(Objects::nonNull).filter(Predicate.not(ItemStack::isEmpty))

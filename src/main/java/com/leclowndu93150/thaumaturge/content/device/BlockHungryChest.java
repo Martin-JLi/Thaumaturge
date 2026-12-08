@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
@@ -15,15 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockHungryChest extends ChestBlock {
-    public static final MapCodec<BlockHungryChest> CODEC = simpleCodec(BlockHungryChest::new);
-
     public BlockHungryChest(BlockBehaviour.Properties properties) {
         super(() -> TTBlockEntities.HUNGRY_CHEST.get(), SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, properties);
-    }
-
-    @Override
-    public MapCodec<BlockHungryChest> codec() {
-        return CODEC;
     }
 
     @Override

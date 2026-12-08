@@ -99,16 +99,13 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.component.Consumables;
@@ -119,10 +116,10 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredItem;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
 
 public final class TTItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(TTIds.MODID);
@@ -254,9 +251,9 @@ public final class TTItems {
 
     public static final DeferredItem<Item> THAUMIUM_SWORD = ITEMS.registerItem("thaumium_sword", Item::new, props -> props.sword(TTMaterials.TOOL_THAUMIUM, 3.0F, -2.4F));
     public static final DeferredItem<Item> THAUMIUM_PICKAXE = ITEMS.registerItem("thaumium_pickaxe", Item::new, props -> props.pickaxe(TTMaterials.TOOL_THAUMIUM, 1.0F, -2.8F));
-    public static final DeferredItem<AxeItem> THAUMIUM_AXE = ITEMS.registerItem("thaumium_axe", props -> new AxeItem(TTMaterials.TOOL_THAUMIUM, 4.5F, -3.0F, props));
-    public static final DeferredItem<ShovelItem> THAUMIUM_SHOVEL = ITEMS.registerItem("thaumium_shovel", props -> new ShovelItem(TTMaterials.TOOL_THAUMIUM, 1.5F, -3.0F, props));
-    public static final DeferredItem<HoeItem> THAUMIUM_HOE = ITEMS.registerItem("thaumium_hoe", props -> new HoeItem(TTMaterials.TOOL_THAUMIUM, -3.0F, 0.0F, props));
+    public static final DeferredItem<Item> THAUMIUM_AXE = ITEMS.registerItem("thaumium_axe", Item::new, props -> props.axe(TTMaterials.TOOL_THAUMIUM, 4.5F, -3.0F));
+    public static final DeferredItem<Item> THAUMIUM_SHOVEL = ITEMS.registerItem("thaumium_shovel", Item::new, props -> props.shovel(TTMaterials.TOOL_THAUMIUM, 1.5F, -3.0F));
+    public static final DeferredItem<Item> THAUMIUM_HOE = ITEMS.registerItem("thaumium_hoe", Item::new, props -> props.hoe(TTMaterials.TOOL_THAUMIUM, -3.0F, 0.0F));
     public static final DeferredItem<Item> THAUMIUM_SPEAR = ITEMS.registerItem("thaumium_spear", Item::new,
             props -> props.spear(TTMaterials.TOOL_THAUMIUM, 1.0F, 1.0F, 0.55F, 3.0F, 10.5F, 6.5F, 5.1F, 10.5F, 4.6F));
     public static final DeferredItem<Item> THAUMIUM_HELM = ITEMS.registerItem("thaumium_helm", Item::new, props -> props.humanoidArmor(TTMaterials.ARMOR_THAUMIUM, ArmorType.HELMET));

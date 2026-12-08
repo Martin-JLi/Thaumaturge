@@ -11,9 +11,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.world.BiomeModifier;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.world.ModifiableBiomeInfo;
 
 public final class DynamicTreesWorldgenBiomeModifier implements BiomeModifier {
     public static final DynamicTreesWorldgenBiomeModifier INSTANCE = new DynamicTreesWorldgenBiomeModifier();

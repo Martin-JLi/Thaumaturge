@@ -93,8 +93,8 @@ public final class TurretCrossbowAdvancedRenderer extends EntityRenderer<EntityT
             float amplitude = state.hurtTime / HURT_JIGGLE_DIVISOR;
             poseStack.translate((float) jiggle.nextGaussian() * amplitude, (float) jiggle.nextGaussian() * amplitude, (float) jiggle.nextGaussian() * amplitude);
         }
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.headYaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.headPitch));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.headYaw));
+        poseStack.rotate(Axis.XP.rotationDegrees(state.headPitch));
         submitPart(PART_MECH, poseStack, collector, light, color);
         submitPart(PART_BOX, poseStack, collector, light, color);
         submitPart(PART_SHIELD, poseStack, collector, light, color);
@@ -114,7 +114,7 @@ public final class TurretCrossbowAdvancedRenderer extends EntityRenderer<EntityT
 
     private void submitBow(String name, float angle, PoseStack poseStack, SubmitNodeCollector collector, int light, int color) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(angle));
+        poseStack.rotate(Axis.YP.rotationDegrees(angle));
         submitPart(name, poseStack, collector, light, color);
         poseStack.popPose();
     }

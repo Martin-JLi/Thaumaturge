@@ -37,7 +37,7 @@ public final class ElementalSpearItem extends Item {
         }
         double launch = Math.min(speed * LAUNCH_PER_SPEED, MAX_LAUNCH);
         mob.push(0.0, launch, 0.0);
-        mob.hurtMarked = true;
+        mob.syncVelocity = true;
         Vec3 center = mob.position().add(0.0, mob.getBbHeight() / 2.0, 0.0);
         for (int i = 0; i < GUST_PUFFS; i++) {
             Effects.vent(level, center).motion((level.getRandom().nextDouble() - 0.5) * GUST_SPREAD, launch * GUST_SPREAD, (level.getRandom().nextDouble() - 0.5) * GUST_SPREAD).color(GUST_COLOR)

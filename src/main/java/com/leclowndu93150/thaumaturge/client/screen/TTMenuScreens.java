@@ -16,11 +16,11 @@ import com.leclowndu93150.thaumaturge.client.screen.research.ResearchTableScreen
 import com.leclowndu93150.thaumaturge.client.screen.workbench.ArcaneWorkbenchScreen;
 import com.leclowndu93150.thaumaturge.content.entity.construct.MenuTurretBasic;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RegisterMenuScreensEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class TTMenuScreens {

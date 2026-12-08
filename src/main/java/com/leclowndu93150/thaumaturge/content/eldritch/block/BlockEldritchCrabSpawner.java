@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.eldritch.block;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +32,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchCrabSpawner extends BaseEntityBlock {
-    public static final MapCodec<BlockEldritchCrabSpawner> CODEC = simpleCodec(BlockEldritchCrabSpawner::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     private static final int EXP_BASE = 15;
@@ -55,11 +53,6 @@ public final class BlockEldritchCrabSpawner extends BaseEntityBlock {
             shape = Shapes.or(shape, Block.box(box[0], box[1], box[2], box[3], box[4], box[5]));
         }
         return shape;
-    }
-
-    @Override
-    protected MapCodec<BlockEldritchCrabSpawner> codec() {
-        return CODEC;
     }
 
     @Override

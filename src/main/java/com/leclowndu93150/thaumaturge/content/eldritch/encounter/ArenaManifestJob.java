@@ -33,7 +33,7 @@ final class ArenaManifestJob {
     }
 
     static Optional<ArenaManifestJob> create(ServerLevel level, Identifier template, BlockPos anchor) {
-        Optional<StructureTemplate> found = level.getStructureManager().get(template);
+        Optional<StructureTemplate> found = level.getStructureTemplateManager().get(template);
         if (found.isEmpty()) {
             Thaumaturge.LOGGER.warn("Labyrinth arena template {} is missing; the encounter starts without it", template);
             return Optional.empty();

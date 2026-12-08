@@ -1,10 +1,11 @@
 package com.leclowndu93150.thaumaturge.client.effect.manager;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.Collection;
 import java.util.Iterator;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 
 public abstract class AbstractFXManager<I extends IFXInstance> {
     protected abstract Collection<I> activeInstances();
@@ -19,7 +20,7 @@ public abstract class AbstractFXManager<I extends IFXInstance> {
         }
     }
 
-    public abstract void renderAll(PoseStack poseStack, Camera camera, float partialTick);
+    public abstract void renderAll(SubmitNodeCollector collector, Camera camera, float partialTick);
 
     public void clear() {
         activeInstances().clear();

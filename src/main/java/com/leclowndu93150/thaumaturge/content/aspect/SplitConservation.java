@@ -18,7 +18,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.neoforged.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
 
 final class SplitConservation {
     private static final int SETTLE_PASSES = 8;

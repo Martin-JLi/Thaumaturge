@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.api.infusion.IInfusionStabiliser;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockPedestal;
-import com.mojang.serialization.MapCodec;
 import java.util.ArrayDeque;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,7 +39,6 @@ public final class BlockInlay extends Block implements IInfusionStabiliser {
     private static final Direction[] HORIZONTALS = Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new);
     private static final VoxelShape SHAPE = box(0.0, 0.0, 0.0, 16.0, 1.0, 16.0);
 
-    public static final MapCodec<BlockInlay> CODEC = simpleCodec(BlockInlay::new);
     public static final IntegerProperty CHARGE = IntegerProperty.create("charge", 0, MAX_CHARGE);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
     public static final BooleanProperty EAST = BlockStateProperties.EAST;
@@ -51,11 +49,6 @@ public final class BlockInlay extends Block implements IInfusionStabiliser {
     public BlockInlay(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(CHARGE, 0).setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false));
-    }
-
-    @Override
-    protected MapCodec<BlockInlay> codec() {
-        return CODEC;
     }
 
     @Override

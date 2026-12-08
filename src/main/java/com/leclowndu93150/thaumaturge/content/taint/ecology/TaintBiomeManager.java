@@ -21,7 +21,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jspecify.annotations.Nullable;
@@ -63,7 +62,7 @@ public final class TaintBiomeManager {
             return false;
         }
         Holder<Biome> replacement = level.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(biomeKey);
-        rewriteColumn(level, chunk, snapshot, quartX, quartZ, (x, y, z, sampler) -> replacement);
+        rewriteColumn(level, chunk, snapshot, quartX, quartZ, (x, y, z) -> replacement);
         setChanged(chunk, quartX, quartZ, biomeKey.equals(TTBiomes.TAINTED_LANDS));
         return true;
     }
@@ -101,17 +100,16 @@ public final class TaintBiomeManager {
         if (!snapshot.columnHas(quartX, quartZ, TaintBiomeManager::isTaintedBiome)) {
             return false;
         }
-        BiomeSource source = level.getChunkSource().getGenerator().getBiomeSource();
-        Climate.Sampler sampler = level.getChunkSource().randomState().sampler();
+        BiomeResolver source = generatedBiomes(level);
         boolean changed = isChangedColumn(level, pos);
-        int[] offset = changed ? new int[]{0, 0} : nearestCleanOffset(source, quartX, QuartPos.fromBlock(pos.getY()), quartZ, sampler);
+        int[] offset = changed ? new int[]{0, 0} : nearestCleanOffset(source, quartX, QuartPos.fromBlock(pos.getY()), quartZ);
         Holder<Biome> fallback = level.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
-        rewriteColumn(level, chunk, snapshot, quartX, quartZ, (x, y, z, ignored) -> {
+        rewriteColumn(level, chunk, snapshot, quartX, quartZ, (x, y, z) -> {
             Holder<Biome> current = snapshot.get(x, y, z);
             if (!isTaintedBiome(current)) {
                 return current;
             }
-            Holder<Biome> restored = source.getNoiseBiome(x + offset[0], y, z + offset[1], sampler);
+            Holder<Biome> restored = source.getNoiseBiome(x + offset[0], y, z + offset[1]);
             return isTaintedBiome(restored) ? fallback : restored;
         });
         setChanged(chunk, quartX, quartZ, false);
@@ -126,23 +124,22 @@ public final class TaintBiomeManager {
         int quartX = QuartPos.fromBlock(pos.getX());
         int quartZ = QuartPos.fromBlock(pos.getZ());
         BiomeSnapshot snapshot = BiomeSnapshot.of(level, chunk);
-        BiomeSource source = level.getChunkSource().getGenerator().getBiomeSource();
-        Climate.Sampler sampler = level.getChunkSource().randomState().sampler();
-        if (!snapshot.columnHas(quartX, quartZ, biome -> biome.is(painted)) || !paintedOverGenerated(snapshot, source, sampler, quartX, quartZ, painted)) {
+        BiomeResolver source = generatedBiomes(level);
+        if (!snapshot.columnHas(quartX, quartZ, biome -> biome.is(painted)) || !paintedOverGenerated(snapshot, source, quartX, quartZ, painted)) {
             return false;
         }
-        rewriteColumn(level, chunk, snapshot, quartX, quartZ, (x, y, z, ignored) -> {
+        rewriteColumn(level, chunk, snapshot, quartX, quartZ, (x, y, z) -> {
             Holder<Biome> current = snapshot.get(x, y, z);
-            return current.is(painted) ? source.getNoiseBiome(x, y, z, sampler) : current;
+            return current.is(painted) ? source.getNoiseBiome(x, y, z) : current;
         });
         setChanged(chunk, quartX, quartZ, false);
         return true;
     }
 
-    private static boolean paintedOverGenerated(BiomeSnapshot snapshot, BiomeSource source, Climate.Sampler sampler, int quartX, int quartZ, ResourceKey<Biome> painted) {
+    private static boolean paintedOverGenerated(BiomeSnapshot snapshot, BiomeResolver source, int quartX, int quartZ, ResourceKey<Biome> painted) {
         for (int y = 0; y < snapshot.quartHeight(); y++) {
             int quartY = snapshot.minQuartY() + y;
-            if (snapshot.get(quartX, quartY, quartZ).is(painted) && !source.getNoiseBiome(quartX, quartY, quartZ, sampler).is(painted)) {
+            if (snapshot.get(quartX, quartY, quartZ).is(painted) && !source.getNoiseBiome(quartX, quartY, quartZ).is(painted)) {
                 return true;
             }
         }
@@ -153,8 +150,8 @@ public final class TaintBiomeManager {
         return biome.is(TTBiomeTags.IS_TAINTED);
     }
 
-    private static int[] nearestCleanOffset(BiomeSource source, int quartX, int quartY, int quartZ, Climate.Sampler sampler) {
-        if (!isTaintedBiome(source.getNoiseBiome(quartX, quartY, quartZ, sampler))) {
+    private static int[] nearestCleanOffset(BiomeResolver source, int quartX, int quartY, int quartZ) {
+        if (!isTaintedBiome(source.getNoiseBiome(quartX, quartY, quartZ))) {
             return new int[]{0, 0};
         }
         for (int radius = 1; radius <= CLEAN_SEARCH_RADIUS; radius++) {
@@ -162,7 +159,7 @@ public final class TaintBiomeManager {
             int[][] offsets = {{radius, 0}, {-radius, 0}, {0, radius}, {0, -radius}, {radius, radius}, {radius, -radius}, {-radius, radius}, {-radius, -radius}, {radius, half}, {radius, -half},
                     {-radius, half}, {-radius, -half}, {half, radius}, {-half, radius}, {half, -radius}, {-half, -radius}};
             for (int[] offset : offsets) {
-                if (!isTaintedBiome(source.getNoiseBiome(quartX + offset[0], quartY, quartZ + offset[1], sampler))) {
+                if (!isTaintedBiome(source.getNoiseBiome(quartX + offset[0], quartY, quartZ + offset[1]))) {
                     return offset;
                 }
             }
@@ -170,9 +167,14 @@ public final class TaintBiomeManager {
         return new int[]{0, 0};
     }
 
+    /** The biomes the chunk generator would place, ignoring any later edits. */
+    private static BiomeResolver generatedBiomes(ServerLevel level) {
+        BiomeSource source = level.getChunkSource().getGenerator().getBiomeSource();
+        return source.createUncachedResolver(level.getChunkSource().randomState());
+    }
+
     private static void rewriteColumn(ServerLevel level, LevelChunk chunk, BiomeSnapshot snapshot, int targetQuartX, int targetQuartZ, BiomeResolver target) {
-        Climate.Sampler sampler = level.getChunkSource().randomState().sampler();
-        chunk.fillBiomesFromNoise((x, y, z, ignored) -> x == targetQuartX && z == targetQuartZ ? target.getNoiseBiome(x, y, z, sampler) : snapshot.get(x, y, z), sampler);
+        chunk.fillBiomesFromNoise((x, y, z) -> x == targetQuartX && z == targetQuartZ ? target.getNoiseBiome(x, y, z) : snapshot.get(x, y, z));
         chunk.markUnsaved();
         level.getChunkSource().chunkMap.resendBiomesForChunks(List.<ChunkAccess>of(chunk));
     }

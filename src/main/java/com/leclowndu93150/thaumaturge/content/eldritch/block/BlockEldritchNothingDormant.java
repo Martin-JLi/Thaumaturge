@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -10,15 +9,8 @@ import net.minecraft.world.level.redstone.Orientation;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchNothingDormant extends Block {
-    public static final MapCodec<BlockEldritchNothingDormant> CODEC = simpleCodec(BlockEldritchNothingDormant::new);
-
     public BlockEldritchNothingDormant(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockEldritchNothingDormant> codec() {
-        return CODEC;
     }
 
     @Override

@@ -12,7 +12,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class ScanRaycastHelper {

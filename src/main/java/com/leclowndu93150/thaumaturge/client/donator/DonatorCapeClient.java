@@ -6,13 +6,13 @@ import com.leclowndu93150.thaumaturge.content.donator.Donators;
 import com.leclowndu93150.thaumaturge.network.ServerboundDonatorCapePayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.fml.event.config.ModConfigEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.ClientPlayerNetworkEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class DonatorCapeClient {

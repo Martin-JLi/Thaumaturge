@@ -33,13 +33,13 @@ public final class ResearchTableTop {
     public static void pose(PoseStack poseStack, Direction facing) {
         poseStack.translate(CENTER, FRAME_HEIGHT, CENTER);
         BlockFacingPose.northBased(poseStack, facing);
-        poseStack.mulPose(Axis.YP.rotationDegrees(EXTENSION_SIDE_YAW));
-        poseStack.mulPose(Axis.XP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.YP.rotationDegrees(EXTENSION_SIDE_YAW));
+        poseStack.rotate(Axis.XP.rotationDegrees(HALF_TURN));
     }
 
     public static void turnSheetsAround(PoseStack poseStack) {
         poseStack.translate(SHEET_CENTER_X, 0.0F, SHEET_CENTER_Z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.YP.rotationDegrees(HALF_TURN));
         poseStack.translate(-SHEET_CENTER_X, 0.0F, -SHEET_CENTER_Z);
     }
 
@@ -56,8 +56,8 @@ public final class ResearchTableTop {
     private static void submitSheet(PoseStack poseStack, SubmitNodeCollector collector, float heightAboveBase, float tilt, int light) {
         poseStack.pushPose();
         poseStack.translate(SHEET_X, FRAME_HEIGHT - heightAboveBase, SHEET_Z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(tilt));
-        poseStack.mulPose(Axis.XP.rotationDegrees(LAY_FLAT));
+        poseStack.rotate(Axis.YP.rotationDegrees(tilt));
+        poseStack.rotate(Axis.XP.rotationDegrees(LAY_FLAT));
         poseStack.scale(SHEET_WIDTH, SHEET_LENGTH, 1.0F);
         collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(PARCHMENT_TEXTURE), (pose, buffer) -> sheet(pose, buffer, light));
         poseStack.popPose();

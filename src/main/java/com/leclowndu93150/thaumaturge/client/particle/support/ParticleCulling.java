@@ -13,7 +13,7 @@ public final class ParticleCulling {
 
     public static boolean beyondSpawnRange(double x, double y, double z) {
         Minecraft minecraft = Minecraft.getInstance();
-        Camera camera = minecraft.gameRenderer.getMainCamera();
+        Camera camera = minecraft.gameRenderer.mainCamera();
         if (!camera.isInitialized()) {
             return false;
         }

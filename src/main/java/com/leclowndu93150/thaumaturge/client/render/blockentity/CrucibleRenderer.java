@@ -18,8 +18,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.fluids.FluidStack;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
 public final class CrucibleRenderer implements BlockEntityRenderer<BlockEntityCrucible, CrucibleRenderState> {

@@ -1,15 +1,14 @@
 package com.leclowndu93150.thaumaturge.client.warp;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.mixin.client.renderer.GameRendererInvoker;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.ClientTickEvent;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
@@ -23,25 +22,16 @@ public final class EffectPostShaderHandler {
 
     private EffectPostShaderHandler() {}
 
+    /** The effect shader to request this frame, or null; read by {@code GameRendererMixin}. */
+    public static @Nullable Identifier activeShader() {
+        return active;
+    }
+
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.getCameraEntity() != player) {
-            active = null;
-            return;
-        }
-        Identifier desired = desiredShader(player);
-        if (desired == active && (desired == null || desired.equals(mc.gameRenderer.currentPostEffect()))) {
-            return;
-        }
-        if (desired == null) {
-            active = null;
-            mc.gameRenderer.checkEntityPostEffect(mc.getCameraEntity());
-            return;
-        }
-        active = desired;
-        ((GameRendererInvoker) mc.gameRenderer).thaumaturge$setPostEffect(desired);
+        active = player == null || mc.getCameraEntity() != player ? null : desiredShader(player);
     }
 
     private static @Nullable Identifier desiredShader(LocalPlayer player) {

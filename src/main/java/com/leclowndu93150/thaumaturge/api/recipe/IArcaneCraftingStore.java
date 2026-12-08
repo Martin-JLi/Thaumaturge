@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import java.util.List;
 import java.util.Objects;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 /**
  * The item side of an arcane craft: the storage that holds the crafting grid, the crystals and

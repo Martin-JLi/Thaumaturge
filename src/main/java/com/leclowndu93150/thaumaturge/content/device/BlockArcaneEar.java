@@ -1,9 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,9 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockArcaneEar extends BaseEntityBlock {
-    public static final MapCodec<BlockArcaneEar> CODEC = RecordCodecBuilder
-            .mapCodec(instance -> instance.group(Codec.BOOL.fieldOf("toggle").forGetter(block -> block.toggle), propertiesCodec()).apply(instance, BlockArcaneEar::new));
-
     private static final VoxelShape EAR = Shapes.or(box(3.0, 0.0, 3.0, 13.0, 2.0, 13.0), box(5.0, 2.0, 5.0, 11.0, 3.0, 11.0), box(7.0, 3.0, 7.0, 9.0, 6.0, 9.0), box(6.0, 6.0, 6.0, 10.0, 7.0, 10.0),
             box(5.0, 7.0, 5.0, 11.0, 8.0, 11.0), box(4.0, 8.0, 4.0, 5.0, 10.0, 12.0), box(11.0, 8.0, 5.0, 12.0, 10.0, 11.0), box(5.0, 8.0, 4.0, 12.0, 10.0, 5.0),
             box(5.0, 8.0, 11.0, 12.0, 10.0, 12.0));
@@ -58,11 +52,6 @@ public final class BlockArcaneEar extends BaseEntityBlock {
 
     public boolean isToggle() {
         return toggle;
-    }
-
-    @Override
-    protected MapCodec<BlockArcaneEar> codec() {
-        return CODEC;
     }
 
     @Override

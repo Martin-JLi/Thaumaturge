@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.content.warp.WarpNotices;
 import com.leclowndu93150.thaumaturge.content.warp.spawn.GuardianSummons;
 import com.leclowndu93150.thaumaturge.network.ClientboundWarpFXPayload;
 import java.util.function.ToIntFunction;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
 
 public record MistOutcome(ToIntFunction<WarpRoll> guardians) implements WarpOutcome {
     private static final int MAX_GUARDIANS = 8;

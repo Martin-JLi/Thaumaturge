@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.client.hud;
 
-import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectIndexAccess;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
@@ -29,12 +28,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 
-@EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class ThaumometerAspectOverlay {
     private static final float SCALE_CAP = 0.5F;
     private static final float TAG_ALPHA = 0.85F;
@@ -47,17 +42,16 @@ public final class ThaumometerAspectOverlay {
 
     private ThaumometerAspectOverlay() {}
 
-    @SubscribeEvent
-    public static void onRender(RenderLevelStageEvent.AfterWeather event) {
+    static void submit(LevelRenderContext context) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.options.hideGui) {
+        if (mc.level == null || mc.player == null || mc.gui.hud.isHidden()) {
             return;
         }
         LocalPlayer player = mc.player;
         Optional<TagCloud> cloud = Optional.of(player).filter(p -> isHoldingThaumometer(mc, p)).flatMap(p -> resolve(p, mc.level));
         if (cloud.isPresent()) {
             TagCloud tags = cloud.get();
-            AspectTagWorldRenderer.renderTagCloud(event.getPoseStack(), mc, tags.x(), tags.y(), tags.z(), tags.aspects(), tags.face(), tags.scale(), TAG_ALPHA,
+            AspectTagWorldRenderer.renderTagCloud(context.poseStack(), context.submitNodeCollector(), mc, tags.x(), tags.y(), tags.z(), tags.aspects(), tags.face(), tags.scale(), TAG_ALPHA,
                     aspect -> AspectPools.isDiscovered(player, aspect));
         } else {
             ANIMATION.reset();

@@ -1,17 +1,17 @@
 package com.leclowndu93150.thaumaturge.mixin.client.renderer.entity.layers;
 
-import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSpriteKey;
-import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSpriteSource;
-import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSprites;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimColors;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSpriteKey;
+import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimSprites;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import java.util.Optional;
 import java.util.function.Function;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.EquipmentAssetManager;
+import net.minecraft.client.resources.palette.PalettedTextureManager;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -24,30 +24,34 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EquipmentLayerRenderer.class)
-public class EquipmentLayerRendererMixin implements ArmorTrimSpriteSource {
+public class EquipmentLayerRendererMixin {
     @Unique
     private static final String RENDER_LAYERS = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V";
 
     @Unique
-    private Function<ArmorTrimSpriteKey, Optional<TextureAtlasSprite>> thaumaturge$armorTrimSprites;
+    private PalettedTextureManager thaumaturge$palettedTextures;
+
+    @Unique
+    private Function<ArmorTrimSpriteKey, Optional<Identifier>> thaumaturge$armorTrimTextures;
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void thaumaturge$bindArmorTrimSprites(EquipmentAssetManager equipmentAssets, TextureAtlas armorTrimAtlas, CallbackInfo ci) {
-        thaumaturge$armorTrimSprites = Util.memoize(key -> ArmorTrimSprites.find(armorTrimAtlas, key));
+    private void thaumaturge$bindArmorTrimTextures(EquipmentAssetManager equipmentAssets, PalettedTextureManager palettedTextures, CallbackInfo ci) {
+        thaumaturge$palettedTextures = palettedTextures;
+        thaumaturge$armorTrimTextures = Util.memoize(ArmorTrimSprites::find);
     }
 
-    @ModifyExpressionValue(method = RENDER_LAYERS, at = @At(value = "INVOKE", target = "Ljava/util/function/Function;apply(Ljava/lang/Object;)Ljava/lang/Object;", ordinal = 1))
-    private Object thaumaturge$armorTrimSprite(Object sprite, @Local ArmorTrim trim, @Local(argsOnly = true) ResourceKey<EquipmentAsset> equipmentAssetId) {
-        return thaumaturge$armorTrimSprite(new ArmorTrimSpriteKey(trim, equipmentAssetId), (TextureAtlasSprite) sprite);
+    /** Swaps in the equipment's own trim pattern texture (painted with the material's palette) when it ships one. */
+    @WrapOperation(method = RENDER_LAYERS, at = @At(value = "INVOKE", target = "Ljava/util/function/Function;apply(Ljava/lang/Object;)Ljava/lang/Object;", ordinal = 1))
+    private Object thaumaturge$armorTrimTexture(Function<Object, Object> lookup, Object key, Operation<Object> original, @Local ArmorTrim trim, @Local(argsOnly = true) ResourceKey<EquipmentAsset> equipmentAssetId) {
+        Optional<Identifier> custom = thaumaturge$armorTrimTextures.apply(new ArmorTrimSpriteKey(trim, equipmentAssetId));
+        if (custom.isPresent()) {
+            return thaumaturge$palettedTextures.getOrPrepare(custom.get(), trim.material().value().paletteId());
+        }
+        return original.call(lookup, key);
     }
 
-    @ModifyArg(method = RENDER_LAYERS, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", ordinal = 2), index = 6)
+    @ModifyArg(method = RENDER_LAYERS, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V", ordinal = 1), index = 6)
     private int thaumaturge$armorTrimTint(int color, @Local ArmorTrim trim) {
         return ArmorTrimColors.of(trim.material());
-    }
-
-    @Override
-    public TextureAtlasSprite thaumaturge$armorTrimSprite(ArmorTrimSpriteKey key, TextureAtlasSprite fallback) {
-        return thaumaturge$armorTrimSprites.apply(key).orElse(fallback);
     }
 }

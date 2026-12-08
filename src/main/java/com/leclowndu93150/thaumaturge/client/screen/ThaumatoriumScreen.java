@@ -18,7 +18,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 
 public final class ThaumatoriumScreen extends AbstractTTContainerScreen<MenuThaumatorium> {
     private static final Identifier SHEET = TTIds.rl("textures/gui/gui_thaumatorium.png");

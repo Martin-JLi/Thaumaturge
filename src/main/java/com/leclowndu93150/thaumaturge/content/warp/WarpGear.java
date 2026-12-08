@@ -11,7 +11,7 @@ import java.util.List;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
 
 public final class WarpGear {
     private static final List<EquipmentSlot> WORN_SLOTS = List.of(EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND, EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET,
@@ -24,7 +24,7 @@ public final class WarpGear {
         if (stack.isEmpty()) {
             return 0;
         }
-        int warp = stack.getOrDefault(TTDataComponents.STACK_WARP, NO_STACK_WARP);
+        int warp = stack.getOrDefault(TTDataComponents.STACK_WARP.get(), NO_STACK_WARP);
         if (stack.getItem() instanceof IWarpingGear gear) {
             warp += gear.warp(stack, wearer);
         }
@@ -44,7 +44,7 @@ public final class WarpGear {
         for (EquipmentSlot slot : WORN_SLOTS) {
             warp += stackWarp(wearer.getItemBySlot(slot), wearer);
         }
-        if (ModList.get().isLoaded(TTIds.CURIOS)) {
+        if (ThaumaturgeCuriosCompat.ENABLED) {
             for (ItemStack curio : ThaumaturgeCuriosCompat.equippedCurios(wearer)) {
                 warp += stackWarp(curio, wearer);
             }

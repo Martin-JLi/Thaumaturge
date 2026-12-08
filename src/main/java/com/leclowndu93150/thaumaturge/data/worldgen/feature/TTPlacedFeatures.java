@@ -18,7 +18,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -28,7 +28,7 @@ import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
+import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 
 public final class TTPlacedFeatures {
@@ -114,7 +114,7 @@ public final class TTPlacedFeatures {
     }
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
+        HolderGetter<Feature> configured = context.lookup(Registries.FEATURE);
 
         context.register(GREATWOOD_CHECKED,
                 new PlacedFeature(configured.getOrThrow(TTConfiguredFeatures.GREATWOOD_TREE), List.of(PlacementUtils.filteredByBlockSurvival(TTBlocks.SAPLING_GREATWOOD.get()))));
@@ -160,7 +160,7 @@ public final class TTPlacedFeatures {
                 new PlacedFeature(configured.getOrThrow(TTConfiguredFeatures.NODES_WILD),
                         List.of(ConfigNodeSpawnFilter.WILD, InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, MAGICAL_CAVE_NODE_FLOOR_SCAN),
-                                RandomOffsetPlacement.vertical(ConstantInt.of(1)), BiomeFilter.biome())));
+                                OffsetPlacement.vertical(ConstantInt.of(1)), BiomeFilter.biome())));
 
         context.register(MANA_PODS,
                 new PlacedFeature(configured.getOrThrow(TTConfiguredFeatures.MANA_PODS), List.of(CountPlacement.of(MANA_POD_ATTEMPTS), InSquarePlacement.spread(), BiomeFilter.biome())));
@@ -188,12 +188,12 @@ public final class TTPlacedFeatures {
         context.register(ORE_QUARTZ, new PlacedFeature(configured.getOrThrow(TTConfiguredFeatures.ORE_QUARTZ), List.of(CountPlacement.of(ORE_QUARTZ_COUNT), InSquarePlacement.spread(),
                 HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(QUARTZ_MAX_Y)), BiomeFilter.biome())));
         context.register(ORE_AMBER, new PlacedFeature(configured.getOrThrow(TTConfiguredFeatures.ORE_AMBER), List.of(CountPlacement.of(ORE_AMBER_COUNT), InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP, RandomOffsetPlacement.vertical(UniformInt.of(-AMBER_MAX_DEPTH_BELOW_SURFACE, 0)), BiomeFilter.biome())));
+                PlacementUtils.HEIGHTMAP, OffsetPlacement.vertical(UniformInt.of(-AMBER_MAX_DEPTH_BELOW_SURFACE, 0)), BiomeFilter.biome())));
 
         context.register(CINDERPEARL,
                 new PlacedFeature(configured.getOrThrow(TTConfiguredFeatures.CINDERPEARL_PATCH),
                         List.of(RarityFilter.onAverageOnceEvery(CINDERPEARL_RARITY), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome(), CountPlacement.of(CINDERPEARL_TRIES),
-                                RandomOffsetPlacement.of(UniformInt.of(-CINDERPEARL_XZ_SPREAD, CINDERPEARL_XZ_SPREAD), UniformInt.of(-CINDERPEARL_Y_SPREAD, CINDERPEARL_Y_SPREAD)),
+                                OffsetPlacement.of(UniformInt.of(-CINDERPEARL_XZ_SPREAD, CINDERPEARL_XZ_SPREAD), UniformInt.of(-CINDERPEARL_Y_SPREAD, CINDERPEARL_Y_SPREAD)),
                                 BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE))));
     }
 }

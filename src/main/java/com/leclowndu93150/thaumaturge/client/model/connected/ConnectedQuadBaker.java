@@ -58,7 +58,7 @@ public final class ConnectedQuadBaker {
             case EAST -> to.x = FACE_SIZE - inset;
         }
         CuboidFace cuboidFace = new CuboidFace(inset > 0.0F ? null : face, CuboidFace.NO_TINT, material.sprite().contents().name().toString(), uvs, Quadrant.R0);
-        return FaceBakery.bakeQuad(baker, from, to, cuboidFace, material, face, BlockModelRotation.IDENTITY, null, true, 0);
+        return FaceBakery.bakeQuad(baker, from, to, cuboidFace, material, face, BlockModelRotation.IDENTITY, null, null, 0);
     }
 
     public static BakedQuad bakeWhole(ModelBaker baker, Material.Baked material, Direction face, float inset, CuboidFace.UVs uvs) {

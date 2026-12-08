@@ -20,7 +20,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
 
 public final class ResearchGrants {
 

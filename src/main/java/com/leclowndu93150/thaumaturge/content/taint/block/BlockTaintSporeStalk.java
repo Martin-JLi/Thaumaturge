@@ -7,7 +7,6 @@ import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintEcology;
 import com.leclowndu93150.thaumaturge.content.taint.entity.AbstractTaintSpore;
 import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSporeSwarmer;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockTaintSporeStalk extends Block implements ITaintBlock {
-    public static final MapCodec<BlockTaintSporeStalk> CODEC = simpleCodec(BlockTaintSporeStalk::new);
     public static final BooleanProperty MATURE = BooleanProperty.create("mature");
 
     private static final double SHAPE_MIN_XZ = 4.0;
@@ -50,11 +48,6 @@ public final class BlockTaintSporeStalk extends Block implements ITaintBlock {
     public BlockTaintSporeStalk(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(MATURE, false));
-    }
-
-    @Override
-    public MapCodec<BlockTaintSporeStalk> codec() {
-        return CODEC;
     }
 
     @Override

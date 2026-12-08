@@ -91,7 +91,7 @@ public final class CultistPortalRenderer<T extends LivingEntity & CultistPortal>
         int tint = ARGB.white(total.alphaFactor());
         poseStack.pushPose();
         poseStack.translate(0.0F, state.halfHeight, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(HALF_TURN_DEGREES - camera.yRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(HALF_TURN_DEGREES - camera.yRot));
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.translucent(TEXTURE), (pose, buffer) -> PortalStrip.write(pose, buffer, sx, sy, frame, FRAME_COUNT, tint));
         poseStack.popPose();
     }

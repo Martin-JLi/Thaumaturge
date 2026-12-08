@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
 
 public final class WispZapGoal extends Goal {
     private static final double APPROACH_DISTANCE_SQR = 128.0;

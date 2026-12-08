@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.registry;
 
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.AspectAffinity;
-import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.labyrinth.LabyrinthEncounter;
 import com.leclowndu93150.thaumaturge.api.recipe.Blueprint;
@@ -17,28 +16,25 @@ import com.leclowndu93150.thaumaturge.content.infusion.instability.InstabilityOu
 import com.leclowndu93150.thaumaturge.content.pech.PechTradeTable;
 import com.leclowndu93150.thaumaturge.content.research.ResearchCategory;
 import com.leclowndu93150.thaumaturge.content.research.ResearchEntry;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 
-@EventBusSubscriber(modid = TTIds.MODID)
 public final class TTDatapackRegistries {
     private TTDatapackRegistries() {}
 
-    @SubscribeEvent
-    public static void onRegister(DataPackRegistryEvent.NewRegistry event) {
-        event.dataPackRegistry(IAspect.REGISTRY_KEY, Aspect.CODEC, Aspect.CODEC);
-        event.dataPackRegistry(Blueprint.REGISTRY_KEY, Blueprint.CODEC, Blueprint.CODEC);
-        event.dataPackRegistry(IResearchCategory.REGISTRY_KEY, ResearchCategory.CODEC, ResearchCategory.CODEC);
-        event.dataPackRegistry(IResearchEntry.REGISTRY_KEY, ResearchEntry.CODEC, ResearchEntry.CODEC);
-        event.dataPackRegistry(ScanEntry.REGISTRY_KEY, ScanEntry.CODEC, ScanEntry.CODEC);
-        event.dataPackRegistry(PechTradeTable.REGISTRY_KEY, PechTradeTable.CODEC);
-        event.dataPackRegistry(SpellPart.REGISTRY_KEY, SpellPart.CODEC, SpellPart.CODEC);
-        event.dataPackRegistry(AspectAffinity.REGISTRY_KEY, AspectAffinity.CODEC, AspectAffinity.CODEC);
-        event.dataPackRegistry(LabyrinthEncounter.REGISTRY_KEY, LabyrinthEncounter.DIRECT_CODEC);
-        event.dataPackRegistry(RoomType.REGISTRY_KEY, RoomType.CODEC);
-        event.dataPackRegistry(LabyrinthDefinition.REGISTRY_KEY, LabyrinthDefinition.CODEC);
-        event.dataPackRegistry(ObeliskSite.REGISTRY_KEY, ObeliskSite.CODEC);
-        event.dataPackRegistry(InstabilityOutcome.REGISTRY_KEY, InstabilityOutcome.CODEC);
+    /** Datapack registries; those given a network codec are synced to clients. */
+    public static void register() {
+        DynamicRegistries.registerSynced(IAspect.REGISTRY_KEY, Aspect.CODEC, Aspect.CODEC);
+        DynamicRegistries.registerSynced(Blueprint.REGISTRY_KEY, Blueprint.CODEC, Blueprint.CODEC);
+        DynamicRegistries.registerSynced(IResearchCategory.REGISTRY_KEY, ResearchCategory.CODEC, ResearchCategory.CODEC);
+        DynamicRegistries.registerSynced(IResearchEntry.REGISTRY_KEY, ResearchEntry.CODEC, ResearchEntry.CODEC);
+        DynamicRegistries.registerSynced(ScanEntry.REGISTRY_KEY, ScanEntry.CODEC, ScanEntry.CODEC);
+        DynamicRegistries.register(PechTradeTable.REGISTRY_KEY, PechTradeTable.CODEC);
+        DynamicRegistries.registerSynced(SpellPart.REGISTRY_KEY, SpellPart.CODEC, SpellPart.CODEC);
+        DynamicRegistries.registerSynced(AspectAffinity.REGISTRY_KEY, AspectAffinity.CODEC, AspectAffinity.CODEC);
+        DynamicRegistries.register(LabyrinthEncounter.REGISTRY_KEY, LabyrinthEncounter.DIRECT_CODEC);
+        DynamicRegistries.register(RoomType.REGISTRY_KEY, RoomType.CODEC);
+        DynamicRegistries.register(LabyrinthDefinition.REGISTRY_KEY, LabyrinthDefinition.CODEC);
+        DynamicRegistries.register(ObeliskSite.REGISTRY_KEY, ObeliskSite.CODEC);
+        DynamicRegistries.register(InstabilityOutcome.REGISTRY_KEY, InstabilityOutcome.CODEC);
     }
 }

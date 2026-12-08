@@ -56,9 +56,9 @@ public final class JarNodeItemSpecialRenderer implements SpecialModelRenderer<No
         poseStack.pushPose();
         poseStack.translate(CENTER_X, CENTER_Y, CENTER_Z);
         NodeRenderer.submitLayers(state, poseStack, collector, ORDER_BASE_A);
-        poseStack.mulPose(Axis.YP.rotationDegrees(PLANE_TURN_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(PLANE_TURN_DEGREES));
         NodeRenderer.submitLayers(state, poseStack, collector, ORDER_BASE_B);
-        poseStack.mulPose(Axis.XP.rotationDegrees(PLANE_TURN_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(PLANE_TURN_DEGREES));
         NodeRenderer.submitLayers(state, poseStack, collector, ORDER_BASE_C);
         poseStack.popPose();
     }

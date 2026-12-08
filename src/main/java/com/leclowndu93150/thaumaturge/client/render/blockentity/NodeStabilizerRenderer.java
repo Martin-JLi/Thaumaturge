@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.effect.TTWorldSubmits;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.effect.LateWorldRenderQueue;
 import com.leclowndu93150.thaumaturge.client.effect.rendertype.TTFXRenderTypes;
@@ -102,7 +103,7 @@ public final class NodeStabilizerRenderer implements BlockEntityRenderer<BlockEn
     public void submit(NodeStabilizerRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.XP.rotationDegrees(STAND_UP));
+        poseStack.rotate(Axis.XP.rotationDegrees(STAND_UP));
         submitParts(state.count, state.advanced, state.ticks, poseStack, collector, state.light);
         poseStack.popPose();
         if (state.count > 0) {
@@ -137,8 +138,8 @@ public final class NodeStabilizerRenderer implements BlockEntityRenderer<BlockEn
         }
         for (int arm = 0; arm < ARM_COUNT; arm++) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.ZP.rotationDegrees(arm * ARM_AZIMUTH_STEP));
-            poseStack.mulPose(Axis.XP.rotationDegrees(ARM_TILT));
+            poseStack.rotate(Axis.ZP.rotationDegrees(arm * ARM_AZIMUTH_STEP));
+            poseStack.rotate(Axis.XP.rotationDegrees(ARM_TILT));
             poseStack.translate(0.0F, 0.0F, extension);
             drawPart(piston, base, WHITE, light, poseStack, collector);
             drawPart(piston, overlay, tint, overlayLight(glow, ticks, arm), poseStack, collector);
@@ -172,8 +173,8 @@ public final class NodeStabilizerRenderer implements BlockEntityRenderer<BlockEn
         Vec3 origin = Vec3.atBottomCenterOf(state.blockPos).add(0.0, BUBBLE_HEIGHT, 0.0);
         LateWorldRenderQueue.enqueue(origin, (poseStack, buffers) -> {
             poseStack.pushPose();
-            poseStack.mulPose(orientation);
-            bubbleQuad(poseStack.last().pose(), buffers.getBuffer(TTFXRenderTypes.additiveSorted(BUBBLE_TEXTURE)), color);
+            poseStack.rotate(orientation);
+            TTWorldSubmits.afterTerrain(buffers, poseStack, TTFXRenderTypes.additiveSorted(BUBBLE_TEXTURE), (pose, buffer) -> bubbleQuad(pose.pose(), buffer, color));
             poseStack.popPose();
         });
     }

@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.essentia;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -17,17 +16,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockCentrifuge extends BaseEntityBlock {
-    public static final MapCodec<BlockCentrifuge> CODEC = simpleCodec(BlockCentrifuge::new);
-
     private static final VoxelShape SHAPE = Shapes.or(box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0), box(3.0, 1.0, 3.0, 13.0, 15.0, 13.0), box(5.0, 15.0, 5.0, 11.0, 16.0, 11.0));
 
     public BlockCentrifuge(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockCentrifuge> codec() {
-        return CODEC;
     }
 
     @Override

@@ -73,9 +73,9 @@ public final class ThaumicSlimeRenderer extends MobRenderer<ThaumicSlime, SlimeR
             }
             int overlayCoords = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
             if (glowingInvisible) {
-                collector.order(1).submitModel(this.model, state, poseStack, RenderTypes.outline(TEXTURE), lightCoords, overlayCoords, state.outlineColor, null);
+                collector.order(1).submitModel(this.model, state, poseStack, RenderTypes.outline(TEXTURE), lightCoords, overlayCoords, state.outlineColor);
             } else {
-                collector.order(1).submitModel(this.model, state, poseStack, RenderTypes.entityTranslucent(TEXTURE), lightCoords, overlayCoords, state.outlineColor, null);
+                collector.order(1).submitModel(this.model, state, poseStack, RenderTypes.entityTranslucent(TEXTURE), lightCoords, overlayCoords, state.outlineColor);
             }
         }
     }

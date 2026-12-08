@@ -16,7 +16,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundTablePlaceAspectPayload(BlockPos pos, int q, int r, Optional<Identifier> aspect) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<ServerboundTablePlaceAspectPayload> TYPE = new CustomPacketPayload.Type<>(TTIds.rl("table_place_aspect"));

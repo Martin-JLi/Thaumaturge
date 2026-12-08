@@ -14,7 +14,7 @@ import java.util.Map;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
-import net.neoforged.fml.ModLoader;
+import com.leclowndu93150.thaumaturge.platform.fml.ModLoader;
 
 public final class GolemAccessoryRenderTable {
     public static final GolemAccessoryRenderTable EMPTY = new GolemAccessoryRenderTable(Map.of());

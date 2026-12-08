@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.EntityType;
@@ -18,13 +19,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.Equippable;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.PercentageAttribute;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
-import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.PercentageAttribute;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.ItemAttributeModifierEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.EntityAttributeModificationEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class TTAttributes {
@@ -67,9 +68,9 @@ public final class TTAttributes {
 
     @SubscribeEvent
     public static void onAttributesCreated(EntityAttributeModificationEvent event) {
-        event.add(EntityType.PLAYER, VIS_DISCOUNT);
+        event.add(EntityTypes.PLAYER, VIS_DISCOUNT);
         for (EntityType<? extends LivingEntity> type : event.getTypes()) {
-            if (type != EntityType.PLAYER) {
+            if (type != EntityTypes.PLAYER) {
                 if (!event.has(type, Attributes.ATTACK_DAMAGE)) {
                     event.add(type, Attributes.ATTACK_DAMAGE, DEFAULT_ATTACK_DAMAGE);
                 }

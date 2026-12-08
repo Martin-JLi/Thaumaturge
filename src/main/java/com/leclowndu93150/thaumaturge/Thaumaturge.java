@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge;
 
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.OnDatapackSyncEvent;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
@@ -8,6 +9,7 @@ import com.leclowndu93150.thaumaturge.registry.TTChunkGenerators;
 import com.leclowndu93150.thaumaturge.registry.TTCreativeTabs;
 import com.leclowndu93150.thaumaturge.registry.TTDamageTypes;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import com.leclowndu93150.thaumaturge.registry.TTDatapackRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTEntityDataSerializers;
 import com.leclowndu93150.thaumaturge.registry.TTFeatures;
@@ -59,7 +61,6 @@ import com.leclowndu93150.thaumaturge.api.taint.TaintApi;
 import com.leclowndu93150.thaumaturge.api.wands.WandAccess;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
-import com.leclowndu93150.thaumaturge.compat.dynamictrees.DynamicTreesCompat;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
@@ -88,21 +89,26 @@ import com.leclowndu93150.thaumaturge.registry.TTTicketTypes;
 import com.leclowndu93150.thaumaturge.registry.TTTreePlacers;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
 import java.lang.reflect.Method;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.fml.ModContainer;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.PlatformBootstrap;
+import com.leclowndu93150.thaumaturge.platform.fml.ModLoader;
+import net.fabricmc.api.ModInitializer;
+import com.leclowndu93150.thaumaturge.platform.fml.config.ModConfig;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.NeoForge;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.RegisterGameTestsEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-@Mod(TTIds.MODID)
-public final class Thaumaturge {
+public final class Thaumaturge implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(TTIds.MODID);
 
-    public Thaumaturge(IEventBus modBus, ModContainer container) {
+    @Override
+    public void onInitialize() {
+        IEventBus modBus = ModLoader.MOD_BUS;
+        ModContainer container = ModList.get().getModContainerById(TTIds.MODID).orElseThrow();
+        PlatformBootstrap.preInit();
         TTFluidTypes.register(modBus);
         TTFluids.register(modBus);
         TTBlocks.register(modBus);
@@ -144,10 +150,11 @@ public final class Thaumaturge {
         TTInstabilityEffects.register(modBus);
         TTTicketTypes.register(modBus);
         TTGolemAccessories.register();
+        TTDatapackRegistries.register();
 
         LegacyRegistryAliases.register(modBus);
 
-        NeoForge.EVENT_BUS.addListener(TTRecipeTypes::registerSynchronizedRecipes);
+        NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, TTRecipeTypes::registerSynchronizedRecipes);
 
         container.registerConfig(ModConfig.Type.COMMON, ThaumaturgeCommonConfig.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ThaumaturgeClientConfig.SPEC);
@@ -176,12 +183,10 @@ public final class Thaumaturge {
         Spells.bind(new SpellBindings());
         LabyrinthHelper.bind(new LabyrinthBindings());
 
-        if (ModList.get().isLoaded(TTIds.CURIOS))
+        if (ThaumaturgeCuriosCompat.ENABLED)
             ThaumaturgeCuriosCompat.init(modBus);
-        if (ModList.get().isLoaded(TTIds.DYNAMIC_TREES))
-            DynamicTreesCompat.init(modBus);
-
         wireGameTests(modBus);
+        PlatformBootstrap.commonInit();
     }
 
     private static void wireGameTests(IEventBus modBus) {

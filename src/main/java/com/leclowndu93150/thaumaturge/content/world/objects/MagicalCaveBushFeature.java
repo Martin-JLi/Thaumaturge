@@ -1,30 +1,35 @@
 package com.leclowndu93150.thaumaturge.content.world.objects;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-public final class MagicalCaveBushFeature extends Feature<NoneFeatureConfiguration> {
+public final class MagicalCaveBushFeature implements Feature {
     private static final int PLACE_FLAGS = 2;
     private static final Direction[] LEAF_DIRECTIONS = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
     private static final BlockState LEAVES = Blocks.OAK_LEAVES.defaultBlockState().setValue(BlockStateProperties.DISTANCE, 1);
 
-    public MagicalCaveBushFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public static final MagicalCaveBushFeature INSTANCE = new MagicalCaveBushFeature();
+    public static final MapCodec<MagicalCaveBushFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    private MagicalCaveBushFeature() {}
+
+    @Override
+    public MapCodec<MagicalCaveBushFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos logPos = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        BlockPos logPos = origin;
         if (!level.getBlockState(logPos).isAir() || !level.getBlockState(logPos.below()).is(TTBlockTags.MAGICAL_CAVE_GROUND_REPLACEABLE)) {
             return false;
         }

@@ -19,9 +19,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
 
 public final class TTGolemParts {
     public static final DeferredRegister<GolemMaterial> MATERIALS = DeferredRegister.create(GolemMaterial.REGISTRY_KEY, TTIds.MODID);
@@ -67,7 +67,7 @@ public final class TTGolemParts {
     public static final DeferredHolder<GolemHead, GolemHead> HEAD_SMART_ARMORED = HEADS.register("smart_armored",
             () -> new GolemHead(List.of(TTIds.rl("mind_biothaumic"), TTIds.rl("golem_combat_adv")), partIcon("head_smartarmor"),
                     new GolemPartModel(obj("golem_head_smart_armor"), null, GolemPartModel.AttachPoint.HEAD),
-                    List.of(stackComponent(TTItems.MIND_BIOTHAUMIC), stackComponent(TTItems.PLATE_BRASS), GolemComponent.base(), GolemComponent.of(() -> new ItemStack(Blocks.WHITE_WOOL))), null,
+                    List.of(stackComponent(TTItems.MIND_BIOTHAUMIC), stackComponent(TTItems.PLATE_BRASS), GolemComponent.base(), GolemComponent.of(() -> new ItemStack(Blocks.WOOL.white()))), null,
                     List.of(TTGolemTraits.SMART)));
 
     public static final DeferredHolder<GolemHead, GolemHead> HEAD_SCOUT = HEADS.register("scout",

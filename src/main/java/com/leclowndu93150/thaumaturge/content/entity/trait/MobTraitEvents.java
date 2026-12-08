@@ -2,11 +2,11 @@ package com.leclowndu93150.thaumaturge.content.entity.trait;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.EntityJoinLevelEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class MobTraitEvents {

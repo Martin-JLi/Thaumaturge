@@ -139,7 +139,7 @@ public final class WandItemSpecialRenderer implements SpecialModelRenderer<WandI
         }
         poseStack.pushPose();
         poseStack.translate(ROOT_CENTER, ROOT_CENTER, ROOT_CENTER);
-        poseStack.mulPose(Axis.XP.rotationDegrees(FLIP_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(FLIP_DEGREES));
         WandRenderers.render(context(arg.stack(), arg, poseStack, collector, lightCoords, overlayCoords, null, false));
         poseStack.popPose();
     }

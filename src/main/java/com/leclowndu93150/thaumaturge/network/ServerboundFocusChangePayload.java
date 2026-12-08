@@ -9,7 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundFocusChangePayload(String focusKey) implements CustomPacketPayload {
     private static final int MAX_KEY_LENGTH = 256;

@@ -15,12 +15,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.transfer.RangedResourceHandler;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.capabilities.Capabilities;
+import com.leclowndu93150.thaumaturge.platform.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.RangedResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.VanillaContainerWrapper;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class TTCapabilities {

@@ -9,7 +9,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public final class WispZapClientHandler {
     private static final float BOLT_WIDTH = 0.6F;

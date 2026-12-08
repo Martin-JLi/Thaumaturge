@@ -102,10 +102,10 @@ public final class TTBannerModel extends Model<BannerRenderState> {
 
     public static void translateToCloth(PoseStack poseStack, float phase, int segment) {
         poseStack.translate(0.0F, (ROOT_Y + HEADER_Y + CLOTH_TOP_Y) / PIXEL, CLOTH_TOP_Z / PIXEL);
-        poseStack.mulPose(Axis.XP.rotation(clothBend(phase, 0)));
+        poseStack.rotate(Axis.XP.rotation(clothBend(phase, 0)));
         for (int i = 1; i <= segment; i++) {
             poseStack.translate(0.0F, CLOTH_SEGMENT_LENGTH / PIXEL, 0.0F);
-            poseStack.mulPose(Axis.XP.rotation(clothBend(phase, i)));
+            poseStack.rotate(Axis.XP.rotation(clothBend(phase, i)));
         }
     }
 }

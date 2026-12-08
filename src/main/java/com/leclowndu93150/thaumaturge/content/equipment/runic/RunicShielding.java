@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
 
 public final class RunicShielding {
     public static final Identifier MODIFIER_ID = TTIds.rl("runic_shielding");
@@ -31,7 +31,7 @@ public final class RunicShielding {
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             total += InfusionRunicAugmentRecipe.charge(player.getItemBySlot(slot));
         }
-        if (ModList.get().isLoaded(TTIds.CURIOS)) {
+        if (ThaumaturgeCuriosCompat.ENABLED) {
             for (ItemStack curio : ThaumaturgeCuriosCompat.equippedCurios(player)) {
                 total += InfusionRunicAugmentRecipe.charge(curio);
             }

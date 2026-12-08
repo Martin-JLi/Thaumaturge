@@ -15,7 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
 
 final class ShowcaseSubcommand implements AdminSubcommand {
     private static final String POS = "pos";

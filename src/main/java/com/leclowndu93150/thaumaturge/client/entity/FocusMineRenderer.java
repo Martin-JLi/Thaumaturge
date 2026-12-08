@@ -63,8 +63,8 @@ public final class FocusMineRenderer extends EntityRenderer<SpellMine, FocusMine
         int tint = ARGB.colorFromFloat(1.0F, Math.min(r, 1.0F), Math.min(g, 1.0F), Math.min(b, 1.0F));
         poseStack.pushPose();
         poseStack.translate(0.0F, GROUND_LIFT, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.ticks * SPIN_DEGREES_PER_TICK));
-        collector.submitModelPart(model.root, poseStack, RenderTypes.entityCutout(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, null, tint, null);
+        poseStack.rotate(Axis.YP.rotationDegrees(state.ticks * SPIN_DEGREES_PER_TICK));
+        collector.submitModelPart(model.root, poseStack, RenderTypes.entityCutout(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, null, tint);
         poseStack.popPose();
     }
 }

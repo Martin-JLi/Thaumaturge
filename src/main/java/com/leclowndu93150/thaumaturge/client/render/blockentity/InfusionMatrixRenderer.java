@@ -141,10 +141,10 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
         float jitter = state.active ? JITTER_SCALE * startUp * instability(state) : 0.0F;
         poseStack.pushPose();
         poseStack.translate(CENTER, CENTER + (HOVER_BASE + bob(time, state.craftTicks)) * startUp, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees((time % FULL_TURN) * startUp));
-        poseStack.mulPose(Axis.ZP.rotationDegrees((time / PRECESSION_DIVISOR % FULL_TURN) * startUp));
-        poseStack.mulPose(Axis.XP.rotationDegrees(TILT * startUp));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(TILT * startUp));
+        poseStack.rotate(Axis.YP.rotationDegrees((time % FULL_TURN) * startUp));
+        poseStack.rotate(Axis.ZP.rotationDegrees((time / PRECESSION_DIVISOR % FULL_TURN) * startUp));
+        poseStack.rotate(Axis.XP.rotationDegrees(TILT * startUp));
+        poseStack.rotate(Axis.ZP.rotationDegrees(TILT * startUp));
         poseStack.scale(CLUSTER_SCALE, CLUSTER_SCALE, CLUSTER_SCALE);
         submitCube(state, poseStack, collector, 0.0F, 0.0F, 0.0F, 0, 0, 0, CORE_SCALE, 0);
         for (int corner = 0; corner < SATELLITE_COUNT; corner++) {
@@ -191,15 +191,15 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
     private void submitCube(InfusionMatrixRenderState state, PoseStack poseStack, SubmitNodeCollector collector, float x, float y, float z, int a, int b, int c, float scale, int glowPhase) {
         poseStack.pushPose();
         poseStack.translate(x, y, z);
-        poseStack.mulPose(Axis.XP.rotationDegrees(QUARTER_TURN * a));
-        poseStack.mulPose(Axis.YP.rotationDegrees(QUARTER_TURN * b));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(QUARTER_TURN * c));
+        poseStack.rotate(Axis.XP.rotationDegrees(QUARTER_TURN * a));
+        poseStack.rotate(Axis.YP.rotationDegrees(QUARTER_TURN * b));
+        poseStack.rotate(Axis.ZP.rotationDegrees(QUARTER_TURN * c));
         poseStack.scale(scale, scale, scale);
         collector.submitModelPart(model.cube, poseStack, RenderTypes.entityCutout(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
         if (state.active) {
             float alpha = (GLOW_AMPLITUDE * Mth.sin((state.animationTime + glowPhase) / GLOW_PERIOD) + GLOW_BASE) * state.startUp;
             int tint = ARGB.colorFromFloat(alpha, GLOW_RED, GLOW_GREEN, GLOW_BLUE);
-            collector.submitModelPart(model.glow, poseStack, TTFXRenderTypes.entityAdditiveUnlit(state.texture), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null, tint, null);
+            collector.submitModelPart(model.glow, poseStack, TTFXRenderTypes.entityAdditiveUnlit(state.texture), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null, tint);
         }
         poseStack.popPose();
     }
@@ -214,8 +214,8 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
             float width = fanExtent(fan, SALT_WIDTH, FAN_WIDTH_RANGE, FAN_WIDTH_BASE, FAN_WIDTH_DIVISOR) * ramp;
             poseStack.pushPose();
             poseStack.translate(CENTER, CENTER, CENTER);
-            poseStack.mulPose(orientation(fan));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(progress * FULL_TURN));
+            poseStack.rotate(orientation(fan));
+            poseStack.rotate(Axis.ZP.rotationDegrees(progress * FULL_TURN));
             collector.submitCustomGeometry(poseStack, TTFXRenderTypes.SPARKLE, new FanGeometry(length, width, centerAlpha));
             poseStack.popPose();
         }

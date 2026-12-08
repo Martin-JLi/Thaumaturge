@@ -42,8 +42,8 @@ public final class HierophantRenderer extends MobRenderer<EntityEldritchHieropha
         return 0;
     }
     @Override
-    protected AABB getBoundingBoxForCulling(EntityEldritchHierophant entity) {
-        return super.getBoundingBoxForCulling(entity).inflate(CULLING_MARGIN);
+    protected AABB getBoundingBoxForCulling(EntityEldritchHierophant entity, float partialTicks) {
+        return super.getBoundingBoxForCulling(entity, partialTicks).inflate(CULLING_MARGIN);
     }
     @Override
     public Identifier getTextureLocation(HierophantRenderState state) {

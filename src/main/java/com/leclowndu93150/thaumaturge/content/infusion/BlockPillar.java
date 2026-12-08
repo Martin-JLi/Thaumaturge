@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -17,7 +16,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockPillar extends HorizontalDirectionalBlock {
-    public static final MapCodec<BlockPillar> CODEC = simpleCodec(BlockPillar::new);
     private static final float FULL_BRIGHTNESS = 1.0F;
     private static final double[][] NORTH_BOXES = {{0, 0, 0, 16, 8, 16}, {3, 8, 3, 13, 19, 13}, {5, 19, 5, 12, 20, 12}, {4, 20, 4, 12, 23, 12}, {4, 21, 12, 13, 23, 13}, {12, 22, 5, 13, 25, 13},
             {5, 23, 5, 7, 27, 13}, {7, 23, 5, 12, 25, 13}, {7, 25, 5, 13, 26, 13}, {12, 25, 13, 14, 26, 14}, {7, 26, 5, 10, 27, 8}, {7, 26, 7, 15, 28, 15}, {10, 27, 15, 15, 31, 16},
@@ -46,11 +44,6 @@ public final class BlockPillar extends HorizontalDirectionalBlock {
         shapes.put(Direction.SOUTH, DeviceShapes.rotate(north, 0, 2));
         shapes.put(Direction.WEST, DeviceShapes.rotate(north, 0, 3));
         return shapes;
-    }
-
-    @Override
-    protected MapCodec<BlockPillar> codec() {
-        return CODEC;
     }
 
     @Override

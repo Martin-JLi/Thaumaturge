@@ -53,7 +53,7 @@ public final class EldritchGolemRenderer extends ScaledMobRenderer<EntityEldritc
             if (state.isInvisible) {
                 return;
             }
-            collector.order(1).submitModel(core, state, poseStack, CORE_GLOW, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+            collector.order(1).submitModel(core, state, poseStack, CORE_GLOW, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor);
         }
     }
 }

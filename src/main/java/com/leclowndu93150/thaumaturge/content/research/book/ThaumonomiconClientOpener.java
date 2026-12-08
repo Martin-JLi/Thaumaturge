@@ -10,6 +10,6 @@ public final class ThaumonomiconClientOpener {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null)
             return;
-        mc.setScreen(ThaumonomiconBrowserScreen.reopen());
+        mc.gui.setScreen(ThaumonomiconBrowserScreen.reopen());
     }
 }

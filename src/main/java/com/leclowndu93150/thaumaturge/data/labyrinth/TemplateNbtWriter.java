@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.data.labyrinth;
 
 import com.google.common.hash.Hashing;
+import net.minecraft.world.entity.EntityTypes;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import java.io.ByteArrayOutputStream;
@@ -17,7 +18,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockState;
 
 final class TemplateNbtWriter {
@@ -78,7 +79,7 @@ final class TemplateNbtWriter {
 
     private static CompoundTag markerTag(String metadata) {
         CompoundTag tag = new CompoundTag();
-        tag.putString("id", BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(BlockEntityType.STRUCTURE_BLOCK).toString());
+        tag.putString("id", BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(BlockEntityTypes.STRUCTURE_BLOCK).toString());
         tag.putString("mode", MARKER_MODE);
         tag.putString("metadata", metadata);
         return tag;

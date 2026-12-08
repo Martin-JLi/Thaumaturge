@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.eldritch.block;
 
 import com.leclowndu93150.thaumaturge.content.particle.BlockRunesParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -16,8 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchTrap extends BaseEntityBlock {
-    public static final MapCodec<BlockEldritchTrap> CODEC = simpleCodec(BlockEldritchTrap::new);
-
     private static final float CELL_CENTER = 0.5F;
     private static final float RED_BASE = 0.5F;
     private static final float RED_SPREAD = 0.5F;
@@ -30,11 +27,6 @@ public final class BlockEldritchTrap extends BaseEntityBlock {
 
     public BlockEldritchTrap(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockEldritchTrap> codec() {
-        return CODEC;
     }
 
     @Override

@@ -3,7 +3,7 @@ package com.leclowndu93150.thaumaturge.client.screen;
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.MenuThaumatorium;
 import com.leclowndu93150.thaumaturge.network.ClientboundThaumatoriumRecipesPayload;
 import net.minecraft.client.Minecraft;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public final class ThaumatoriumClientHandler {
     private ThaumatoriumClientHandler() {}

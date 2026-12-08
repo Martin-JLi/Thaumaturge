@@ -44,8 +44,8 @@ public final class EldritchGuardianRenderer extends MobRenderer<EntityEldritchGu
     }
 
     static void extractCombat(LivingEntity entity, EldritchGuardianRenderState state, float partialTicks) {
-        HumanoidArm swingingArm = entity.swingingArm == InteractionHand.MAIN_HAND ? entity.getMainArm() : entity.getMainArm().getOpposite();
-        state.meleeSwing = entity.getAttackAnim(partialTicks);
+        HumanoidArm swingingArm = (entity.getCurrentSwing() == null || entity.getCurrentSwing().hand() == InteractionHand.MAIN_HAND) ? entity.getMainArm() : entity.getMainArm().getOpposite();
+        state.meleeSwing = entity.getSwingAnimation(partialTicks);
         state.hurtTime = Math.max(0.0F, entity.hurtTime - partialTicks);
         state.leftHanded = swingingArm == HumanoidArm.LEFT;
     }

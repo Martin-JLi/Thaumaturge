@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.neoforged.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
 import org.jspecify.annotations.Nullable;
 
 final class TaintedHarvest {
@@ -45,7 +45,7 @@ final class TaintedHarvest {
         }
         level.playSound(null, sheep, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, SOUND_VOLUME, SOUND_PITCH);
         sheep.setSheared(true);
-        sheep.spawnAtLocation(level, new ItemStack(Items.PURPLE_WOOL, MIN_WOOL + level.getRandom().nextInt(EXTRA_WOOL + 1)), WOOL_DROP_HEIGHT);
+        sheep.spawnAtLocation(level, new ItemStack(Items.WOOL.purple(), MIN_WOOL + level.getRandom().nextInt(EXTRA_WOOL + 1)), WOOL_DROP_HEIGHT);
         AuraHelper.polluteAura(level, sheep.blockPosition(), SHEARING_FLUX, true);
         sheep.gameEvent(GameEvent.SHEAR, player);
         shears.hurtAndBreak(1, player, hand);

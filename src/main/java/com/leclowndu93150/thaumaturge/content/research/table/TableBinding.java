@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.jspecify.annotations.Nullable;
 
 record TableBinding(@Nullable BlockEntityResearchTable table, ItemStacksResourceHandler handler, BlockPos origin, ContainerLevelAccess access) {

@@ -16,11 +16,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.ClientTickEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class ResearchToastEvents {
@@ -68,6 +68,6 @@ public final class ResearchToastEvents {
         }
         IResearchEntry entry = holder.value();
         Object icon = EntryIconRenderer.resolveIcon(entry, player.tickCount);
-        minecraft.getToastManager().addToast(new ResearchToast(research, Component.translatable(TITLE_KEY), Component.translatable(entry.nameKey()), icon));
+        minecraft.gui.toastManager().addToast(new ResearchToast(research, Component.translatable(TITLE_KEY), Component.translatable(entry.nameKey()), icon));
     }
 }

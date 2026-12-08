@@ -1,6 +1,10 @@
 package com.leclowndu93150.thaumaturge.data.worldgen.biome;
 
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityTypes;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTPlacedFeatures;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
@@ -21,7 +25,7 @@ import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
+import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public final class TTBiomes {
@@ -57,13 +61,18 @@ public final class TTBiomes {
 
     private TTBiomes() {}
 
+    /** Same count provider as {@code MobSpawnSettings.Builder#addSpawn(EntityType, int, int, int)} (26.3 SpawnerData takes an IntProvider). */
+    public static IntProvider spawnCount(int min, int max) {
+        return min == max ? new ConstantInt(min) : new UniformInt(min, max);
+    }
+
     private static ResourceKey<Biome> key(String path) {
         return ResourceKey.create(Registries.BIOME, TTIds.rl(path));
     }
 
     public static void bootstrap(BootstrapContext<Biome> context) {
         HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
-        HolderGetter<ConfiguredWorldCarver<?>> carvers = context.lookup(Registries.CONFIGURED_CARVER);
+        HolderGetter<WorldCarver> carvers = context.lookup(Registries.CARVER);
         context.register(MAGICAL_FOREST, magicalForest(placed, carvers));
         context.register(MAGICAL_FOREST_CAVES, magicalForestCaves(placed, carvers));
         context.register(EERIE, eerie(placed, carvers));
@@ -80,16 +89,16 @@ public final class TTBiomes {
         BiomeDefaultFeatures.addSurfaceFreezing(generation);
     }
 
-    private static Biome magicalForest(HolderGetter<PlacedFeature> placed, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+    private static Biome magicalForest(HolderGetter<PlacedFeature> placed, HolderGetter<WorldCarver> carvers) {
         MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.farmAnimals(mobs);
         BiomeDefaultFeatures.commonSpawns(mobs);
-        mobs.addSpawn(MobCategory.CREATURE, 2, new MobSpawnSettings.SpawnerData(EntityType.WOLF, 1, 3));
-        mobs.addSpawn(MobCategory.CREATURE, 2, new MobSpawnSettings.SpawnerData(EntityType.HORSE, 1, 3));
-        mobs.addSpawn(MobCategory.MONSTER, 3, new MobSpawnSettings.SpawnerData(EntityType.WITCH, 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 3, new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 1, new MobSpawnSettings.SpawnerData(EntityType.VEX, 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 20, new MobSpawnSettings.SpawnerData(TTEntities.WISP.get(), 1, 2));
+        mobs.addSpawn(EntityTypes.WOLF, MobCategory.CREATURE, 2, spawnCount(1, 3));
+        mobs.addSpawn(EntityTypes.HORSE, MobCategory.CREATURE, 2, spawnCount(1, 3));
+        mobs.addSpawn(EntityTypes.WITCH, MobCategory.MONSTER, 3, spawnCount(1, 1));
+        mobs.addSpawn(EntityTypes.ENDERMAN, MobCategory.MONSTER, 3, spawnCount(1, 1));
+        mobs.addSpawn(EntityTypes.VEX, MobCategory.MONSTER, 1, spawnCount(1, 1));
+        mobs.addSpawn(TTEntities.WISP.get(), MobCategory.MONSTER, 20, spawnCount(1, 2));
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
         globalGeneration(generation);
@@ -103,15 +112,15 @@ public final class TTBiomes {
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation, false);
 
         return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(MAGICAL_FOREST_TEMPERATURE).downfall(MAGICAL_FOREST_DOWNFALL)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, OverworldBiomes.calculateSkyColor(MAGICAL_FOREST_TEMPERATURE))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(OverworldBiomes.calculateSkyColor(MAGICAL_FOREST_TEMPERATURE)))
                 .specialEffects(new BiomeSpecialEffects.Builder().waterColor(MAGICAL_FOREST_WATER).grassColorOverride(MAGICAL_FOREST_GRASS).foliageColorOverride(MAGICAL_FOREST_FOLIAGE).build())
                 .mobSpawnSettings(mobs.build()).generationSettings(generation.build()).build();
     }
 
-    private static Biome magicalForestCaves(HolderGetter<PlacedFeature> placed, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+    private static Biome magicalForestCaves(HolderGetter<PlacedFeature> placed, HolderGetter<WorldCarver> carvers) {
         MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.commonSpawns(mobs);
-        mobs.addSpawn(MobCategory.MONSTER, 20, new MobSpawnSettings.SpawnerData(TTEntities.WISP.get(), 1, 2));
+        mobs.addSpawn(TTEntities.WISP.get(), MobCategory.MONSTER, 20, spawnCount(1, 2));
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
         globalGeneration(generation);
@@ -129,21 +138,21 @@ public final class TTBiomes {
         generation.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION, TTPlacedFeatures.MAGICAL_CAVE_NODES);
 
         return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(MAGICAL_FOREST_TEMPERATURE).downfall(MAGICAL_FOREST_DOWNFALL)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, OverworldBiomes.calculateSkyColor(MAGICAL_FOREST_TEMPERATURE))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(OverworldBiomes.calculateSkyColor(MAGICAL_FOREST_TEMPERATURE)))
                 .specialEffects(new BiomeSpecialEffects.Builder().waterColor(MAGICAL_FOREST_WATER).grassColorOverride(MAGICAL_FOREST_GRASS).foliageColorOverride(MAGICAL_FOREST_FOLIAGE).build())
                 .mobSpawnSettings(mobs.build()).generationSettings(generation.build()).build();
     }
 
-    private static Biome eerie(HolderGetter<PlacedFeature> placed, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+    private static Biome eerie(HolderGetter<PlacedFeature> placed, HolderGetter<WorldCarver> carvers) {
         MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.commonSpawns(mobs);
-        mobs.addSpawn(MobCategory.AMBIENT, 3, new MobSpawnSettings.SpawnerData(EntityType.BAT, 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 8, new MobSpawnSettings.SpawnerData(EntityType.WITCH, 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 4, new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 32, new MobSpawnSettings.SpawnerData(TTEntities.BRAINY_ZOMBIE.get(), 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 8, new MobSpawnSettings.SpawnerData(TTEntities.GIANT_BRAINY_ZOMBIE.get(), 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 3, new MobSpawnSettings.SpawnerData(TTEntities.WISP.get(), 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 1, new MobSpawnSettings.SpawnerData(TTEntities.ELDRITCH_GUARDIAN.get(), 1, 1));
+        mobs.addSpawn(EntityTypes.BAT, MobCategory.AMBIENT, 3, spawnCount(1, 1));
+        mobs.addSpawn(EntityTypes.WITCH, MobCategory.MONSTER, 8, spawnCount(1, 1));
+        mobs.addSpawn(EntityTypes.ENDERMAN, MobCategory.MONSTER, 4, spawnCount(1, 1));
+        mobs.addSpawn(TTEntities.BRAINY_ZOMBIE.get(), MobCategory.MONSTER, 32, spawnCount(1, 1));
+        mobs.addSpawn(TTEntities.GIANT_BRAINY_ZOMBIE.get(), MobCategory.MONSTER, 8, spawnCount(1, 1));
+        mobs.addSpawn(TTEntities.WISP.get(), MobCategory.MONSTER, 3, spawnCount(1, 1));
+        mobs.addSpawn(TTEntities.ELDRITCH_GUARDIAN.get(), MobCategory.MONSTER, 1, spawnCount(1, 1));
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
         globalGeneration(generation);
@@ -154,16 +163,16 @@ public final class TTBiomes {
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_PLAIN);
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
 
-        return new Biome.BiomeBuilder().hasPrecipitation(false).temperature(EERIE_TEMPERATURE).downfall(0.0F).setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.opaque(EERIE_SKY))
+        return new Biome.BiomeBuilder().hasPrecipitation(false).temperature(EERIE_TEMPERATURE).downfall(0.0F).setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(EERIE_SKY))
                 .specialEffects(new BiomeSpecialEffects.Builder().waterColor(EERIE_WATER).grassColorOverride(EERIE_GRASS).foliageColorOverride(EERIE_GRASS).build()).mobSpawnSettings(mobs.build())
                 .generationSettings(generation.build()).build();
     }
 
-    private static Biome taintedLands(HolderGetter<PlacedFeature> placed, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+    private static Biome taintedLands(HolderGetter<PlacedFeature> placed, HolderGetter<WorldCarver> carvers) {
         MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.farmAnimals(mobs);
-        mobs.addSpawn(MobCategory.AMBIENT, TAINTED_LANDS_BAT_WEIGHT, new MobSpawnSettings.SpawnerData(EntityType.BAT, TAINTED_LANDS_BAT_GROUP, TAINTED_LANDS_BAT_GROUP));
-        mobs.addSpawn(MobCategory.MONSTER, TAINTED_LANDS_TAINTACLE_WEIGHT, new MobSpawnSettings.SpawnerData(TTEntities.TAINTACLE.get(), 1, 1));
+        mobs.addSpawn(EntityTypes.BAT, MobCategory.AMBIENT, TAINTED_LANDS_BAT_WEIGHT, spawnCount(TAINTED_LANDS_BAT_GROUP, TAINTED_LANDS_BAT_GROUP));
+        mobs.addSpawn(TTEntities.TAINTACLE.get(), MobCategory.MONSTER, TAINTED_LANDS_TAINTACLE_WEIGHT, spawnCount(1, 1));
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
         globalGeneration(generation);
@@ -175,19 +184,20 @@ public final class TTBiomes {
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TTPlacedFeatures.TAINT_BIOME);
 
         return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(TAINTED_LANDS_TEMPERATURE).downfall(TAINTED_LANDS_DOWNFALL)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.opaque(TAINTED_LANDS_SKY)).setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.opaque(TAINTED_LANDS_WATER_FOG))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(TAINTED_LANDS_SKY))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(TAINTED_LANDS_WATER_FOG))
                 .specialEffects(new BiomeSpecialEffects.Builder().waterColor(TAINTED_LANDS_WATER).grassColorOverride(TAINTED_LANDS_GRASS).foliageColorOverride(TAINTED_LANDS_FOLIAGE).build())
                 .mobSpawnSettings(mobs.build()).generationSettings(generation.build()).build();
     }
 
-    private static Biome eldritch(HolderGetter<PlacedFeature> placed, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+    private static Biome eldritch(HolderGetter<PlacedFeature> placed, HolderGetter<WorldCarver> carvers) {
         MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
-        mobs.addSpawn(MobCategory.MONSTER, 1, new MobSpawnSettings.SpawnerData(TTEntities.INHABITED_ZOMBIE.get(), 1, 1));
-        mobs.addSpawn(MobCategory.MONSTER, 1, new MobSpawnSettings.SpawnerData(TTEntities.ELDRITCH_GUARDIAN.get(), 1, 1));
+        mobs.addSpawn(TTEntities.INHABITED_ZOMBIE.get(), MobCategory.MONSTER, 1, spawnCount(1, 1));
+        mobs.addSpawn(TTEntities.ELDRITCH_GUARDIAN.get(), MobCategory.MONSTER, 1, spawnCount(1, 1));
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
 
         return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(ELDRITCH_TEMPERATURE).downfall(ELDRITCH_DOWNFALL)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, OverworldBiomes.calculateSkyColor(ELDRITCH_TEMPERATURE))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(OverworldBiomes.calculateSkyColor(ELDRITCH_TEMPERATURE)))
                 .specialEffects(new BiomeSpecialEffects.Builder().waterColor(NORMAL_WATER_COLOR).build()).mobSpawnSettings(mobs.build()).generationSettings(generation.build()).build();
     }
 }

@@ -40,7 +40,7 @@ public final class NodeTransducerRenderer implements BlockEntityRenderer<BlockEn
     public void submit(NodeTransducerRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(ANCHOR_X, ANCHOR_Y, ANCHOR_Z);
-        poseStack.mulPose(Axis.XP.rotationDegrees(QUARTER_TURN));
+        poseStack.rotate(Axis.XP.rotationDegrees(QUARTER_TURN));
         NodeStabilizerRenderer.submitTransducerParts(state.count, state.status, state.ticks, poseStack, collector, state.light);
         poseStack.popPose();
     }

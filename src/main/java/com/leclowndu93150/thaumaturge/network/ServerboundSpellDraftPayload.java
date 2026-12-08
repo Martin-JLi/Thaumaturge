@@ -10,7 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundSpellDraftPayload(BlockPos pos, String name, Spell spell) implements CustomPacketPayload {
     public static final Type<ServerboundSpellDraftPayload> TYPE = new Type<>(TTIds.rl("spell_draft"));

@@ -46,7 +46,7 @@ public final class HoverRingLayer extends RenderLayer<AvatarRenderState, PlayerM
         getParentModel().body.translateAndRotate(poseStack);
         poseStack.translate(0.0F, RING_Y, RING_Z);
         submitQuad(poseStack, collector, renderType, OUTER_SIZE, OUTER_COLOR, v0);
-        poseStack.mulPose(Axis.YP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.YP.rotationDegrees(HALF_TURN));
         poseStack.translate(0.0F, 0.0F, INNER_Z);
         submitQuad(poseStack, collector, renderType, INNER_SIZE, INNER_COLOR, v0);
         poseStack.popPose();

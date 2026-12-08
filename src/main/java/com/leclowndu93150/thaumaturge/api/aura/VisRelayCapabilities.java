@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.api.aura;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import net.neoforged.neoforge.capabilities.BlockCapability;
+import com.leclowndu93150.thaumaturge.platform.neoforge.capabilities.BlockCapability;
 import org.jspecify.annotations.Nullable;
 
 /**

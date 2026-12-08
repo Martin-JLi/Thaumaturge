@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.equipment;
 
+import com.leclowndu93150.thaumaturge.mixin.client.renderer.entity.LivingEntityRendererInvoker;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.equipment.hover.HoverManager;
 import net.minecraft.client.entity.ClientAvatarEntity;
@@ -9,12 +10,12 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.EntityRenderersEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.renderstate.AvatarRenderStateModifier;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class HoverRenderEvents {
@@ -25,7 +26,7 @@ public final class HoverRenderEvents {
         for (PlayerModelType skin : event.getSkins()) {
             AvatarRenderer<AbstractClientPlayer> renderer = event.getPlayerRenderer(skin);
             if (renderer != null) {
-                renderer.addLayer(new HoverRingLayer(renderer));
+                ((LivingEntityRendererInvoker) renderer).thaumaturge$addLayer(new HoverRingLayer(renderer));
             }
         }
     }

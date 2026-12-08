@@ -81,7 +81,7 @@ public final class EldritchObeliskRenderer implements BlockEntityRenderer<BlockE
     private static void submitEndCap(PoseStack poseStack, SubmitNodeCollector collector, RenderType capType, int light, float height, Axis tilt) {
         poseStack.pushPose();
         poseStack.translate(CENTER, height, CENTER);
-        poseStack.mulPose(tilt.rotationDegrees(QUARTER_TURN_DEGREES));
+        poseStack.rotate(tilt.rotationDegrees(QUARTER_TURN_DEGREES));
         submitCap(CAP_MODEL, poseStack, collector, capType, light);
         poseStack.popPose();
     }

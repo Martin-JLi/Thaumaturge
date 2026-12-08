@@ -11,7 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 public record ConnectedStairsModel(FrameKit side, FrameKit top, FrameKit bottom, Identifier particle, Optional<TagKey<Block>> group) implements CustomUnbakedBlockStateModel {
     public static final Identifier TYPE = TTIds.rl("connected_stairs");

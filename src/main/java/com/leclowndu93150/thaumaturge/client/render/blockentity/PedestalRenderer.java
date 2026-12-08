@@ -74,7 +74,7 @@ public final class PedestalRenderer<T extends BlockEntityPedestal> implements Bl
         }
         poseStack.pushPose();
         poseStack.translate(CENTER, state.height, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.spin));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.spin));
         poseStack.scale(itemScale, itemScale, itemScale);
         poseStack.translate(0.0F, state.groundLift, 0.0F);
         state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

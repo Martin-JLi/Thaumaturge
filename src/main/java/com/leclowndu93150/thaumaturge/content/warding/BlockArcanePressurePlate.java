@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +20,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockArcanePressurePlate extends PressurePlateBlock {
-    public static final MapCodec<BlockArcanePressurePlate> CODEC = simpleCodec(BlockArcanePressurePlate::new);
     public static final int MODE_EVERYONE = 0;
     public static final int MODE_ACCESS_ONLY = 1;
     public static final int MODE_ALL_BUT_ACCESS = 2;
@@ -34,12 +32,6 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
 
     public BlockArcanePressurePlate(Properties properties) {
         super(BlockSetType.OAK, properties);
-    }
-
-    @Override
-    @SuppressWarnings("unchecked")
-    public MapCodec<PressurePlateBlock> codec() {
-        return (MapCodec<PressurePlateBlock>) (MapCodec<?>) CODEC;
     }
 
     @Override

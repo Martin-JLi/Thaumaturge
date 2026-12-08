@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.world.crystal;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -31,7 +30,6 @@ public final class BlockCrystal extends Block {
     public static final IntegerProperty GENERATION = IntegerProperty.create("gen", MIN_GENERATION, MAX_GENERATION);
 
     private static final Direction[] DIRECTIONS = Direction.values();
-    private static final MapCodec<BlockCrystal> CODEC = simpleCodec(properties -> new BlockCrystal(properties, null, false));
     private static final int MAX_SPAWN_SIZE = 0;
     private static final int GROWTH_LIMIT_BASE = 5;
     private static final int GROWTH_BONUS_VALUES = 3;
@@ -56,11 +54,6 @@ public final class BlockCrystal extends Block {
         registerDefaultState(stateDefinition.any().setValue(GENERATION, MIN_GENERATION).setValue(SIZE, 0));
         this.flux = flux;
         this.aspect = aspect;
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     public @Nullable ResourceKey<IAspect> aspect() {

@@ -11,7 +11,7 @@ import com.leclowndu93150.thaumaturge.content.infusion.InfusionEnchantmentRecipe
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;

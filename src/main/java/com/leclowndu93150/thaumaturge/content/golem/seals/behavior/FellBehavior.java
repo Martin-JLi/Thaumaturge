@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayer;
 
 public final class FellBehavior extends CellWorkBehavior {
     private static final int STAGGER = 33;

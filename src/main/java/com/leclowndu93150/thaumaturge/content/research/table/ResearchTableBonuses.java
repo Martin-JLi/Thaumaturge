@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredBlock;
 import org.jspecify.annotations.Nullable;
 
 final class ResearchTableBonuses {

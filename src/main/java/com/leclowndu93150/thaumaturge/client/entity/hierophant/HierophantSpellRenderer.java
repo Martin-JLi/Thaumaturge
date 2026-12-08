@@ -51,7 +51,7 @@ public final class HierophantSpellRenderer<T extends AbstractHierophantSpell> ex
         state.fade = Mth.clamp((entity.lifetime() - state.age) / FADE_TICKS, 0, 1);
     }
     @Override
-    protected AABB getBoundingBoxForCulling(T entity) {
+    protected AABB getBoundingBoxForCulling(T entity, float partialTicks) {
         return entity.getBoundingBox().inflate(CULLING_MARGIN);
     }
     @Override
@@ -61,9 +61,9 @@ public final class HierophantSpellRenderer<T extends AbstractHierophantSpell> ex
         if (shape == Shape.CRESCENT) {
             final Vec3 displacement = state.direction.scale(state.age * EntityHierophantCrescent.SPEED);
             pose.translate(displacement.x, displacement.y, displacement.z);
-            pose.mulPose(Axis.YP.rotationDegrees(-state.yaw));
-            pose.mulPose(Axis.XP.rotation(state.pitch));
-            pose.mulPose(Axis.ZP.rotationDegrees(state.left ? -12 : 12));
+            pose.rotate(Axis.YP.rotationDegrees(-state.yaw));
+            pose.rotate(Axis.XP.rotation(state.pitch));
+            pose.rotate(Axis.ZP.rotationDegrees(state.left ? -12 : 12));
         }
         collector.submitCustomGeometry(pose, HierophantRenderTypes.SPELL, (transform, buffer) -> {
             switch (shape) {

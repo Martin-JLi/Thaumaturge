@@ -24,12 +24,12 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.fluids.FluidStack;
+import com.leclowndu93150.thaumaturge.platform.neoforge.fluids.FluidType;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.fluid.FluidResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.fluid.FluidStacksResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.jspecify.annotations.Nullable;
 
 public class BlockEntitySpa extends AbstractSyncedBlockEntity implements MenuProvider {

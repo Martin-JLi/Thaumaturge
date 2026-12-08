@@ -71,10 +71,13 @@ public final class JarBrainRenderer implements BlockEntityRenderer<BlockEntityJa
     public void submit(JarBrainRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(CENTER, BRAIN_ANCHOR_Y - state.bobOffset, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(QUARTER_TURN - state.yawRadians * Mth.RAD_TO_DEG));
-        poseStack.mulPose(Axis.XP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.YP.rotationDegrees(QUARTER_TURN - state.yawRadians * Mth.RAD_TO_DEG));
+        poseStack.rotate(Axis.XP.rotationDegrees(HALF_TURN));
         poseStack.scale(BRAIN_SCALE, BRAIN_SCALE, BRAIN_SCALE);
-        collector.submitModel(brain, state, poseStack, BRAIN_TEXTURE, state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress);
+        collector.submitModel(brain, state, poseStack, BRAIN_TEXTURE, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(brain, state, poseStack, brain.renderType(BRAIN_TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
         poseStack.popPose();
         if (state.storedXp > 0) {
             TextureAtlasSprite glow = sprites.get(JarRenderer.ANIMATED_GLOW_SPRITE);
@@ -82,7 +85,7 @@ public final class JarBrainRenderer implements BlockEntityRenderer<BlockEntityJa
         }
         poseStack.pushPose();
         poseStack.translate(CENTER, BRINE_ANCHOR_Y, CENTER);
-        poseStack.mulPose(Axis.XP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.XP.rotationDegrees(HALF_TURN));
         collector.submitModelPart(brine.root, poseStack, TTVolumeRenderTypes.entityTranslucentTestOnly(BRINE_TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
         poseStack.popPose();
     }

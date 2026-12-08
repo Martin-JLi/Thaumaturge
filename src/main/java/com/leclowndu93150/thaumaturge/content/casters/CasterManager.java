@@ -37,7 +37,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
 import org.jspecify.annotations.Nullable;
 
 public final class CasterManager {
@@ -182,7 +182,7 @@ public final class CasterManager {
         Inventory inventory = player.getInventory();
         List<FocusStore> stores = IntStream.range(0, Inventory.INVENTORY_SIZE).filter(slot -> isPouch(inventory.getItem(slot))).<FocusStore>mapToObj(slot -> pouchInInventory(inventory, slot))
                 .collect(Collectors.toCollection(ArrayList::new));
-        if (ModList.get().isLoaded(TTIds.CURIOS)) {
+        if (ThaumaturgeCuriosCompat.ENABLED) {
             ThaumaturgeCuriosCompat.equippedPouches(player, CasterManager::isPouch).forEach(ref -> stores.add(pouchWorn(ref)));
         }
         return stores;
@@ -193,7 +193,7 @@ public final class CasterManager {
     }
 
     private static PouchStore pouchWorn(CurioPouchRef ref) {
-        return new PouchStore(ref::stack, pouch -> ref.handler().setStackInSlot(ref.slot(), pouch.copy()));
+        return new PouchStore(ref::stack, pouch -> ref.setStack(pouch.copy()));
     }
 
     private static boolean isPouch(ItemStack stack) {

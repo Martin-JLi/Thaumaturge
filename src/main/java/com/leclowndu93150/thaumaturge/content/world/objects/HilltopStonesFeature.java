@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.content.aura.node.NodeGenerator;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -16,12 +16,11 @@ import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
-public final class HilltopStonesFeature extends Feature<NoneFeatureConfiguration> {
+public final class HilltopStonesFeature implements Feature {
     private static final int MIN_HEIGHT = 85;
     private static final int RING_RADIUS = 3;
     private static final int SAMPLE_RADIUS = 2;
@@ -37,15 +36,18 @@ public final class HilltopStonesFeature extends Feature<NoneFeatureConfiguration
     private static final int[][] SITE_OFFSETS = {{0, 0}, {SAMPLE_RADIUS, 0}, {-SAMPLE_RADIUS, 0}, {0, SAMPLE_RADIUS}, {0, -SAMPLE_RADIUS}};
     private static final int[][] PILLAR_OFFSETS = {{3, 1}, {3, -1}, {-3, 1}, {-3, -1}, {1, 3}, {-1, 3}, {1, -3}, {-1, -3}};
 
-    public HilltopStonesFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public static final HilltopStonesFeature INSTANCE = new HilltopStonesFeature();
+    public static final MapCodec<HilltopStonesFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    private HilltopStonesFeature() {}
+
+    @Override
+    public MapCodec<HilltopStonesFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         for (int[] offset : SITE_OFFSETS) {
             if (!isValidSpawn(level, origin.getX() + offset[0], origin.getY(), origin.getZ() + offset[1])) {
                 return false;

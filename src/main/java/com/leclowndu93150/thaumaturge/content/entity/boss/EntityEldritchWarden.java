@@ -322,7 +322,7 @@ public class EntityEldritchWarden extends EntityThaumaturgeBoss implements Range
     private void screech(ServerLevel level, LivingEntity target) {
         Vec3 facing = Vec3.directionFromRotation(0.0F, getYRot());
         target.push(facing.x * SCREECH_PUSH, SCREECH_LIFT, facing.z * SCREECH_PUSH);
-        target.hurtMarked = true;
+        target.syncVelocity = true;
         target.addEffect(new MobEffectInstance(MobEffects.WITHER, SCREECH_EFFECT_TICKS, 0));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SCREECH_EFFECT_TICKS, 0));
         if (target instanceof ServerPlayer player) {

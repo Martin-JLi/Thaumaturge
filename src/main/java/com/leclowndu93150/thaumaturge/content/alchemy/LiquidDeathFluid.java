@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import com.leclowndu93150.thaumaturge.platform.neoforge.fluids.BaseFlowingFluid;
 
 public abstract class LiquidDeathFluid extends BaseFlowingFluid {
     private static final float MAX_AMOUNT = 8.0F;

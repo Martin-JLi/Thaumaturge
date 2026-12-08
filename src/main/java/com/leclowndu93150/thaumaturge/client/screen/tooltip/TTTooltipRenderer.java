@@ -30,6 +30,6 @@ public final class TTTooltipRenderer {
                 }
             }
         }
-        graphics.tooltip(font, built, x, y, DefaultTooltipPositioner.INSTANCE, null);
+        graphics.tooltip(font, built, x, y, DefaultTooltipPositioner.INSTANCE, null, true);
     }
 }

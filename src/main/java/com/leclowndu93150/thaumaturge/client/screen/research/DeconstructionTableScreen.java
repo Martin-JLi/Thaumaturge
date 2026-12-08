@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.screen.research;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectComponents;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -19,7 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public final class DeconstructionTableScreen extends AbstractTTContainerScreen<MenuDeconstructionTable> {
@@ -73,7 +74,7 @@ public final class DeconstructionTableScreen extends AbstractTTContainerScreen<M
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             BlockEntityDeconstructionTable table = menu.blockEntity();
             if (table != null && table.resultAspect() != null && event.x() >= leftPos + RESULT_X && event.x() < leftPos + RESULT_X + RESULT_SIZE && event.y() >= topPos + RESULT_Y
                     && event.y() < topPos + RESULT_Y + RESULT_SIZE) {

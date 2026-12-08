@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.config;
 
 import com.leclowndu93150.thaumaturge.config.labyrinth.LabyrinthConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.ModConfigSpec;
 
 public final class ThaumaturgeServerConfig {
     public static final ModConfigSpec SPEC;

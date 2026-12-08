@@ -1,5 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.golem;
 
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import com.leclowndu93150.thaumaturge.client.effect.TTWorldSubmits;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealArea;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealPos;
@@ -16,7 +18,7 @@ import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -29,15 +31,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-@EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class SealWorldRenderer {
     private static final String TEXTURES_PREFIX = "textures/";
     private static final String PNG_SUFFIX = ".png";
@@ -72,12 +69,12 @@ public final class SealWorldRenderer {
 
     private SealWorldRenderer() {}
 
-    @SubscribeEvent
-    public static void onRender(RenderLevelStageEvent.AfterWeather event) {
+    /** Submits the seal markers; called from {@code WorldRenderHooks} during level submit collection. */
+    public static void submit(LevelRenderContext context) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         ClientLevel level = mc.level;
-        if (player == null || level == null || mc.options.hideGui || !GolemRenderer.isHoldingSealDisplayer(player)) {
+        if (player == null || level == null || mc.gui.hud.isHidden() || !GolemRenderer.isHoldingSealDisplayer(player)) {
             return;
         }
         Map<SealPos, SealEntity> seals = ClientSealHolder.all();
@@ -85,19 +82,17 @@ public final class SealWorldRenderer {
             return;
         }
         boolean seeThrough = player.isShiftKeyDown();
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
-        Overlay overlay = new Overlay(level, player, event.getPoseStack().last().pose(), mc.gameRenderer.getMainCamera().position(), partial, mc.getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS));
+        Overlay overlay = new Overlay(level, player, new Matrix4f(), mc.gameRenderer.mainCamera().position(), partial, mc.getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS));
         List<SealFrame> frames = overlay.collect(seals.values());
-        flush(buffers, seeThrough ? SealRenderTypes.RING_SEE_THROUGH : SealRenderTypes.RING, frames, overlay::ring);
-        flush(buffers, seeThrough ? SealRenderTypes.ICON_SEE_THROUGH : SealRenderTypes.ICON, frames, overlay::icon);
-        flush(buffers, seeThrough ? SealRenderTypes.CORNER_SEE_THROUGH : SealRenderTypes.CORNER, frames, overlay::corners);
+        OrderedSubmitNodeCollector collector = context.submitNodeCollector();
+        flush(collector, seeThrough ? SealRenderTypes.RING_SEE_THROUGH : SealRenderTypes.RING, frames, overlay::ring);
+        flush(collector, seeThrough ? SealRenderTypes.ICON_SEE_THROUGH : SealRenderTypes.ICON, frames, overlay::icon);
+        flush(collector, seeThrough ? SealRenderTypes.CORNER_SEE_THROUGH : SealRenderTypes.CORNER, frames, overlay::corners);
     }
 
-    private static void flush(MultiBufferSource.BufferSource buffers, RenderType type, List<SealFrame> frames, BiConsumer<SealFrame, VertexConsumer> painter) {
-        VertexConsumer consumer = buffers.getBuffer(type);
-        frames.forEach(frame -> painter.accept(frame, consumer));
-        buffers.endBatch(type);
+    private static void flush(OrderedSubmitNodeCollector collector, RenderType type, List<SealFrame> frames, BiConsumer<SealFrame, VertexConsumer> painter) {
+        TTWorldSubmits.afterTerrain(collector, type, (unused, consumer) -> frames.forEach(frame -> painter.accept(frame, consumer)));
     }
 
     private static Identifier iconSprite(SealEntity seal) {

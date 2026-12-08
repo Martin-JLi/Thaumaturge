@@ -12,7 +12,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.DynamicBlockStateModel;
 import org.jspecify.annotations.Nullable;
 
 public final class ConnectedBlockStateModel implements DynamicBlockStateModel {

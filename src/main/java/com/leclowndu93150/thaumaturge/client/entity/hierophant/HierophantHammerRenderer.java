@@ -48,7 +48,7 @@ public final class HierophantHammerRenderer extends EntityRenderer<EntityHieroph
         state.pose.actionTicks = HierophantAction.THROW.release();
     }
     @Override
-    protected AABB getBoundingBoxForCulling(EntityHierophantHammer entity) {
+    protected AABB getBoundingBoxForCulling(EntityHierophantHammer entity, float partialTicks) {
         return entity.getBoundingBox().inflate(CULLING_MARGIN);
     }
     @Override
@@ -57,11 +57,11 @@ public final class HierophantHammerRenderer extends EntityRenderer<EntityHieroph
         final Vec3 palm = HierophantSockets.release(HierophantAction.THROW, false).scale(1 / UNITS_PER_BLOCK);
         pose.pushPose();
         pose.translate(state.displacement.x, state.displacement.y, state.displacement.z);
-        pose.mulPose(Axis.YP.rotationDegrees(180 - state.casterYaw));
+        pose.rotate(Axis.YP.rotationDegrees(180 - state.casterYaw));
         pose.scale(-EntityEldritchHierophant.MODEL_SCALE, -EntityEldritchHierophant.MODEL_SCALE, EntityEldritchHierophant.MODEL_SCALE);
-        pose.mulPose(Axis.XP.rotationDegrees(state.age * SPIN_PER_TICK));
+        pose.rotate(Axis.XP.rotationDegrees(state.age * SPIN_PER_TICK));
         pose.translate(palm.x, palm.y + MODEL_BASE_OFFSET, -palm.z);
-        collector.submitModel(model, state.pose, pose, HierophantRenderTypes.HAMMER, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        collector.submitModel(model, state.pose, pose, HierophantRenderTypes.HAMMER, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         pose.popPose();
     }
 }

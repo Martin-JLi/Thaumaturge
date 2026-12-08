@@ -148,7 +148,7 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
             float bob = FOCUS_BOB_AMPLITUDE * Mth.sin(FOCUS_BOB_SWAY * Mth.sin(time / FOCUS_BOB_PERIOD) + FOCUS_BOB_SWAY);
             poseStack.pushPose();
             poseStack.translate(CENTER, FOCUS_HEIGHT + bob, CENTER);
-            poseStack.mulPose(Axis.YP.rotationDegrees(time % FULL_TURN));
+            poseStack.rotate(Axis.YP.rotationDegrees(time % FULL_TURN));
             poseStack.translate(0.0F, state.focusLift, 0.0F);
             state.focus.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
@@ -184,7 +184,7 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
         float blue = ARGB.blueFloat(color);
         poseStack.pushPose();
         poseStack.translate(x, y, z);
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.additive(ParticleTextures.STAR_GLINT), (pose, buffer) -> {
             for (int corner = 0; corner < GLOW_CORNER_X.length; corner++) {
                 float cornerX = GLOW_CORNER_X[corner];
@@ -207,8 +207,8 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
         float lean = pan * Mth.DEG_TO_RAD;
         poseStack.pushPose();
         poseStack.translate(x, y, z);
-        poseStack.mulPose(rayAim(inwardX, inwardZ, lean));
-        poseStack.mulPose(Axis.YP.rotationDegrees(spin));
+        poseStack.rotate(rayAim(inwardX, inwardZ, lean));
+        poseStack.rotate(Axis.YP.rotationDegrees(spin));
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.SPARKLE, (pose, buffer) -> writeRayFan(pose, buffer, color, girth, reach));
         poseStack.popPose();
     }

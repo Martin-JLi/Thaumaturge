@@ -7,9 +7,9 @@ import java.util.Objects;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.transfer.transaction.RootCommitJournal;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.RootCommitJournal;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.SnapshotJournal;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public final class SingleAspectStorage {

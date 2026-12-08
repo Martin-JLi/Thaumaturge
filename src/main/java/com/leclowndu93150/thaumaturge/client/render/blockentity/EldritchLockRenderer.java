@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import net.minecraft.util.LightCoordsUtil;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.eldritch.lock.BlockEldritchLock;
 import com.leclowndu93150.thaumaturge.content.eldritch.lock.BlockEntityEldritchLock;
@@ -93,7 +94,7 @@ public final class EldritchLockRenderer implements BlockEntityRenderer<BlockEnti
         state.count = lock.getCount();
         state.facing = lock.getBlockState().getValue(BlockEldritchLock.FACING);
         if (lock.getLevel() != null) {
-            state.lightCoords = LevelRenderer.getLightCoords(lock.getLevel(), lock.getBlockPos().relative(state.facing));
+            state.lightCoords = LightCoordsUtil.getLightCoords(lock.getLevel(), lock.getBlockPos().relative(state.facing));
         }
         state.animationTime = EldritchObeliskRenderer.animationTime(partialTicks);
         state.tablet = null;
@@ -122,7 +123,7 @@ public final class EldritchLockRenderer implements BlockEntityRenderer<BlockEnti
             float lift = PLATE_HALF_DEPTH + TABLET_LIFT;
             poseStack.pushPose();
             poseStack.translate(hub[0] + lift * facing.getStepX(), TABLET_Y + hub[1] - CENTER, hub[2] + lift * facing.getStepZ());
-            poseStack.mulPose(Axis.YP.rotationDegrees(tabletYaw(facing) + FLIP_DEGREES));
+            poseStack.rotate(Axis.YP.rotationDegrees(tabletYaw(facing) + FLIP_DEGREES));
             poseStack.scale(TABLET_SCALE, TABLET_SCALE, TABLET_SCALE);
             state.tablet.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);
             poseStack.popPose();

@@ -1,0 +1,48 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.leclowndu93150.thaumaturge.platform.mixin.events",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AttributeSupplierBuilderAccessor",
+    "BlockBehaviourMixin",
+    "BoneMealItemMixin",
+    "BlockInvoker",
+    "BlockItemMixin",
+    "BlockMixin",
+    "BlockStateBaseMixin",
+    "BuiltInPackSourceAccessor",
+    "ChunkMapMixin",
+    "EntityMixin",
+    "ExperienceOrbMixin",
+    "FinalizeSpawnMixin",
+    "ItemEntityMixin",
+    "ItemStackMixin",
+    "LivingEntityMixin",
+    "MinecraftServerMixin",
+    "NoteBlockMixin",
+    "PackRepositoryMixin",
+    "PersistentEntitySectionManagerMixin",
+    "PlayerChunkSenderMixin",
+    "PlayerListMixin",
+    "PlayerMixin",
+    "ProjectileMixin",
+    "ReloadableServerResourcesMixin",
+    "ResultSlotMixin",
+    "ServerExplosionMixin",
+    "ServerLevelMixin",
+    "ServerPlayerGameModeMixin",
+    "ServerPlayerMixin",
+    "SpawnPlacementsAccessor",
+    "SpawnPlacementsDataAccessor",
+    "WitherBossMixin"
+  ],
+  "client": [
+    "client.ClientLevelMixin",
+    "client.MinecraftMixin",
+    "client.MultiPlayerGameModeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

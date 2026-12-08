@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.api.research.IResearchTableAid;
 import com.leclowndu93150.thaumaturge.content.aspect.AspectCombinations;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.research.note.HexGrid;
 import com.leclowndu93150.thaumaturge.content.research.note.NoteGenerator;
 import com.leclowndu93150.thaumaturge.content.research.note.NoteRules;
@@ -42,8 +43,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity implements MenuProvider {
@@ -207,7 +208,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
         writeNote(data.withCopies(data.copies() + 1));
         ItemStack copy = stackIn(SLOT_NOTE).copyWithCount(1);
         if (!inventory.add(copy)) {
-            player.drop(copy, false);
+            EntityActions.drop(player, copy, false);
         }
         playAtTable(TTSounds.WRITE.get(), DUPLICATE_VOLUME, NEUTRAL_PITCH);
     }

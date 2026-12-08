@@ -23,7 +23,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public final class AspectPools {

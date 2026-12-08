@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.screen.research;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectComponents;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
@@ -46,7 +47,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuResearchTable> {
@@ -549,7 +550,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         double mx = event.x();
         double my = event.y();
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             BlockEntityResearchTable table = table();
             if (table != null && minecraft.player != null) {
                 ResearchNoteData data = noteData();
@@ -609,7 +610,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == 0 && draggedAspect != null) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && draggedAspect != null) {
             double mx = event.x();
             double my = event.y();
             HexGrid.Hex hex = hexAt(mx, my);

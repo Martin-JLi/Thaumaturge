@@ -1,49 +1,44 @@
 package com.leclowndu93150.thaumaturge.client.effect.rendertype;
 
+import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
-import com.mojang.blaze3d.platform.DestFactor;
-import com.mojang.blaze3d.platform.SourceFactor;
-import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.BindGroupLayouts;
+import net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RegisterRenderPipelinesEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class VoidStreamRenderType {
-    public static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/end_portal.png");
+    public static final Identifier TEXTURE = AbstractEndPortalRenderer.END_PORTAL_LOCATION;
     private static final Identifier SHADER = TTIds.rl("core/void_stream");
 
-    private static final RenderPipeline.Snippet BASE = RenderPipeline.builder().withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER).withUniform("Projection", UniformType.UNIFORM_BUFFER)
-            .withUniform("Globals", UniformType.UNIFORM_BUFFER).withVertexShader(SHADER).withFragmentShader(SHADER).withSampler("Sampler0")
-            .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS).buildSnippet();
+    private static final RenderPipeline.Snippet BASE = RenderPipeline.builder().withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS).withBindGroupLayout(BindGroupLayouts.PROJECTION)
+            .withBindGroupLayout(BindGroupLayouts.GLOBALS).withBindGroupLayout(BindGroupLayouts.SAMPLER0).withVertexShader(SHADER).withFragmentShader(SHADER)
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR).withPrimitiveTopology(PrimitiveTopology.QUADS).withCull(false).buildSnippet();
 
-    public static final RenderPipeline ADDITIVE_PIPELINE = RenderPipeline.builder(BASE).withLocation(TTIds.rl("pipeline/void_stream_add"))
-            .withColorTargetState(new ColorTargetState(new BlendFunction(SourceFactor.SRC_ALPHA, DestFactor.ONE))).withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
-            .withCull(false).build();
+    public static final RenderPipeline ADDITIVE_PIPELINE = TTFXPipelines.blended(RenderPipeline.builder(BASE), TTIds.rl("pipeline/void_stream_add"), TTFXPipelines.ADDITIVE, false);
 
-    public static final RenderPipeline TRANSLUCENT_PIPELINE = RenderPipeline.builder(BASE).withLocation(TTIds.rl("pipeline/void_stream_tr"))
-            .withColorTargetState(new ColorTargetState(new BlendFunction(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA)))
-            .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true)).withCull(false).build();
+    public static final RenderPipeline TRANSLUCENT_PIPELINE = TTFXPipelines.blended(RenderPipeline.builder(BASE), TTIds.rl("pipeline/void_stream_tr"), BlendFunction.TRANSLUCENT,
+            new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true));
 
-    public static final RenderType ADDITIVE = RenderType.create("thaumaturge_void_stream_add", RenderSetup.builder(ADDITIVE_PIPELINE).withTexture("Sampler0", TEXTURE).createRenderSetup());
+    public static final RenderType ADDITIVE = RenderType.create("thaumaturge_void_stream_add", TTFXPipelines.setup(ADDITIVE_PIPELINE).withTexture("Sampler0", TEXTURE).createRenderSetup());
 
-    public static final RenderType TRANSLUCENT = RenderType.create("thaumaturge_void_stream_tr", RenderSetup.builder(TRANSLUCENT_PIPELINE).withTexture("Sampler0", TEXTURE).createRenderSetup());
+    public static final RenderType TRANSLUCENT = RenderType.create("thaumaturge_void_stream_tr", TTFXPipelines.setup(TRANSLUCENT_PIPELINE).withTexture("Sampler0", TEXTURE).createRenderSetup());
 
     @SubscribeEvent
     static void register(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(ADDITIVE_PIPELINE);
-        event.registerPipeline(TRANSLUCENT_PIPELINE);
+        TTFXPipelines.register(event, ADDITIVE_PIPELINE);
+        TTFXPipelines.register(event, TRANSLUCENT_PIPELINE);
     }
 
     private VoidStreamRenderType() {}

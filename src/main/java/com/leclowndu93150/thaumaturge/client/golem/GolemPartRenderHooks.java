@@ -65,7 +65,7 @@ public final class GolemPartRenderHooks {
 
     private static void spinAboutX(PoseStack pose, float pivotDrop, float degrees) {
         pose.translate(0.0F, -pivotDrop, 0.0F);
-        pose.mulPose(Axis.XP.rotationDegrees(degrees));
+        pose.rotate(Axis.XP.rotationDegrees(degrees));
     }
 
     static final class WheelHook implements GolemPartRenderHook {
@@ -83,7 +83,7 @@ public final class GolemPartRenderHooks {
             if (!partName.startsWith(CLAW_PREFIX)) {
                 return;
             }
-            float swing = CLAW_OPENING_FACTOR * state.attackTime;
+            float swing = CLAW_OPENING_FACTOR * state.swingAnimation;
             float opening = swing * swing;
             spinAboutX(poseStack, CLAW_PIVOT_DROP, partName.endsWith(FIRST_CLAW_SUFFIX) ? opening : -opening);
         }
@@ -135,7 +135,7 @@ public final class GolemPartRenderHooks {
         @Override
         public void preRenderObjectPart(String partName, GolemRenderState state, PoseStack poseStack, GolemPartModel.LimbSide side, float partialTick) {
             if (side == GolemPartModel.LimbSide.LEFT && partName.endsWith(OUTER_SUFFIX)) {
-                poseStack.mulPose(Axis.YP.rotationDegrees(HALF_TURN));
+                poseStack.rotate(Axis.YP.rotationDegrees(HALF_TURN));
             }
         }
     }

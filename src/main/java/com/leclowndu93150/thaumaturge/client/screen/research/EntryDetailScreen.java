@@ -46,10 +46,10 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 public final class EntryDetailScreen extends AbstractTTScreen {
     private static final float BOOK_ZOOM = 1.3F;
@@ -238,12 +238,12 @@ public final class EntryDetailScreen extends AbstractTTScreen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 1) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             returnToBrowser();
             return true;
         }
         Player player = localPlayer();
-        if (event.button() == 0 && player != null && clickMap.handle(frameFor(player), event.x(), event.y(), () -> super.mouseClicked(event, doubleClick))) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && player != null && clickMap.handle(frameFor(player), event.x(), event.y(), () -> super.mouseClicked(event, doubleClick))) {
             return true;
         }
         return super.mouseClicked(event, doubleClick);
@@ -251,7 +251,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (event.button() == 0 && preview.isRotating()) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && preview.isRotating()) {
             preview.dragRotation(dragX);
             return true;
         }
@@ -260,7 +260,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == 0 && preview.isRotating()) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && preview.isRotating()) {
             preview.endRotation();
             return true;
         }
@@ -274,19 +274,19 @@ public final class EntryDetailScreen extends AbstractTTScreen {
             return true;
         }
         switch (event.key()) {
-            case GLFW.GLFW_KEY_LEFT, GLFW.GLFW_KEY_UP, GLFW.GLFW_KEY_PAGE_UP -> {
+            case InputConstants.KEY_LEFT, InputConstants.KEY_UP, InputConstants.KEY_PAGEUP -> {
                 if (!model.insertOpen()) {
                     turnPage(false);
                 }
                 return true;
             }
-            case GLFW.GLFW_KEY_RIGHT, GLFW.GLFW_KEY_DOWN, GLFW.GLFW_KEY_PAGE_DOWN -> {
+            case InputConstants.KEY_RIGHT, InputConstants.KEY_DOWN, InputConstants.KEY_PAGEDOWN -> {
                 if (!model.insertOpen()) {
                     turnPage(true);
                 }
                 return true;
             }
-            case GLFW.GLFW_KEY_BACKSPACE -> {
+            case InputConstants.KEY_BACKSPACE -> {
                 navigateBack();
                 return true;
             }
@@ -443,7 +443,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         }
         ThaumonomiconBrowserScreen.rememberEntry(null);
         if (minecraft != null) {
-            minecraft.setScreen(parent);
+            minecraft.gui.setScreen(parent);
         }
     }
 

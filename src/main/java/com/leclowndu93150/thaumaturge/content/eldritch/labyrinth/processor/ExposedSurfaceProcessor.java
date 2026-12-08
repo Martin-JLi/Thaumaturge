@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor;
 
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.room.LabyrinthNoise;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.room.StateOrientation;
-import com.leclowndu93150.thaumaturge.registry.TTStructureProcessors;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -17,10 +16,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-public final class ExposedSurfaceProcessor extends StructureProcessor {
+public final class ExposedSurfaceProcessor implements StructureProcessor {
     private static final float CLUMP_GAIN = 2.0F;
     private static final Direction[] FACE_PRIORITY = {Direction.UP, Direction.DOWN, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     public static final MapCodec<ExposedSurfaceProcessor> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(RuleTest.CODEC.fieldOf("target").forGetter(processor -> processor.target),
@@ -83,7 +81,7 @@ public final class ExposedSurfaceProcessor extends StructureProcessor {
                 exposed |= StateOrientation.faceBit(direction);
             }
         }
-        if (exposed == 0 || !target.test(state, settings.getRandom(pos))) {
+        if (exposed == 0 || !target.test(state, pos, settings.getRandom(pos))) {
             return info;
         }
         float clump = LabyrinthNoise.cluster(seed, pos.getX(), pos.getY(), pos.getZ(), clusterPitch, salt);
@@ -110,7 +108,7 @@ public final class ExposedSurfaceProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return TTStructureProcessors.EXPOSED_SURFACE.get();
+    public MapCodec<ExposedSurfaceProcessor> codec() {
+        return CODEC;
     }
 }

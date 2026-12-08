@@ -6,14 +6,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.player.PlayerEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.server.ServerStartedEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.server.ServerStoppedEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.tick.ServerTickEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.datamaps.DataMapsUpdatedEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class AspectIndexEvents {

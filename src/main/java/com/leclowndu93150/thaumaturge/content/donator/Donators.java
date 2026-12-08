@@ -6,7 +6,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.fml.loading.FMLEnvironment;
+import com.leclowndu93150.thaumaturge.platform.fml.loading.FMLEnvironment;
 
 public final class Donators {
     private static final Map<String, UUID> DONATORS = Map.ofEntries(Map.entry("Chubby_Boi", UUID.fromString("809c9dc2-e109-4ebb-b73a-93fc98528d46")),

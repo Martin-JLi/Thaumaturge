@@ -211,8 +211,8 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
         int iconColour = state.filterColor;
         poseStack.pushPose();
         poseStack.translate(plate.x(), PLATE_HEIGHT, plate.z());
-        poseStack.mulPose(Axis.YP.rotationDegrees(plate.yaw()));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));
+        poseStack.rotate(Axis.YP.rotationDegrees(plate.yaw()));
+        poseStack.rotate(Axis.ZP.rotationDegrees(tilt));
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(LABEL_TEXTURE), (pose, buffer) -> plateQuad(pose, buffer, PLATE_HALF, WHITE, light));
         poseStack.translate(0.0F, 0.0F, ICON_LIFT);
         collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(iconTexture), (pose, buffer) -> plateQuad(pose, buffer, ICON_HALF, iconColour, light));

@@ -85,7 +85,7 @@ public final class RoomStamper {
             return;
         }
         RegistryAccess registries = server.registryAccess();
-        Optional<CompiledRoom> compiled = runtime.templates().get(server.getStructureManager(), registries, room.template());
+        Optional<CompiledRoom> compiled = runtime.templates().get(server.getStructureTemplateManager(), registries, room.template());
         if (compiled.isEmpty()) {
             Thaumaturge.LOGGER.error("Labyrinth {} needs missing room template {}", plan.id().value(), room.template());
             return;

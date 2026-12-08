@@ -21,7 +21,7 @@ public final class BeamSpriteQuad {
         float rightU = mirroring == Mirroring.HORIZONTAL ? u0 : u1;
         poseStack.pushPose();
         poseStack.translate(centre.x - cameraPos.x, centre.y - cameraPos.y, centre.z - cameraPos.z);
-        poseStack.mulPose(camera.rotation());
+        poseStack.rotate(camera.rotation());
         Matrix4f matrix = poseStack.last().pose();
         vertex(consumer, matrix, -halfSize, -halfSize, leftU, v1, red, green, blue, alpha);
         vertex(consumer, matrix, -halfSize, halfSize, leftU, v0, red, green, blue, alpha);

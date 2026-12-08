@@ -63,8 +63,8 @@ public final class WorkbenchWandRenderer implements BlockEntityRenderer<BlockEnt
         float scale = (float) (GRID_DIAGONAL / state.length);
         poseStack.pushPose();
         poseStack.translate(TABLE_CENTER, SURFACE_HEIGHT + state.thickness * scale / 2.0, TABLE_CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(DIAGONAL_DEGREES));
-        poseStack.mulPose(Axis.XP.rotationDegrees(LAY_FLAT_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(DIAGONAL_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(LAY_FLAT_DEGREES));
         poseStack.scale(scale, scale, scale);
         poseStack.translate(-state.centerX, -state.centerY, -state.centerZ);
         state.wand.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);

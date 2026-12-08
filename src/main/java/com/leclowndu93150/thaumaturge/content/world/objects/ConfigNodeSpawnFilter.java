@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.world.objects;
 
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
-import com.leclowndu93150.thaumaturge.registry.TTPlacementModifiers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -10,9 +9,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-public final class ConfigNodeSpawnFilter extends PlacementFilter {
+public final class ConfigNodeSpawnFilter implements PlacementFilter {
     public static final MapCodec<ConfigNodeSpawnFilter> CODEC = RecordCodecBuilder
             .mapCodec(instance -> instance.group(Kind.CODEC.fieldOf("kind").forGetter(filter -> filter.kind)).apply(instance, ConfigNodeSpawnFilter::new));
 
@@ -28,7 +26,7 @@ public final class ConfigNodeSpawnFilter extends PlacementFilter {
     }
 
     @Override
-    protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
+    public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
         double chance = switch (kind) {
             case WILD -> ThaumaturgeCommonConfig.WILD_NODE_CHANCE.get();
             case MAGICAL -> ThaumaturgeCommonConfig.MAGICAL_NODE_CHANCE.get();
@@ -39,8 +37,8 @@ public final class ConfigNodeSpawnFilter extends PlacementFilter {
     }
 
     @Override
-    public PlacementModifierType<?> type() {
-        return TTPlacementModifiers.NODE_SPAWN_CHANCE.get();
+    public MapCodec<ConfigNodeSpawnFilter> codec() {
+        return CODEC;
     }
 
     public enum Kind implements StringRepresentable {

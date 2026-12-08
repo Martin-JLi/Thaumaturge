@@ -18,8 +18,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.ResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 public final class StoreBehavior implements ISealBehavior {

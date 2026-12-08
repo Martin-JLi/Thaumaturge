@@ -27,8 +27,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEntity implements MenuProvider {

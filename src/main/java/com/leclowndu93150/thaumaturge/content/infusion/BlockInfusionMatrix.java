@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -16,16 +15,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockInfusionMatrix extends BaseEntityBlock {
-    public static final MapCodec<BlockInfusionMatrix> CODEC = simpleCodec(BlockInfusionMatrix::new);
     private static final VoxelShape SHAPE = box(0.8, 0.8, 0.8, 15.2, 15.2, 15.2);
 
     public BlockInfusionMatrix(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockInfusionMatrix> codec() {
-        return CODEC;
     }
 
     @Override

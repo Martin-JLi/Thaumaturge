@@ -19,7 +19,7 @@ public final class ThaumonomiconGuiHandler implements IScreenHandler<EntryDetail
 
     @Override
     public Optional<? extends IClickableIngredient<?>> getClickableIngredientUnderMouse(IClickableIngredientFactory factory, double mouseX, double mouseY) {
-        if (!(Minecraft.getInstance().screen instanceof EntryDetailScreen screen)) {
+        if (!(Minecraft.getInstance().gui.screen() instanceof EntryDetailScreen screen)) {
             return Optional.empty();
         }
         var item = screen.itemUnderMouse(mouseX, mouseY);

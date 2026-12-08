@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.aura;
 
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -24,8 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockRechargePedestal extends BaseEntityBlock {
-    public static final MapCodec<BlockRechargePedestal> CODEC = simpleCodec(BlockRechargePedestal::new);
-
     private static final VoxelShape SHAPE = Shapes.or(box(1.0, 0.0, 1.0, 15.0, 2.0, 15.0), box(2.0, 2.0, 2.0, 14.0, 4.0, 14.0), box(5.0, 4.0, 5.0, 11.0, 12.0, 11.0),
             box(4.0, 12.0, 4.0, 12.0, 14.0, 12.0), box(4.0, 14.0, 4.0, 6.0, 16.0, 6.0), box(4.0, 14.0, 10.0, 6.0, 16.0, 12.0), box(10.0, 14.0, 4.0, 12.0, 16.0, 6.0),
             box(10.0, 14.0, 10.0, 12.0, 16.0, 12.0), box(6.0, 14.0, 6.0, 10.0, 15.0, 10.0));
@@ -37,11 +35,6 @@ public final class BlockRechargePedestal extends BaseEntityBlock {
 
     public BlockRechargePedestal(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockRechargePedestal> codec() {
-        return CODEC;
     }
 
     @Override
@@ -87,7 +80,7 @@ public final class BlockRechargePedestal extends BaseEntityBlock {
                 ItemStack taken = resting.copy();
                 pedestal.setItem(ItemStack.EMPTY);
                 if (!player.getInventory().add(taken)) {
-                    player.drop(taken, false);
+                    EntityActions.drop(player, taken, false);
                 }
             }
             playPickupSound(level, pos, placing ? PLACE_PITCH : TAKE_PITCH);

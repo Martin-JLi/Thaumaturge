@@ -15,7 +15,8 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.leclowndu93150.thaumaturge.client.effect.TTWorldSubmits;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -26,13 +27,8 @@ import net.minecraft.data.AtlasIds;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
-@EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class WardOverlayRenderer {
     private static final double RENDER_RANGE = 48.0;
     private static final double SECTION_WIDTH = 16.0;
@@ -64,26 +60,27 @@ public final class WardOverlayRenderer {
 
     private WardOverlayRenderer() {}
 
-    @SubscribeEvent
-    public static void onRender(RenderLevelStageEvent.AfterTranslucentBlocks event) {
+    /** Submits the ward overlay; called from {@code WorldRenderHooks} during level submit collection. */
+    public static void submit(LevelRenderContext context) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (minecraft.level == null || player == null || minecraft.options.hideGui) {
+        if (minecraft.level == null || player == null || minecraft.gui.hud.isHidden()) {
             return;
         }
         if (!holdsWardFocus(player, minecraft.level.registryAccess()) || ClientWardHolder.sections().isEmpty()) {
             return;
         }
-        Vec3 cam = minecraft.gameRenderer.getMainCamera().position();
+        Vec3 cam = minecraft.gameRenderer.mainCamera().position();
         float time = player.tickCount + minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
-        VertexConsumer buffer = buffers.getBuffer(RUNES);
-        Matrix4f pose = event.getPoseStack().last().pose();
+        TTWorldSubmits.afterTerrain(context.submitNodeCollector(), RUNES, (unused, buffer) -> drawWards(buffer, new Matrix4f(), cam, time));
+    }
+
+    private static void drawWards(VertexConsumer buffer, Matrix4f pose, Vec3 cam, float time) {
         TextureAtlasSprite[] sprites = new TextureAtlasSprite[FaceCorners.COUNT * FaceCorners.STATES];
         BlockPos.MutableBlockPos neighbour = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (SectionPos section : ClientWardHolder.sections()) {
-            if (cam.distanceToSqr(section.center().getCenter()) > SECTION_RANGE * SECTION_RANGE) {
+            if (cam.distanceToSqr(Vec3.atCenterOf(section.center())) > SECTION_RANGE * SECTION_RANGE) {
                 continue;
             }
             for (BlockPos pos : ClientWardHolder.wardsIn(section)) {
@@ -93,7 +90,6 @@ public final class WardOverlayRenderer {
                 drawWard(buffer, pose, sprites, neighbour, cursor, pos, cam, time);
             }
         }
-        buffers.endBatch(RUNES);
     }
 
     private static void drawWard(VertexConsumer buffer, Matrix4f pose, TextureAtlasSprite[] sprites, BlockPos.MutableBlockPos neighbour, BlockPos.MutableBlockPos cursor, BlockPos pos, Vec3 cam, float time) {

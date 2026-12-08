@@ -2,7 +2,9 @@ package com.leclowndu93150.thaumaturge.data.loot;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
@@ -10,10 +12,10 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
-import net.neoforged.neoforge.common.loot.AddTableLootModifier;
-import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.common.loot.LootTableIdCondition;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.GlobalLootModifierProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.loot.AddTableLootModifier;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.loot.IGlobalLootModifier;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.loot.LootTableIdCondition;
 
 public final class TTGlobalLootModifierProvider extends GlobalLootModifierProvider {
     public TTGlobalLootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -22,20 +24,21 @@ public final class TTGlobalLootModifierProvider extends GlobalLootModifierProvid
 
     @Override
     protected void start() {
-        LootItemCondition[] treasureTargets = {anyOf(BuiltInLootTables.SIMPLE_DUNGEON, BuiltInLootTables.JUNGLE_TEMPLE, BuiltInLootTables.DESERT_PYRAMID, BuiltInLootTables.ABANDONED_MINESHAFT,
-                BuiltInLootTables.STRONGHOLD_CORRIDOR, BuiltInLootTables.STRONGHOLD_CROSSING, BuiltInLootTables.STRONGHOLD_LIBRARY)};
+        LootItemCondition treasureTargets = anyOf(BuiltInLootTables.SIMPLE_DUNGEON, BuiltInLootTables.JUNGLE_TEMPLE, BuiltInLootTables.DESERT_PYRAMID, BuiltInLootTables.ABANDONED_MINESHAFT,
+                BuiltInLootTables.STRONGHOLD_CORRIDOR, BuiltInLootTables.STRONGHOLD_CROSSING, BuiltInLootTables.STRONGHOLD_LIBRARY);
 
         add("treasure_common", modifier(treasureTargets, TTLootTables.TREASURE_COMMON));
         add("treasure_uncommon", modifier(treasureTargets, TTLootTables.TREASURE_UNCOMMON));
         add("treasure_rare", modifier(treasureTargets, TTLootTables.TREASURE_RARE));
 
-        add("library_knowledge", modifier(new LootItemCondition[]{anyOf(BuiltInLootTables.STRONGHOLD_LIBRARY)}, TTLootTables.TREASURE_LIBRARY));
+        add("library_knowledge", modifier(anyOf(BuiltInLootTables.STRONGHOLD_LIBRARY), TTLootTables.TREASURE_LIBRARY));
 
-        add("village_smith_quicksilver", modifier(new LootItemCondition[]{anyOf(BuiltInLootTables.VILLAGE_TOOLSMITH, BuiltInLootTables.VILLAGE_WEAPONSMITH)}, TTLootTables.TREASURE_SMITH));
+        add("village_smith_quicksilver", modifier(anyOf(BuiltInLootTables.VILLAGE_TOOLSMITH, BuiltInLootTables.VILLAGE_WEAPONSMITH), TTLootTables.TREASURE_SMITH));
     }
 
-    private static AddTableLootModifier modifier(LootItemCondition[] conditions, ResourceKey<LootTable> table) {
-        return new AddTableLootModifier(conditions, IGlobalLootModifier.DEFAULT_PRIORITY, table);
+    // NeoForge 26.3: loot modifiers take a single (composed) condition holder
+    private static AddTableLootModifier modifier(LootItemCondition condition, ResourceKey<LootTable> table) {
+        return new AddTableLootModifier(Optional.of(Holder.direct(condition)), IGlobalLootModifier.DEFAULT_PRIORITY, table);
     }
 
     @SafeVarargs

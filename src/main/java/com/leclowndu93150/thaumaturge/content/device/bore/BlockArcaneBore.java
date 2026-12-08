@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.device.bore;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockArcaneBore extends BaseEntityBlock {
-    public static final MapCodec<BlockArcaneBore> CODEC = simpleCodec(BlockArcaneBore::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
@@ -38,11 +36,6 @@ public final class BlockArcaneBore extends BaseEntityBlock {
     public BlockArcaneBore(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
-    }
-
-    @Override
-    protected MapCodec<BlockArcaneBore> codec() {
-        return CODEC;
     }
 
     @Override

@@ -30,7 +30,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import com.leclowndu93150.thaumaturge.platform.neoforge.entity.IEntityWithComplexSpawn;
 import org.jspecify.annotations.Nullable;
 
 public final class SpellBat extends Monster implements TraceableEntity, IEntityWithComplexSpawn {

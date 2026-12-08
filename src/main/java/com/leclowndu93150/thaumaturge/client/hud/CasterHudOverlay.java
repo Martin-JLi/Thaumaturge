@@ -33,7 +33,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.gui.GuiLayer;
 import org.jspecify.annotations.Nullable;
 
 public final class CasterHudOverlay implements GuiLayer {
@@ -101,7 +101,7 @@ public final class CasterHudOverlay implements GuiLayer {
 
     public static boolean isVisible(Minecraft mc) {
         LocalPlayer player = mc.player;
-        return player != null && !mc.options.hideGui && mc.mouseHandler.isMouseGrabbed()
+        return player != null && !mc.gui.hud.isHidden() && mc.mouseHandler.isMouseGrabbed()
                 && (player.getMainHandItem().getItem() instanceof ICaster || player.getOffhandItem().getItem() instanceof ICaster);
     }
 

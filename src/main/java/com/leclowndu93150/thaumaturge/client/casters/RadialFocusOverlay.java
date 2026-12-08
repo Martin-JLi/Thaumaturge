@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.casters;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat.CurioPouchRef;
@@ -26,15 +27,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.InputEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.gui.GuiLayer;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class RadialFocusOverlay implements GuiLayer {
@@ -81,11 +81,11 @@ public final class RadialFocusOverlay implements GuiLayer {
 
     @SubscribeEvent
     public static void onMouseButton(InputEvent.MouseButton.Pre event) {
-        if (!CasterKeyHandler.radialOpen || Minecraft.getInstance().screen != null) {
+        if (!CasterKeyHandler.radialOpen || Minecraft.getInstance().gui.screen() != null) {
             return;
         }
         event.setCanceled(true);
-        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT && event.getAction() == GLFW.GLFW_PRESS) {
+        if (event.getButton() == InputConstants.MOUSE_BUTTON_LEFT && event.getAction() == InputConstants.PRESS) {
             pendingClick = true;
         }
     }
@@ -100,7 +100,7 @@ public final class RadialFocusOverlay implements GuiLayer {
             idle(mc, now);
             return;
         }
-        if (open && mc.screen != null) {
+        if (open && mc.gui.screen() != null) {
             abandon(now);
             return;
         }
@@ -110,7 +110,7 @@ public final class RadialFocusOverlay implements GuiLayer {
             if (pickerScale <= 0.0F) {
                 openPicker(mc, player, socketed);
             }
-        } else if (lastActive && mc.screen == null) {
+        } else if (lastActive && mc.gui.screen() == null) {
             CasterKeyHandler.regrabMouse(mc);
         }
         tooltipStack = ItemStack.EMPTY;
@@ -143,7 +143,7 @@ public final class RadialFocusOverlay implements GuiLayer {
         boolean closing = lastActive && !CasterKeyHandler.radialOpen;
         if (closing) {
             lastActive = false;
-            if (mc.player != null && mc.screen == null) {
+            if (mc.player != null && mc.gui.screen() == null) {
                 CasterKeyHandler.regrabMouse(mc);
             }
         }
@@ -172,7 +172,7 @@ public final class RadialFocusOverlay implements GuiLayer {
     }
 
     private static List<ItemStack> curiosPouches(LocalPlayer player) {
-        if (!ModList.get().isLoaded(TTIds.CURIOS)) {
+        if (!ThaumaturgeCuriosCompat.ENABLED) {
             return List.of();
         }
         return ThaumaturgeCuriosCompat.equippedPouches(player, RadialFocusOverlay::isPouch).stream().map(CurioPouchRef::stack).toList();
@@ -227,7 +227,7 @@ public final class RadialFocusOverlay implements GuiLayer {
         int imageSlot = Math.min(1, lines.size());
         stack.getTooltipImage().ifPresent(image -> lines.add(imageSlot, ClientTooltipComponent.create(image)));
         if (!lines.isEmpty()) {
-            graphics.tooltip(mc.font, lines, x, y, DefaultTooltipPositioner.INSTANCE, stack.get(DataComponents.TOOLTIP_STYLE));
+            graphics.tooltip(mc.font, lines, x, y, DefaultTooltipPositioner.INSTANCE, stack.get(DataComponents.TOOLTIP_STYLE), true);
         }
     }
 

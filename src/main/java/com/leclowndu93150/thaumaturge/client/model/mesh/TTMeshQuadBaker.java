@@ -6,8 +6,8 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.quad.BakedColors;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.quad.BakedNormals;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -57,8 +57,9 @@ public final class TTMeshQuadBaker {
             packedUvs[i] = UVPair.pack(us[i], vs[i]);
         }
         Direction facing = computeFaceDirection(positions);
-        BakedNormals bakedNormals = BakedNormals.of(normals[0], normals[1], normals[2], normals[3]);
-        return new BakedQuad(positions[0], positions[1], positions[2], positions[3], packedUvs[0], packedUvs[1], packedUvs[2], packedUvs[3], facing, info, bakedNormals, BakedColors.DEFAULT);
+        // Vanilla 26.3 quads carry no per-vertex normals (NeoForge's BakedNormals extension is absent on Fabric); shading
+        // follows the quad's facing direction.
+        return new BakedQuad(positions[0], positions[1], positions[2], positions[3], packedUvs[0], packedUvs[1], packedUvs[2], packedUvs[3], facing, info);
     }
 
     private static void contractUvs(float[] us, float[] vs, TextureAtlasSprite sprite) {

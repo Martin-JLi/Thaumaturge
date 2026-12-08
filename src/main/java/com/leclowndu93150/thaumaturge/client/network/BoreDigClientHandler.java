@@ -7,7 +7,7 @@ import com.leclowndu93150.thaumaturge.network.effect.ClientboundBoreDigPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public final class BoreDigClientHandler {
     private BoreDigClientHandler() {}

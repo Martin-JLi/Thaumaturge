@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.model.mesh;
 
+import com.mojang.blaze3d.platform.Transparency;
 import com.mojang.math.Transformation;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -19,9 +20,9 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
-import net.neoforged.neoforge.client.model.ExtendedUnbakedGeometry;
-import net.neoforged.neoforge.client.model.NeoForgeModelProperties;
-import net.neoforged.neoforge.client.model.UnbakedElementsHelper;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.ExtendedUnbakedGeometry;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.NeoForgeModelProperties;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.UnbakedElementsHelper;
 import org.joml.Matrix4f;
 
 public final class TTMeshGeometry implements ExtendedUnbakedGeometry {
@@ -61,15 +62,8 @@ public final class TTMeshGeometry implements ExtendedUnbakedGeometry {
                 throw new IllegalStateException("Missing texture slot '" + slot + "' for mesh model " + model + " in " + name.debugName());
             }
             Material.Baked baked = modelBaker.materials().get(material, name);
-            boolean itemsAtlas = baked.sprite().atlasLocation().equals(TextureAtlas.LOCATION_ITEMS);
             boolean translucent = baked.forceTranslucent();
-            RenderType sheet;
-            if (itemsAtlas) {
-                sheet = translucent ? Sheets.translucentItemSheet() : Sheets.cutoutItemSheet();
-            } else {
-                sheet = translucent ? Sheets.translucentBlockItemSheet() : Sheets.cutoutBlockItemSheet();
-            }
-            BakedQuad.MaterialInfo info = new BakedQuad.MaterialInfo(baked.sprite(), translucent ? ChunkSectionLayer.TRANSLUCENT : ChunkSectionLayer.CUTOUT, sheet, NO_TINT, true, 0);
+            BakedQuad.MaterialInfo info = BakedQuad.MaterialInfo.of(baked, translucent ? Transparency.TRANSLUCENT : Transparency.TRANSPARENT, NO_TINT, null, 0);
             List<BakedQuad> quads = new ArrayList<>();
             TTMeshQuadBaker.bakePart(part, baked, NO_TINT, transform, info, flipV, quads);
             for (BakedQuad quad : quads) {

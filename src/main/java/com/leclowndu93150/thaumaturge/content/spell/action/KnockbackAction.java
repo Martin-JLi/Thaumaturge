@@ -42,6 +42,6 @@ public record KnockbackAction(float base, float perPower, float lift, boolean pu
         }
         Vec3 push = horizontal.scale(pull ? -strength : strength).add(0.0, lift * strength, 0.0);
         entity.push(push);
-        entity.hurtMarked = true;
+        entity.syncVelocity = true;
     }
 }

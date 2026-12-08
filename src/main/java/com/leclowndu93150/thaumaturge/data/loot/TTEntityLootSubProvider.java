@@ -1,5 +1,11 @@
 package com.leclowndu93150.thaumaturge.data.loot;
 
+import net.minecraft.core.HolderGetter;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
@@ -9,10 +15,11 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.MinMaxBounds;
-import net.minecraft.advancements.criterion.SlimePredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.advancements.predicates.entity.CubeMobPredicate;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -32,8 +39,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyC
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import com.leclowndu93150.thaumaturge.registry.TTStructureTags;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
@@ -64,8 +69,8 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     private static final String CULT_MAP_NAME = "filled_map.thaumaturge.cult";
     private static final float PRIME_SEED_EXTRA_CRYSTAL_CHANCE = 0.5F;
 
-    public TTEntityLootSubProvider(HolderLookup.Provider registries) {
-        super(FeatureFlags.REGISTRY.allFlags(), FeatureFlagSet.of(), registries);
+    public TTEntityLootSubProvider(LootTableSubProvider.Context output) {
+        super(FeatureFlags.REGISTRY.allFlags(), FeatureFlagSet.of(), output);
     }
 
     @Override
@@ -79,9 +84,10 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
         add(TTEntities.FIRE_BAT.get(), LootTable.lootTable());
         add(TTEntities.GIANT_BRAINY_ZOMBIE.get(),
                 LootTable.lootTable()
-                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(GIANT_FLESH_ROLLS))
-                                .add(LootItem.lootTableItem(Items.ROTTEN_FLESH).apply(SetItemCountFunction.setCount(ConstantValue.exactly(2)))
-                                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.registries, GIANT_FLESH_CHANCE, 0.0F))))
+                        .withPool(
+                                LootPool.lootPool().setRolls(ContextIntProviders.exactly(GIANT_FLESH_ROLLS))
+                                        .add(LootItem.lootTableItem(Items.ROTTEN_FLESH).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                                                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.enchantments, GIANT_FLESH_CHANCE, 0.0F))))
                         .withPool(brainPool()));
         add(TTEntities.PECH.get(), LootTable.lootTable().withPool(goldNuggetPool()).withPool(curioPool(TTItems.CURIO_KNOWLEDGE.get())));
         add(TTEntities.CULTIST_KNIGHT.get(), LootTable.lootTable().withPool(goldNuggetPool()).withPool(curioPool(TTItems.CURIO_RITES.get())));
@@ -116,8 +122,10 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
         add(TTEntities.TAINT_SEED_PRIME.get(),
                 LootTable.lootTable().withPool(vitiumCrystalPool()).withPool(vitiumCrystalPool().when(LootItemRandomChanceCondition.randomChance(PRIME_SEED_EXTRA_CRYSTAL_CHANCE)))
                         .withPool(vitiumCrystalPool().when(LootItemRandomChanceCondition.randomChance(PRIME_SEED_EXTRA_CRYSTAL_CHANCE))));
-        add(TTEntities.THAUMIC_SLIME.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(vitiumCrystal()).when(LootItemEntityPropertyCondition
-                .hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().subPredicate(SlimePredicate.sized(MinMaxBounds.Ints.atLeast(CRYSTAL_SLIME_MIN_SIZE)))))));
+        add(TTEntities.THAUMIC_SLIME.get(),
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(vitiumCrystal()).when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
+                                EntityPredicate.Builder.entity().put(CubeMobPredicate.CODEC, CubeMobPredicate.sized(MinMaxBounds.Ints.atLeast(CRYSTAL_SLIME_MIN_SIZE)))))));
     }
 
     private LootTable.Builder bossTable() {
@@ -129,7 +137,7 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     }
 
     private static LootPool.Builder singlePool(ItemLike item) {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(item));
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(item));
     }
 
     private static LootPool.Builder chancePool(ItemLike item, float chance) {
@@ -137,12 +145,12 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     }
 
     private LootItem.Builder<?> vitiumCrystal() {
-        Holder<IAspect> vitium = this.registries.lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
+        Holder<IAspect> vitium = this.output.lookup(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
         return LootItem.lootTableItem(TTItems.ESSENTIA_CRYSTAL.get()).apply(SetComponentsFunction.setComponent(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(vitium, 1)));
     }
 
     private LootPool.Builder vitiumCrystalPool() {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(vitiumCrystal());
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(vitiumCrystal());
     }
 
     private LootPool.Builder curioPool(ItemLike curio) {
@@ -150,35 +158,37 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     }
 
     private LootPool.Builder playerKillPool(ItemLike item, float chance, float lootingBonus) {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(item)).when(LootItemKilledByPlayerCondition.killedByPlayer())
-                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.registries, chance, lootingBonus));
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(item)).when(LootItemKilledByPlayerCondition.killedByPlayer())
+                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.enchantments, chance, lootingBonus));
     }
 
     private LootPool.Builder cultMapPool() {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(LootItem.lootTableItem(Items.MAP)
-                        .apply(ExplorationMapFunction.makeExplorationMap().setDestination(TTStructureTags.ON_CULT_MAPS).setMapDecoration(MapDecorationTypes.RED_X).setZoom(CULT_MAP_ZOOM))
+                        .apply(ExplorationMapFunction.makeExplorationMap(this.output.lookup(Registries.STRUCTURE).getOrThrow(TTStructureTags.ON_CULT_MAPS)).setMapDecoration(MapDecorationTypes.RED_X)
+                                .setZoom(CULT_MAP_ZOOM))
                         .apply(SetNameFunction.setName(Component.translatable(CULT_MAP_NAME), SetNameFunction.Target.ITEM_NAME)))
                 .when(LootItemKilledByPlayerCondition.killedByPlayer());
     }
 
     private LootPool.Builder goldNuggetPool() {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.GOLD_NUGGET).apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F))));
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.GOLD_NUGGET).apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F))));
     }
 
     private LootPool.Builder fleshPool() {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.ROTTEN_FLESH).apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F))));
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.ROTTEN_FLESH).apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F))));
     }
 
     private LootPool.Builder zombieRareDropsPool() {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.IRON_INGOT)).add(LootItem.lootTableItem(Items.CARROT)).add(LootItem.lootTableItem(Items.POTATO))
-                .when(LootItemKilledByPlayerCondition.killedByPlayer()).when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.registries, 0.025F, 0.01F));
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(Items.IRON_INGOT)).add(LootItem.lootTableItem(Items.CARROT))
+                .add(LootItem.lootTableItem(Items.POTATO)).when(LootItemKilledByPlayerCondition.killedByPlayer())
+                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.enchantments, 0.025F, 0.01F));
     }
 
     private LootPool.Builder brainPool() {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(TTItems.BRAIN.get()).when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.registries, BRAIN_CHANCE, BRAIN_LOOTING_BONUS)));
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(
+                LootItem.lootTableItem(TTItems.BRAIN.get()).when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.enchantments, BRAIN_CHANCE, BRAIN_LOOTING_BONUS)));
     }
 }

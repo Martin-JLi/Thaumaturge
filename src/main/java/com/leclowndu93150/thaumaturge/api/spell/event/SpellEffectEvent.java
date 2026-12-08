@@ -2,8 +2,8 @@ package com.leclowndu93150.thaumaturge.api.spell.event;
 
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
-import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancellableEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.Event;
+import com.leclowndu93150.thaumaturge.platform.bus.api.ICancellableEvent;
 
 /**
  * Fired on the game bus before an effect node acts on one target, after the touch budget admitted

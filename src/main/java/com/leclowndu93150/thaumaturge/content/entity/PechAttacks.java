@@ -95,6 +95,6 @@ final class PechAttacks {
         }
         Vec3 aim = target.getBoundingBox().getCenter().add(0.0, pech.distanceTo(target) / SPELL_LIFT_DIVISOR, 0.0);
         Spells.cast(pech, ItemStack.EMPTY, spell, List.of(SpellTarget.originTowards(pech, aim)), SPELL_POWER);
-        pech.swing(InteractionHand.MAIN_HAND);
+        pech.swingForAttack(InteractionHand.MAIN_HAND);
     }
 }

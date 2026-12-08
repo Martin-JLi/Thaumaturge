@@ -15,8 +15,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.NeoForgeMod;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.NeoForgeMod;
 
 public final class HoverManager {
     public static final int FUEL_INTERVAL_TICKS = 360;
@@ -43,7 +43,7 @@ public final class HoverManager {
         if (chest.getItem() instanceof IHoverGear) {
             return chest;
         }
-        if (ModList.get().isLoaded(TTIds.CURIOS)) {
+        if (ThaumaturgeCuriosCompat.ENABLED) {
             return ThaumaturgeCuriosCompat.findCurio(player, stack -> stack.getItem() instanceof IHoverGear);
         }
         return ItemStack.EMPTY;

@@ -12,8 +12,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.ResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
 
 public final class StockBehavior implements ISealBehavior {
     private static final int STAGGER = 50;

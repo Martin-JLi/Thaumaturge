@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.decor;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
@@ -20,17 +19,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockBarrier extends Block {
-    public static final MapCodec<BlockBarrier> CODEC = simpleCodec(BlockBarrier::new);
     private static final int NEAR_STONE_DISTANCE = 1;
     private static final int FAR_STONE_DISTANCE = 2;
 
     public BlockBarrier(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockBarrier> codec() {
-        return CODEC;
     }
 
     @Override

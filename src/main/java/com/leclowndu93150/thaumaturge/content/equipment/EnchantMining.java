@@ -27,9 +27,9 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.CommonHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 
 public final class EnchantMining {
     private static final int LEVEL_EVENT_BLOCK_BREAK = 2001;

@@ -12,12 +12,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.lwjgl.glfw.GLFW;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.ClientTickEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class CasterKeyHandler {
@@ -79,7 +78,7 @@ public final class CasterKeyHandler {
 
     private static void discardOffhandSwaps(Minecraft mc, boolean holdsCaster) {
         KeyMapping swap = mc.options.keySwapOffhand;
-        if (mc.screen != null || !holdsCaster || !TTKeybinds.CHANGE_FOCUS.same(swap)) {
+        if (mc.gui.screen() != null || !holdsCaster || !TTKeybinds.CHANGE_FOCUS.same(swap)) {
             return;
         }
         while (swap.consumeClick()) {
@@ -93,7 +92,7 @@ public final class CasterKeyHandler {
             focusLatch = false;
             return;
         }
-        boolean inGame = mc.screen == null && (mc.mouseHandler.isMouseGrabbed() || radialOpen || RadialFocusOverlay.isAnimating());
+        boolean inGame = mc.gui.screen() == null && (mc.mouseHandler.isMouseGrabbed() || radialOpen || RadialFocusOverlay.isAnimating());
         if (!inGame) {
             return;
         }
@@ -115,7 +114,7 @@ public final class CasterKeyHandler {
             miscLatch = false;
             return;
         }
-        if (mc.screen != null || !mc.mouseHandler.isMouseGrabbed() || miscLatch) {
+        if (mc.gui.screen() != null || !mc.mouseHandler.isMouseGrabbed() || miscLatch) {
             return;
         }
         miscLatch = true;
@@ -123,9 +122,9 @@ public final class CasterKeyHandler {
     }
 
     private static int modifierValue(Minecraft mc) {
-        if (InputConstants.isKeyDown(mc.getWindow(), GLFW.GLFW_KEY_LEFT_CONTROL)) {
+        if (InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)) {
             return MODIFIER_CONTROL;
         }
-        return InputConstants.isKeyDown(mc.getWindow(), GLFW.GLFW_KEY_LEFT_SHIFT) ? MODIFIER_SHIFT : MODIFIER_NONE;
+        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT) ? MODIFIER_SHIFT : MODIFIER_NONE;
     }
 }

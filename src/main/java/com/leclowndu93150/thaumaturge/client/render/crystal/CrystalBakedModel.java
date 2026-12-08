@@ -17,7 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.DynamicBlockStateModel;
 
 public final class CrystalBakedModel implements DynamicBlockStateModel {
     private static final Direction[] FACES = Direction.values();

@@ -8,12 +8,12 @@ import com.leclowndu93150.thaumaturge.network.ClientboundSealPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.level.ChunkWatchEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ChunkEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ChunkWatchEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.tick.LevelTickEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class GolemWorldEvents {

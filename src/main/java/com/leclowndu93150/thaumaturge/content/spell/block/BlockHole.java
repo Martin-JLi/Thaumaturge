@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.spell.block;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
@@ -23,15 +22,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockHole extends BaseEntityBlock implements LiquidBlockContainer {
-    public static final MapCodec<BlockHole> CODEC = simpleCodec(BlockHole::new);
-
     public BlockHole(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockHole> codec() {
-        return CODEC;
     }
 
     @Override

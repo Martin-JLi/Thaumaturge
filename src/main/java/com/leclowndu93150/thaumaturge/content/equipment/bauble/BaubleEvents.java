@@ -9,7 +9,7 @@ import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
@@ -23,12 +23,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingDeathEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingFallEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.player.PlayerXpEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class BaubleEvents {
@@ -109,7 +109,7 @@ public final class BaubleEvents {
     }
 
     private static Optional<ItemStack> claimUndyingCharm(ServerPlayer player) {
-        if (!ModList.get().isLoaded(TTIds.CURIOS)) {
+        if (!ThaumaturgeCuriosCompat.ENABLED) {
             return Optional.empty();
         }
         return Optional.of(ThaumaturgeCuriosCompat.extractCurio(player, TTItems.CHARM_UNDYING.get())).filter(stack -> !stack.isEmpty());
@@ -126,6 +126,6 @@ public final class BaubleEvents {
     }
 
     private static boolean hasCurio(Player player, Item item) {
-        return ModList.get().isLoaded(TTIds.CURIOS) && ThaumaturgeCuriosCompat.isCurioEquipped(player, item);
+        return ThaumaturgeCuriosCompat.ENABLED && ThaumaturgeCuriosCompat.isCurioEquipped(player, item);
     }
 }

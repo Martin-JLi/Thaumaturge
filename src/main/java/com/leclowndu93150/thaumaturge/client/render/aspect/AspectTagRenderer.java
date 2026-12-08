@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectKnowledge;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.text.DecimalFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -186,7 +186,7 @@ public final class AspectTagRenderer {
 
     private static int badgeFrame() {
         Minecraft mc = Minecraft.getInstance();
-        int ticks = mc.player != null ? mc.player.tickCount : mc.gui.getGuiTicks();
+        int ticks = mc.player != null ? mc.player.tickCount : mc.gui.hud.getGuiTicks();
         return ticks & (BADGE_FRAMES - 1);
     }
 

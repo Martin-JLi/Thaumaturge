@@ -5,7 +5,7 @@ import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.Optional;
 import java.util.function.BiConsumer;
-import net.minecraft.client.data.models.EquipmentAssetProvider;
+import com.leclowndu93150.thaumaturge.platform.datagen.EquipmentAssetProvider;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;

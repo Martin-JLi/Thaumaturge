@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.golems.GolemHelper;
 import com.leclowndu93150.thaumaturge.api.golems.ISealDisplayer;
 import com.leclowndu93150.thaumaturge.api.golems.seals.ISealEntity;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealPos;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.golem.logistics.LogisticsGuiOpener;
 import com.leclowndu93150.thaumaturge.content.golem.logistics.LogisticsTarget;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealAccess;
@@ -40,7 +41,7 @@ public final class ItemGolemBell extends Item implements ISealDisplayer {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        player.swing(hand);
+        EntityActions.swing(player, hand);
         if (level.isClientSide()) {
             chime(level, player);
             return InteractionResult.SUCCESS;
@@ -75,7 +76,7 @@ public final class ItemGolemBell extends Item implements ISealDisplayer {
         if (seal == null && !LogisticsGuiOpener.canOpen(player)) {
             return InteractionResult.PASS;
         }
-        player.swing(context.getHand());
+        EntityActions.swing(player, context.getHand());
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }

@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.worldgen.biome;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.compat.dynamictrees.DynamicTreesWorldgenBiomeModifier;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTPlacedFeatures;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
@@ -16,9 +15,9 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.BiomeModifiers;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.world.BiomeModifier;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.world.BiomeModifiers;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.NeoForgeRegistries;
 
 public final class TTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_ORES = key("add_ores");
@@ -40,7 +39,6 @@ public final class TTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_OVERWORLD_BRAINY_ZOMBIES = key("add_overworld_brainy_zombies");
     public static final ResourceKey<BiomeModifier> ADD_PECHS = key("add_pechs");
     public static final ResourceKey<BiomeModifier> ADD_DESERT_BRAINY_HUSKS = key("add_desert_brainy_husks");
-    public static final ResourceKey<BiomeModifier> DYNAMIC_TREES_WORLDGEN = key("dynamic_trees_worldgen");
 
     private static final int NETHER_WISP_WEIGHT = 5;
     private static final int NETHER_FIREBAT_WEIGHT = 10;
@@ -57,8 +55,6 @@ public final class TTBiomeModifiers {
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> features = context.lookup(Registries.PLACED_FEATURE);
-
-        context.register(DYNAMIC_TREES_WORLDGEN, DynamicTreesWorldgenBiomeModifier.INSTANCE);
 
         context.register(ADD_ORES,
                 new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
@@ -105,18 +101,18 @@ public final class TTBiomeModifiers {
                 HolderSet.direct(features.getOrThrow(TTPlacedFeatures.CINDERPEARL)), GenerationStep.Decoration.VEGETAL_DECORATION));
 
         context.register(ADD_NETHER_WISPS, new BiomeModifiers.AddSpawnsBiomeModifier(biomes.getOrThrow(BiomeTags.IS_NETHER),
-                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.WISP.get(), 1, 1), NETHER_WISP_WEIGHT).build()));
+                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.WISP.get(), TTBiomes.spawnCount(1, 1)), NETHER_WISP_WEIGHT).build()));
 
         context.register(ADD_NETHER_FIREBATS, new BiomeModifiers.AddSpawnsBiomeModifier(biomes.getOrThrow(BiomeTags.IS_NETHER),
-                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.FIRE_BAT.get(), 1, 2), NETHER_FIREBAT_WEIGHT).build()));
+                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.FIRE_BAT.get(), TTBiomes.spawnCount(1, 2)), NETHER_FIREBAT_WEIGHT).build()));
 
-        context.register(ADD_OVERWORLD_BRAINY_ZOMBIES, new BiomeModifiers.AddSpawnsBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
-                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.BRAINY_ZOMBIE.get(), 1, 1), OVERWORLD_BRAINY_ZOMBIE_WEIGHT).build()));
+        context.register(ADD_OVERWORLD_BRAINY_ZOMBIES, new BiomeModifiers.AddSpawnsBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD), WeightedList.<MobSpawnSettings.SpawnerData>builder()
+                .add(new MobSpawnSettings.SpawnerData(TTEntities.BRAINY_ZOMBIE.get(), TTBiomes.spawnCount(1, 1)), OVERWORLD_BRAINY_ZOMBIE_WEIGHT).build()));
 
-        context.register(ADD_DESERT_BRAINY_HUSKS, new BiomeModifiers.AddSpawnsBiomeModifier(biomes.getOrThrow(TTBiomeTags.HAS_BRAINY_HUSK),
-                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.BRAINY_HUSK.get(), 1, 1), DESERT_BRAINY_HUSK_WEIGHT).build()));
+        context.register(ADD_DESERT_BRAINY_HUSKS, new BiomeModifiers.AddSpawnsBiomeModifier(biomes.getOrThrow(TTBiomeTags.HAS_BRAINY_HUSK), WeightedList.<MobSpawnSettings.SpawnerData>builder()
+                .add(new MobSpawnSettings.SpawnerData(TTEntities.BRAINY_HUSK.get(), TTBiomes.spawnCount(1, 1)), DESERT_BRAINY_HUSK_WEIGHT).build()));
 
         context.register(ADD_PECHS, new BiomeModifiers.AddSpawnsBiomeModifier(biomes.getOrThrow(TTBiomeTags.HAS_PECH),
-                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.PECH.get(), 1, 1), PECH_WEIGHT).build()));
+                WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(TTEntities.PECH.get(), TTBiomes.spawnCount(1, 1)), PECH_WEIGHT).build()));
     }
 }

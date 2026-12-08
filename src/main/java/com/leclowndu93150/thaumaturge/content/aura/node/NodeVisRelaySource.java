@@ -5,7 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aura.IVisRelaySource;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 public record NodeVisRelaySource(BlockEntityNode node) implements IVisRelaySource {
 

@@ -26,16 +26,16 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredItem;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
 
 public final class TTCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TTIds.MODID);
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> THAUMATURGE = CREATIVE_MODE_TABS.register("thaumaturge",
-            () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.thaumaturge")).icon(() -> new ItemStack(TTItems.THAUMONOMICON.get())).displayItems((parameters, output) -> {
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> THAUMATURGE = CREATIVE_MODE_TABS.register("thaumaturge", () -> net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab
+            .builder().title(Component.translatable("itemGroup.thaumaturge")).icon(() -> new ItemStack(TTItems.THAUMONOMICON.get())).displayItems((parameters, output) -> {
                 output.accept(TTItems.THAUMONOMICON.get());
                 output.accept(TTItems.THAUMONOMICON_CHEAT.get());
                 output.accept(TTItems.THAUMONOMICON_SHARING.get());

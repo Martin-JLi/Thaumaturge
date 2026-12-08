@@ -34,9 +34,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFocalManipulator> implements DraftHost {
     private static final int SYNC_DELAY = 4;
@@ -270,11 +270,11 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
     @Override
     public boolean keyPressed(KeyEvent event) {
         boolean typing = nameBox != null && nameBox.isFocused() || searchBox != null && searchBox.isFocused();
-        if (typing && event.key() != GLFW.GLFW_KEY_ESCAPE) {
+        if (typing && event.key() != InputConstants.KEY_ESCAPE) {
             getFocused().keyPressed(event);
             return true;
         }
-        if ((event.key() == GLFW.GLFW_KEY_DELETE || event.key() == GLFW.GLFW_KEY_BACKSPACE) && !selection.ghost() && !selection.path().isEmpty()) {
+        if ((event.key() == InputConstants.KEY_DELETE || event.key() == InputConstants.KEY_BACKSPACE) && !selection.ghost() && !selection.path().isEmpty()) {
             List<Integer> path = selection.path();
             edit(spell -> spell.withRoot(SpellPaths.remove(spell.root(), path, this::maxChildren)));
             select(Selection.node(SpellPaths.parent(path)));

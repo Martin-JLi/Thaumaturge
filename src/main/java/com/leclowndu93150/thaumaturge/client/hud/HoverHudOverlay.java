@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.gui.GuiLayer;
 
 public final class HoverHudOverlay implements GuiLayer {
     private final HoverGaugePainter painter = new HoverGaugePainter(HoverGaugeLayout.STANDARD);
@@ -20,7 +20,7 @@ public final class HoverHudOverlay implements GuiLayer {
     public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui || mc.screen != null) {
+        if (player == null || mc.gui.hud.isHidden() || mc.gui.screen() != null) {
             return;
         }
         ItemStack gear = HoverManager.wornHoverGear(player);

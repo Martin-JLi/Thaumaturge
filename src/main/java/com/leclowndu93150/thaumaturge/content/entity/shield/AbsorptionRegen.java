@@ -9,7 +9,7 @@ public final class AbsorptionRegen {
     private AbsorptionRegen() {}
 
     public static void mend(LivingEntity entity, float ceiling) {
-        if (entity.tickCount % MEND_INTERVAL != 0 || entity.invulnerableTime > 0) {
+        if (entity.tickCount % MEND_INTERVAL != 0 || entity.damageCooldownTime > 0) {
             return;
         }
         float absorption = entity.getAbsorptionAmount();

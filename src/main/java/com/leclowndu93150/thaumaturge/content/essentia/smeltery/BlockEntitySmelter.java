@@ -11,9 +11,11 @@ import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -21,20 +23,28 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.SlotProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemStacksResourceHandler;
 
 public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements MenuProvider {
     public int fuelCapacity;
@@ -94,11 +104,20 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     }
 
     static boolean isFuelValid(Level level, ItemStack stack) {
-        return !stack.isEmpty() && burnTimeOf(level, stack) > 0;
+        // 26.3 fuel is a data component whose burn time is resolved against a loot context on the server.
+        return !stack.isEmpty() && stack.has(DataComponents.COOKING_FUEL);
     }
 
-    private static int burnTimeOf(Level level, ItemStack stack) {
-        return stack.getBurnTime(null, level.fuelValues());
+    private int burnTimeOf(ServerLevel level, ItemStack stack) {
+        return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, fuelContext(level), 0);
+    }
+
+    /** Same parameters as vanilla's {@code BaseContainerBlockEntity#getLootContext}. */
+    private LootContext fuelContext(ServerLevel level) {
+        SlotProvider slots = slot -> slot >= 0 && slot < SLOT_COUNT ? SlotAccess.of(() -> stackIn(slot), stack -> putStack(slot, stack)) : null;
+        LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.BLOCK_STATE, getBlockState()).withParameter(LootContextParams.BLOCK_ENTITY, this)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(getBlockPos())).withParameter(LootContextParams.CONTAINER, slots).create(LootContextParamSets.CONTAINER_PROCESS);
+        return new LootContext.Builder(params).create(Optional.empty());
     }
 
     public static void staticTick(Level level, BlockPos pos, BlockState state, BlockEntitySmelter smelter) {
@@ -173,7 +192,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
         return true;
     }
 
-    private boolean igniteFuel(Level level) {
+    private boolean igniteFuel(ServerLevel level) {
         ItemStack fuel = stackIn(FUEL_SLOT);
         int burn = fuel.isEmpty() ? 0 : burnTimeOf(level, fuel);
         if (burn <= 0) {

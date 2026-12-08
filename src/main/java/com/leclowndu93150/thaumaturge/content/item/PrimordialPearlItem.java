@@ -4,7 +4,6 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import org.jspecify.annotations.Nullable;
@@ -23,7 +22,7 @@ public final class PrimordialPearlItem extends Item {
     }
 
     @Override
-    public @Nullable ItemStackTemplate getCraftingRemainder(ItemInstance instance) {
+    public @Nullable ItemStackTemplate getCraftingRemainder(ItemStack instance) {
         int next = instance.getOrDefault(DataComponents.DAMAGE, 0) + 1;
         if (next >= MAX_DAMAGE) {
             return null;

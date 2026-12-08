@@ -141,7 +141,7 @@ public class EntityGolemOrb extends ThrowableProjectile {
             return false;
         }
         this.setDeltaMovement(attacker.getLookAngle().scale(DEFLECT_SPEED));
-        this.hurtMarked = true;
+        this.syncVelocity = true;
         playSound(level, false);
         return true;
     }

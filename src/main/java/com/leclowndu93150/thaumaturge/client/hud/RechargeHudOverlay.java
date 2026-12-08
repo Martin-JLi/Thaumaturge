@@ -18,7 +18,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.gui.GuiLayer;
 
 public final class RechargeHudOverlay implements GuiLayer {
     private static final Identifier HUD = TTIds.rl("textures/gui/hud.png");
@@ -55,7 +55,7 @@ public final class RechargeHudOverlay implements GuiLayer {
     public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui) {
+        if (player == null || mc.gui.hud.isHidden()) {
             return;
         }
         int shown = 0;

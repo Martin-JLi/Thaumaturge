@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.device.levitator;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -36,17 +35,11 @@ public final class BlockLevitator extends BaseEntityBlock {
     private static final double FULL = 16.0;
     private static final Map<Direction, VoxelShape> SHAPES = buildShapes();
 
-    public static final MapCodec<BlockLevitator> CODEC = simpleCodec(BlockLevitator::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public BlockLevitator(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(BlockStateProperties.ENABLED, true));
-    }
-
-    @Override
-    protected MapCodec<BlockLevitator> codec() {
-        return CODEC;
     }
 
     @Override

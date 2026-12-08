@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 
 public final class PortalSummons {
     private static final double CELL_CENTER = 0.5;

@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor;
 
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.room.LabyrinthNoise;
-import com.leclowndu93150.thaumaturge.registry.TTStructureProcessors;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,11 +11,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import org.jspecify.annotations.Nullable;
 
-public final class ClusteredReplaceProcessor extends StructureProcessor {
+public final class ClusteredReplaceProcessor implements StructureProcessor {
     public static final MapCodec<ClusteredReplaceProcessor> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(RuleTest.CODEC.fieldOf("target").forGetter(processor -> processor.target),
             WeightedList.nonEmptyCodec(BlockState.CODEC).fieldOf("replacements").forGetter(processor -> processor.replacements),
             Codec.floatRange(0.0F, 1.0F).fieldOf("threshold").forGetter(processor -> processor.threshold),
@@ -38,9 +36,9 @@ public final class ClusteredReplaceProcessor extends StructureProcessor {
     }
 
     @Override
-    public StructureTemplate.@Nullable StructureBlockInfo process(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
+    public StructureTemplate.@Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings) {
         BlockPos pos = processedBlockInfo.pos();
-        if (!target.test(processedBlockInfo.state(), settings.getRandom(pos))) {
+        if (!target.test(processedBlockInfo.state(), pos, settings.getRandom(pos))) {
             return processedBlockInfo;
         }
         long seed = ProcessorSeeds.seed(settings);
@@ -52,7 +50,7 @@ public final class ClusteredReplaceProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return TTStructureProcessors.CLUSTERED_REPLACE.get();
+    public MapCodec<ClusteredReplaceProcessor> codec() {
+        return CODEC;
     }
 }

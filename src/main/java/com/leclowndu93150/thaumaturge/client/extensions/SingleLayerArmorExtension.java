@@ -7,7 +7,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.extensions.common.IClientItemExtensions;
 
 final class SingleLayerArmorExtension implements IClientItemExtensions {
     private final Function<ModelPart, ? extends Model> factory;

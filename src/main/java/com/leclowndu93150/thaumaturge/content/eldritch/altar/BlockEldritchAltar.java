@@ -6,12 +6,12 @@ import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchStruct
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -31,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchAltar extends BlockEldritchStructure implements EntityBlock, IInteractWithCaster {
-    public static final MapCodec<BlockEldritchAltar> CODEC = simpleCodec(BlockEldritchAltar::new);
     private static final float EYE_VOLUME = 0.4F;
     private static final VoxelShape SHAPE = Shapes.or(box(0.0, 0.0, 0.0, 16.0, 1.0, 16.0), box(0.0, 1.0, 1.0, 16.0, 2.0, 15.0), box(1.0, 1.0, 0.0, 15.0, 2.0, 1.0),
             box(1.0, 1.0, 15.0, 15.0, 2.0, 16.0), box(1.0, 2.0, 1.0, 15.0, 5.0, 15.0), box(1.0, 5.0, 2.0, 15.0, 6.0, 14.0), box(2.0, 5.0, 1.0, 14.0, 6.0, 2.0), box(2.0, 5.0, 14.0, 14.0, 6.0, 15.0),
@@ -40,11 +39,6 @@ public final class BlockEldritchAltar extends BlockEldritchStructure implements 
 
     public BlockEldritchAltar(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockEldritchAltar> codec() {
-        return CODEC;
     }
 
     @Override
@@ -89,7 +83,7 @@ public final class BlockEldritchAltar extends BlockEldritchStructure implements 
         }
         if (!level.isClientSide()) {
             altar.setEyes(altar.getEyes() - 1);
-            player.getInventory().placeItemBackInInventory(new ItemStack(TTItems.ELDRITCH_EYE.get()));
+            player.getInventory().placeItemBackInInventory(new ItemStack(TTItems.ELDRITCH_EYE.get()), Prediction.SERVER_ONLY);
             level.playSound(null, pos, TTSounds.CRYSTAL.get(), SoundSource.BLOCKS, EYE_VOLUME, 0.6F);
         }
         return InteractionResult.SUCCESS;

@@ -20,12 +20,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerExplosion;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.level.ExplosionEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingDropsEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingExperienceDropEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ExplosionEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class TaintCreatureEvents {

@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.taint.block;
 import net.minecraft.world.level.block.Blocks;
 import com.leclowndu93150.thaumaturge.content.entity.EntityTaintSwarm;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -14,8 +13,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class BlockTaintGeyser extends AbstractTaintBlock {
-    public static final MapCodec<BlockTaintGeyser> CODEC = simpleCodec(BlockTaintGeyser::new);
-
     private static final int SWARM_ONE_IN = 5;
     private static final double PLAYER_RANGE = 32.0;
     private static final double SWARM_SPACING = 32.0;
@@ -25,11 +22,6 @@ public final class BlockTaintGeyser extends AbstractTaintBlock {
 
     public BlockTaintGeyser(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<BlockTaintGeyser> codec() {
-        return CODEC;
     }
 
     @Override

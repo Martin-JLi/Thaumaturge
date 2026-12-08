@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.device.fluxscrubber;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,19 +26,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockFluxScrubber extends BaseEntityBlock {
-    public static final MapCodec<BlockFluxScrubber> CODEC = simpleCodec(BlockFluxScrubber::new);
-
     private static final Map<Direction, VoxelShape> SHAPES = DeviceShapes.facingShapesFromNorth(Shapes.or(box(0.0, 0.0, 0.0, 16.0, 16.0, 2.0), box(2.0, 2.0, 2.0, 14.0, 14.0, 10.0),
             box(3.0, 3.0, 10.0, 13.0, 13.0, 12.0), box(4.0, 4.0, 12.0, 12.0, 12.0, 13.0), box(5.0, 5.0, 12.8, 11.0, 11.0, 13.4), box(6.0, 6.0, 13.4, 10.0, 10.0, 16.0)));
 
     public BlockFluxScrubber(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.FACING, Direction.DOWN));
-    }
-
-    @Override
-    protected MapCodec<BlockFluxScrubber> codec() {
-        return CODEC;
     }
 
     @Override

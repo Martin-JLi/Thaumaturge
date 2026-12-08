@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.research.decon;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -28,8 +27,6 @@ import org.jspecify.annotations.Nullable;
 public final class BlockDeconstructionTable extends BaseEntityBlock {
     private static final Identifier DECONSTRUCTOR_RESEARCH = TTIds.rl("deconstructor");
 
-    public static final MapCodec<BlockDeconstructionTable> CODEC = simpleCodec(BlockDeconstructionTable::new);
-
     private static final VoxelShape SHAPE = Shapes.or(box(0.0, 13.0, 0.0, 16.0, 16.0, 16.0), box(0.0, 0.0, 0.0, 3.0, 13.0, 3.0), box(13.0, 0.0, 0.0, 16.0, 13.0, 3.0),
             box(0.0, 0.0, 13.0, 3.0, 13.0, 16.0), box(13.0, 0.0, 13.0, 16.0, 13.0, 16.0), box(3.0, 8.0, 1.0, 13.0, 13.0, 2.0), box(3.0, 8.0, 14.0, 13.0, 13.0, 15.0),
             box(1.0, 8.0, 3.0, 2.0, 13.0, 13.0), box(14.0, 8.0, 3.0, 15.0, 13.0, 13.0), box(3.0, 1.0, 1.0, 13.0, 2.0, 2.0), box(3.0, 1.0, 14.0, 13.0, 2.0, 15.0), box(1.0, 1.0, 3.0, 2.0, 2.0, 13.0),
@@ -37,11 +34,6 @@ public final class BlockDeconstructionTable extends BaseEntityBlock {
 
     public BlockDeconstructionTable(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockDeconstructionTable> codec() {
-        return CODEC;
     }
 
     @Override

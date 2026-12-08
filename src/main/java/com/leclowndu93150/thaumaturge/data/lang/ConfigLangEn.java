@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.ModConfigSpec;
 
 final class ConfigLangEn {
     private static final String PREFIX = TTIds.MODID + ".configuration.";

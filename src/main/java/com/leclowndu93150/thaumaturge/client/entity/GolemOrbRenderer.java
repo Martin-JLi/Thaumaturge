@@ -51,7 +51,7 @@ public final class GolemOrbRenderer extends EntityRenderer<EntityGolemOrb, Golem
         float u1 = StripUv.u1(frame, ParticleTextures.GOLEM_ORB_FRAMES);
         float pulse = 1.0F + (Mth.sin(state.tick / PULSE_RATE_DIVISOR) * PULSE_AMPLITUDE + PULSE_OFFSET);
         poseStack.pushPose();
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         poseStack.scale(pulse, pulse, pulse);
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.additive(texture), (pose, buffer) -> writeQuad(buffer, pose.pose(), u0, u1));
         poseStack.popPose();

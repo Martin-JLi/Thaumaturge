@@ -15,7 +15,10 @@ public final class FluxGooDropletParticle extends BreakingItemParticle {
     private final float baseAlpha;
 
     private FluxGooDropletParticle(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite, int color, float alpha, int lifetime) {
-        super(level, x, y, z, xa, ya, za, sprite);
+        super(level, x, y, z, sprite);
+        this.xd = this.xd * 0.1F + xa;
+        this.yd = this.yd * 0.1F + ya;
+        this.zd = this.zd * 0.1F + za;
         this.baseAlpha = alpha;
         this.alpha = alpha;
         this.lifetime = lifetime;

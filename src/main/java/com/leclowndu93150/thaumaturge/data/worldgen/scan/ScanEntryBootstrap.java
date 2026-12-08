@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.data.worldgen.scan;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import net.minecraft.world.entity.EntityTypes;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanEntry;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -53,10 +54,10 @@ public final class ScanEntryBootstrap {
         register(ctx, "plantwood", "scanned/plantwood", woods, null, null);
 
         register(ctx, "f_teleport", "f_teleport", blocks(blockReg, Blocks.NETHER_PORTAL, Blocks.END_PORTAL, Blocks.END_PORTAL_FRAME), items(itemReg, Items.ENDER_PEARL),
-                entities(entityReg, EntityType.ENDERMAN));
-        register(ctx, "f_spider", "f_spider", null, null, entities(entityReg, EntityType.SPIDER, EntityType.CAVE_SPIDER, TTEntities.MIND_SPIDER.get()));
-        register(ctx, "f_bat", "f_bat", null, null, entities(entityReg, EntityType.BAT));
-        register(ctx, "f_fly", "f_fly", null, null, entities(entityReg, EntityType.BAT, EntityType.PARROT, EntityType.GHAST, EntityType.BLAZE, TTEntities.TAINT_SWARM.get()));
+                entities(entityReg, EntityTypes.ENDERMAN));
+        register(ctx, "f_spider", "f_spider", null, null, entities(entityReg, EntityTypes.SPIDER, EntityTypes.CAVE_SPIDER, TTEntities.MIND_SPIDER.get()));
+        register(ctx, "f_bat", "f_bat", null, null, entities(entityReg, EntityTypes.BAT));
+        register(ctx, "f_fly", "f_fly", null, null, entities(entityReg, EntityTypes.BAT, EntityTypes.PARROT, EntityTypes.GHAST, EntityTypes.BLAZE, TTEntities.TAINT_SWARM.get()));
         register(ctx, "f_dispenser", "f_dispenser", blocks(blockReg, Blocks.DISPENSER), null, null);
         register(ctx, "f_matclay", "f_matclay", blockReg.getOrThrow(TTBlockTags.SCAN_CLAY), items(itemReg, Items.CLAY_BALL), null);
         register(ctx, "f_matiron", "f_matiron", null, itemReg.getOrThrow(TTItemTags.SCAN_IRON), null);
@@ -66,11 +67,11 @@ public final class ScanEntryBootstrap {
         register(ctx, "f_brain", "f_brain", null, items(itemReg, TTItems.BRAIN.get()),
                 entities(entityReg, TTEntities.BRAINY_ZOMBIE.get(), TTEntities.GIANT_BRAINY_ZOMBIE.get(), TTEntities.BRAINY_DROWNED.get(), TTEntities.BRAINY_HUSK.get()));
         register(ctx, "f_golem", "f_golem", blocks(blockReg, TTBlocks.ARCANE_BORE.get()), null, entities(entityReg, TTEntities.THAUMATURGE_GOLEM.get(), TTEntities.TURRET_CROSSBOW.get(),
-                TTEntities.TURRET_CROSSBOW_ADVANCED.get(), TTEntities.ARCANE_BORE.get(), EntityType.IRON_GOLEM, EntityType.SNOW_GOLEM, EntityType.COPPER_GOLEM, EntityType.SHULKER));
-        register(ctx, "f_arrow", "f_arrow", null, items(itemReg, Items.ARROW), entities(entityReg, EntityType.ARROW, EntityType.SPECTRAL_ARROW, EntityType.TRIDENT, TTEntities.GOLEM_DART.get()));
+                TTEntities.TURRET_CROSSBOW_ADVANCED.get(), TTEntities.ARCANE_BORE.get(), EntityTypes.IRON_GOLEM, EntityTypes.SNOW_GOLEM, EntityTypes.COPPER_GOLEM, EntityTypes.SHULKER));
+        register(ctx, "f_arrow", "f_arrow", null, items(itemReg, Items.ARROW), entities(entityReg, EntityTypes.ARROW, EntityTypes.SPECTRAL_ARROW, EntityTypes.TRIDENT, TTEntities.GOLEM_DART.get()));
         register(ctx, "f_fireball", "f_fireball", null, null,
-                entities(entityReg, EntityType.FIREBALL, EntityType.SMALL_FIREBALL, EntityType.DRAGON_FIREBALL, EntityType.WITHER_SKULL, EntityType.WIND_CHARGE, EntityType.BREEZE_WIND_CHARGE));
-        register(ctx, "f_spit", "f_spit", null, null, entities(entityReg, EntityType.LLAMA_SPIT));
+                entities(entityReg, EntityTypes.FIREBALL, EntityTypes.SMALL_FIREBALL, EntityTypes.DRAGON_FIREBALL, EntityTypes.WITHER_SKULL, EntityTypes.WIND_CHARGE, EntityTypes.BREEZE_WIND_CHARGE));
+        register(ctx, "f_spit", "f_spit", null, null, entities(entityReg, EntityTypes.LLAMA_SPIT));
         register(ctx, "f_voidseed", "f_voidseed", null, items(itemReg, TTItems.VOID_SEED.get()), null);
         register(ctx, "primordial_pearl", "primordial_pearl", null, items(itemReg, TTItems.PRIMORDIAL_PEARL.get()), null);
         register(ctx, "f_toomuchflux", "f_toomuchflux", null, null, entities(entityReg, TTEntities.FLUX_RIFT.get()));

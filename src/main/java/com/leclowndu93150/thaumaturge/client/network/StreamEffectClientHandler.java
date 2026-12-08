@@ -13,7 +13,7 @@ import com.leclowndu93150.thaumaturge.network.effect.ClientboundStreamEffectPayl
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public final class StreamEffectClientHandler {
     private StreamEffectClientHandler() {}

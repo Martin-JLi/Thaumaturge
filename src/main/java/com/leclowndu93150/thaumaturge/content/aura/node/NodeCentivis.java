@@ -7,8 +7,8 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.List;
 import net.minecraft.core.Holder;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.SnapshotJournal;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 final class NodeCentivis {
     private static final int CENTIVIS_PER_POINT = 100;

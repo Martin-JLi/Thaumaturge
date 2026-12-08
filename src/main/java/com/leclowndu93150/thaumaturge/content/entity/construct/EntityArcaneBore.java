@@ -37,7 +37,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayer;
 
 public class EntityArcaneBore extends EntityOwnedConstruct implements ArcaneBoreHost {
     private static final EntityDataAccessor<Direction> FACING = SynchedEntityData.defineId(EntityArcaneBore.class, EntityDataSerializers.DIRECTION);
@@ -198,8 +198,8 @@ public class EntityArcaneBore extends EntityOwnedConstruct implements ArcaneBore
     }
 
     @Override
-    public void knockback(double strength, double dx, double dz) {
-        super.knockback(strength, dx, dz);
+    public void knockback(double strength, double dx, double dz, DamageSource source, float damage, boolean comesFromEffect) {
+        super.knockback(strength, dx, dz, source, damage, comesFromEffect);
         capRise();
     }
 

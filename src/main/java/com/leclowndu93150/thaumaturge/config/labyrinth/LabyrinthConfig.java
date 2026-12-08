@@ -2,7 +2,7 @@ package com.leclowndu93150.thaumaturge.config.labyrinth;
 
 import java.util.List;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.ModConfigSpec;
 
 public final class LabyrinthConfig {
     public final ModConfigSpec.DoubleValue sizeScale;

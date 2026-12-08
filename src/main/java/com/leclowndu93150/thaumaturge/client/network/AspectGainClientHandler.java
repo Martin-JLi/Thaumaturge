@@ -7,8 +7,8 @@ import com.leclowndu93150.thaumaturge.network.ClientboundAspectGainPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundUpdateJEIAspectListPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public final class AspectGainClientHandler {
     private static final int BASE_DURATION_TICKS = 40;

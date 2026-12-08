@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.essentia.tube;
 
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -19,19 +19,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public class BlockTube extends BlockEssentiaTransport {
-    public static final MapCodec<BlockTube> CODEC = simpleCodec(BlockTube::new);
-
     public BlockTube(BlockBehaviour.Properties properties) {
         this(properties, TubeGeometry.PIPE);
     }
 
     protected BlockTube(BlockBehaviour.Properties properties, TubeGeometry geometry) {
         super(properties, geometry);
-    }
-
-    @Override
-    protected MapCodec<? extends BlockTube> codec() {
-        return CODEC;
     }
 
     @Override
@@ -84,7 +77,7 @@ public class BlockTube extends BlockEssentiaTransport {
             return false;
         }
         tube.playToolSound(level, pos);
-        player.swing(player.getUsedItemHand());
+        EntityActions.swing(player, player.getUsedItemHand());
         return true;
     }
 

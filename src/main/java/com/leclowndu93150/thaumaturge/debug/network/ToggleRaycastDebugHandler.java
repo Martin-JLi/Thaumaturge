@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.debug.network;
 
 import com.leclowndu93150.thaumaturge.debug.client.RaycastDebugOverlay;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public class ToggleRaycastDebugHandler {
 

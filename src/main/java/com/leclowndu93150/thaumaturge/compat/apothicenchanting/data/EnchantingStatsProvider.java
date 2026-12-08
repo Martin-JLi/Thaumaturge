@@ -19,7 +19,7 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredBlock;
 
 public final class EnchantingStatsProvider implements DataProvider {
     private static final String REGISTRY_PATH = "apothic_enchanting/enchanting_stats";

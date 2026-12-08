@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": [
+    "Leclowndu93150",
+    "Iglee42",
+    "Saereth",
+    "Reclipse",
+    "DeadSix",
+    "Azanor13"
+  ],
+  "license": "${license}",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.leclowndu93150.thaumaturge.Thaumaturge"
+    ],
+    "client": [
+      "com.leclowndu93150.thaumaturge.client.ThaumaturgeClient"
+    ],
+    "jei_mod_plugin": [
+      "com.leclowndu93150.thaumaturge.compat.jei.ThaumaturgeJEIPlugin"
+    ],
+    "jade": [
+      "com.leclowndu93150.thaumaturge.compat.jade.ThaumaturgeJadePlugin"
+    ],
+    "fabric-datagen": [
+      "com.leclowndu93150.thaumaturge.data.TTDataGenerators"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}.platform.mixins.json",
+    "${mod_id}.platform.network.mixins.json",
+    "${mod_id}.platform.transfer.mixins.json",
+    "${mod_id}.platform.events.mixins.json",
+    "${mod_id}.platform.client.mixins.json",
+    "${mod_id}.platform.common.mixins.json",
+    "${mod_id}.platform.extensions.mixins.json",
+    "${mod_id}.platform.datagen.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=0.165.2",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=25",
+    "lithostitched": "*"
+  },
+  "suggests": {
+    "jei": "*",
+    "jade": "*"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/world/entity/Entity": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/attachment/IAttachmentHolder",
+        "com/leclowndu93150/thaumaturge/platform/extensions/IEntityExtension",
+        "com/leclowndu93150/thaumaturge/platform/neoforge/capabilities/IEntityCapabilityExtension"
+      ],
+      "net/minecraft/world/level/block/entity/BlockEntity": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/attachment/IAttachmentHolder",
+        "com/leclowndu93150/thaumaturge/platform/extensions/IBlockEntityExtension"
+      ],
+      "net/minecraft/world/level/Level": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/attachment/IAttachmentHolder",
+        "com/leclowndu93150/thaumaturge/platform/neoforge/capabilities/ILevelCapabilityExtension"
+      ],
+      "net/minecraft/world/level/chunk/ChunkAccess": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/attachment/IAttachmentHolder"
+      ],
+      "net/minecraft/world/item/Item": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IItemExtension"
+      ],
+      "net/minecraft/world/item/ItemStack": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IItemStackExtension",
+        "com/leclowndu93150/thaumaturge/platform/neoforge/capabilities/IItemStackCapabilityExtension"
+      ],
+      "net/minecraft/world/level/block/Block": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IBlockExtension"
+      ],
+      "net/minecraft/world/level/block/state/BlockState": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IBlockStateExtension"
+      ],
+      "net/minecraft/world/entity/player/Player": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IPlayerExtension"
+      ],
+      "net/minecraft/world/entity/Mob": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IMobExtension"
+      ],
+      "net/minecraft/world/entity/item/ItemEntity": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IItemEntityExtension"
+      ],
+      "net/minecraft/core/Holder": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IHolderExtension<TT;>",
+        "com/leclowndu93150/thaumaturge/platform/neoforge/registries/datamaps/IWithData<TT;>"
+      ],
+      "com/mojang/math/Transformation": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/ITransformationExtension"
+      ],
+      "net/minecraft/world/item/Item$TooltipContext": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/ITooltipContextExtension"
+      ],
+      "net/minecraft/world/item/crafting/RecipeManager": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IRecipeManagerExtension"
+      ],
+      "net/minecraft/world/level/block/FlowerPotBlock": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IFlowerPotBlockExtension"
+      ],
+      "net/minecraft/world/level/block/PoweredRailBlock": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IPoweredRailBlockExtension"
+      ],
+      "net/minecraft/world/item/DyeColor": [
+        "com/leclowndu93150/thaumaturge/platform/extensions/IDyeColorExtension"
+      ],
+      "net/minecraft/world/level/material/Fluid": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/fluids/IFluidTypeHolder"
+      ],
+      "net/minecraft/world/level/material/FluidState": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/fluids/IFluidStateTypeHolder"
+      ],
+      "net/minecraft/client/resources/model/ModelManager": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/client/extensions/ModelManagerExtension"
+      ],
+      "net/minecraft/client/renderer/entity/state/EntityRenderState": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/client/extensions/IRenderStateExtension"
+      ],
+      "net/minecraft/client/renderer/state/MapRenderState": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/client/extensions/IRenderStateExtension"
+      ],
+      "net/minecraft/client/renderer/blockentity/BlockEntityRenderer": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/client/extensions/IBlockEntityRendererExtension<TT;>"
+      ],
+      "net/minecraft/client/gui/screens/inventory/AbstractContainerScreen": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/client/extensions/IAbstractContainerScreenExtension"
+      ],
+      "net/minecraft/client/gui/GuiGraphicsExtractor": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/client/extensions/IGuiGraphicsExtractorExtension"
+      ],
+      "net/minecraft/client/renderer/entity/EntityRenderDispatcher": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/client/extensions/IEntityRenderDispatcherExtension"
+      ],
+      "net/minecraft/core/TypedInstance": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/registries/datamaps/TypedInstanceDataExtension<TT;>"
+      ],
+      "net/minecraft/core/Registry": [
+        "com/leclowndu93150/thaumaturge/platform/neoforge/registries/datamaps/IRegistryDataMaps<TT;>"
+      ]
+    }
+  }
+}

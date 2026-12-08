@@ -23,7 +23,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.NeoForge;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.NeoForge;
 
 public final class SpellEngine {
     private static final int MAX_CAST_SOUNDS = 3;

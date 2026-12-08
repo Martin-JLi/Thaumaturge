@@ -66,7 +66,7 @@ public final class EldritchOrbRenderer extends EntityRenderer<EntityEldritchOrb,
         float u0 = StripUv.u0(frame, ParticleTextures.ELDRITCH_ORB_FRAMES);
         float u1 = StripUv.u1(frame, ParticleTextures.ELDRITCH_ORB_FRAMES);
         poseStack.pushPose();
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         poseStack.scale(BILLBOARD_SCALE, BILLBOARD_SCALE, BILLBOARD_SCALE);
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.translucent(ParticleTextures.ELDRITCH_ORB), (pose, buffer) -> writeBillboard(buffer, pose.pose(), u0, u1));
         poseStack.popPose();

@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -21,7 +20,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchNothing extends Block implements EntityBlock {
-    public static final MapCodec<BlockEldritchNothing> CODEC = simpleCodec(BlockEldritchNothing::new);
     public static final BooleanProperty EXPOSED = BooleanProperty.create("exposed");
 
     private static final VoxelShape COLLISION = Block.box(2.0, 2.0, 2.0, 14.0, 14.0, 14.0);
@@ -29,11 +27,6 @@ public final class BlockEldritchNothing extends Block implements EntityBlock {
     public BlockEldritchNothing(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(EXPOSED, Boolean.FALSE));
-    }
-
-    @Override
-    protected MapCodec<BlockEldritchNothing> codec() {
-        return CODEC;
     }
 
     @Override

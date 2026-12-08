@@ -5,9 +5,9 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.DataMapProvider;
-import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.DataMapProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.datamaps.builtin.FurnaceFuel;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 public final class FuelValuesProvider extends DataMapProvider {
     public FuelValuesProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

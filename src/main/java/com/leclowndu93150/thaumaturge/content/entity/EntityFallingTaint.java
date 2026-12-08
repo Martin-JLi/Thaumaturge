@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import com.leclowndu93150.thaumaturge.platform.neoforge.entity.IEntityWithComplexSpawn;
 
 public final class EntityFallingTaint extends Entity implements IEntityWithComplexSpawn {
     private static final String BLOCK_KEY = "Block";

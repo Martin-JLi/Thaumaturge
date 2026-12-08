@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -20,8 +19,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockDioptra extends BaseEntityBlock {
-    public static final MapCodec<BlockDioptra> CODEC = simpleCodec(BlockDioptra::new);
-
     private static final int CENTER_INDEX = BlockEntityDioptra.GRID_SIZE * (BlockEntityDioptra.GRID_SIZE / 2) + BlockEntityDioptra.GRID_SIZE / 2;
     private static final float SAMPLE_MAX = 64.0F;
     private static final float SIGNAL_SPAN = 14.0F;
@@ -29,11 +26,6 @@ public final class BlockDioptra extends BaseEntityBlock {
     public BlockDioptra(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(BlockStateProperties.ENABLED, true));
-    }
-
-    @Override
-    protected MapCodec<BlockDioptra> codec() {
-        return CODEC;
     }
 
     @Override

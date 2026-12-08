@@ -24,7 +24,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayer;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity implements ArcaneBoreHost {

@@ -65,7 +65,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
 import org.jspecify.annotations.Nullable;
 
 public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGolemAPI, RangedAttackMob {
@@ -232,7 +232,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
 
     @Override
     public void swingArm() {
-        swing(InteractionHand.MAIN_HAND, false);
+        swing(InteractionHand.MAIN_HAND, getMainHandItem().getInteractAnimation());
     }
 
     public void paint(byte color) {
@@ -334,12 +334,6 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     @Override
     public boolean causeFallDamage(double fallDistance, float damageModifier, DamageSource source) {
         return !hasTrait(TTGolemTraits.FLYER) && !hasTrait(TTGolemTraits.CLIMBER) && super.causeFallDamage(fallDistance, damageModifier, source);
-    }
-
-    @Override
-    public void aiStep() {
-        super.updateSwingTime();
-        super.aiStep();
     }
 
     @Override

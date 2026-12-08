@@ -8,7 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundObtainNotePayload(Identifier entry, int ordinal) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<ServerboundObtainNotePayload> TYPE = new CustomPacketPayload.Type<>(TTIds.rl("obtain_note"));

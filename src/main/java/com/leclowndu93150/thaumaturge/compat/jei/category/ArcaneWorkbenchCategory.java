@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.compat.jei.category;
 
+import net.minecraft.network.chat.TextColor;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
@@ -29,7 +30,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeHolderType;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -180,7 +180,7 @@ public final class ArcaneWorkbenchCategory implements IRecipeCategory<RecipeHold
 
         Font font = Minecraft.getInstance().font;
         String vis = Integer.toString(recipe.value().visCost());
-        guiGraphics.text(font, vis, VIS_CENTER_X - font.width(vis) / 2, VIS_Y, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
+        guiGraphics.text(font, vis, VIS_CENTER_X - font.width(vis) / 2, VIS_Y, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
 
         if (!recipe.value().doesPassGate(Minecraft.getInstance().player)) {
             guiGraphics.item(Items.BARRIER.getDefaultInstance(), BARRIER_X, BARRIER_Y);

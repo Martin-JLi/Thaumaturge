@@ -160,7 +160,7 @@ final class NodeHunger {
                 double weight = strength * strength;
                 entity.setDeltaMovement(entity.getDeltaMovement().add(dx / distance * weight * HORIZONTAL_PULL, dy / distance * weight * VERTICAL_PULL, dz / distance * weight * HORIZONTAL_PULL));
                 if (entity instanceof Player) {
-                    entity.hurtMarked = true;
+                    entity.syncVelocity = true;
                 }
             }
             if (distance < DEVOUR_DISTANCE && entity.hurtServer(level, source, DEVOUR_DAMAGE)) {

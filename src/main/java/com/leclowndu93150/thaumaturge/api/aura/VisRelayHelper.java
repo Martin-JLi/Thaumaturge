@@ -5,7 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 /**
  * Static accessor for drawing primal vis from the relay network fed by energized aura nodes.

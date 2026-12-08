@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity.construct;
 
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.Optional;
@@ -254,7 +255,7 @@ public abstract class EntityOwnedConstruct extends PathfinderMob implements Owna
             server.playSound(null, getX(), getY(), getZ(), TTSounds.ZAP.get(), getSoundSource(), DISMANTLE_VOLUME, DISMANTLE_PITCH);
             releaseStack(server, placer);
             discard();
-            player.swing(hand);
+            EntityActions.swing(player, hand);
         }
     }
 }

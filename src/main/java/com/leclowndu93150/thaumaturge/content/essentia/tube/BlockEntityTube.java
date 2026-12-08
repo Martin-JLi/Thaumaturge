@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.casters.IInteractWithCaster;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.essentia.cadence.CadencePhase;
 import com.leclowndu93150.thaumaturge.content.essentia.cadence.TickCadence;
 import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
@@ -41,7 +42,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public class BlockEntityTube extends AbstractSyncedBlockEntity implements IEssentiaTransport, IInteractWithCaster {
@@ -253,7 +254,7 @@ public class BlockEntityTube extends AbstractSyncedBlockEntity implements IEssen
             return false;
         }
         playToolSound(level, pos);
-        player.swing(hand);
+        EntityActions.swing(player, hand);
         return true;
     }
 

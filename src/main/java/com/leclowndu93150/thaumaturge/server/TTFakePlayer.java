@@ -5,8 +5,8 @@ import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayerFactory;
 
 public enum TTFakePlayer {
     GOLEM("[ThaumaturgeGolem]"), BORE("[ThaumaturgeBore]");

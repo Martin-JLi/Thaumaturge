@@ -9,8 +9,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundCloudJumpPayload() implements CustomPacketPayload {
     public static final Type<ServerboundCloudJumpPayload> TYPE = new Type<>(TTIds.rl("cloud_jump"));
@@ -20,7 +20,7 @@ public record ServerboundCloudJumpPayload() implements CustomPacketPayload {
     public static void handle(ServerboundCloudJumpPayload payload, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             Player player = ctx.player();
-            if (!ModList.get().isLoaded(TTIds.CURIOS) || !ThaumaturgeCuriosCompat.isCurioEquipped(player, TTItems.CLOUD_RING.get())) {
+            if (!ThaumaturgeCuriosCompat.ENABLED || !ThaumaturgeCuriosCompat.isCurioEquipped(player, TTItems.CLOUD_RING.get())) {
                 return;
             }
             if (player.onGround() || player.isInWater() || BaubleEvents.hasPendingCloudJump(player)) {

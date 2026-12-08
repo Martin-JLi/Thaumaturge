@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -26,9 +25,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidUtil;
+import com.leclowndu93150.thaumaturge.platform.neoforge.capabilities.Capabilities;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.access.ItemAccess;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEverfullUrn extends BaseEntityBlock {
@@ -40,15 +39,8 @@ public final class BlockEverfullUrn extends BaseEntityBlock {
             box(5.0, 10.0, 5.0, 11.0, 15.0, 11.0), box(4.0, 13.0, 4.0, 5.0, 16.0, 12.0), box(5.0, 13.0, 4.0, 12.0, 16.0, 5.0), box(5.0, 13.0, 11.0, 12.0, 16.0, 12.0),
             box(11.0, 13.0, 5.0, 12.0, 16.0, 11.0));
 
-    public static final MapCodec<BlockEverfullUrn> CODEC = simpleCodec(BlockEverfullUrn::new);
-
     public BlockEverfullUrn(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockEverfullUrn> codec() {
-        return CODEC;
     }
 
     @Override

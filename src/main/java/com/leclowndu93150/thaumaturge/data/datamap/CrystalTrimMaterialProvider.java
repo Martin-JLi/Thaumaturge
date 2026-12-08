@@ -11,7 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
-import net.neoforged.neoforge.common.data.DataMapProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.DataMapProvider;
 
 public final class CrystalTrimMaterialProvider extends DataMapProvider {
     public CrystalTrimMaterialProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

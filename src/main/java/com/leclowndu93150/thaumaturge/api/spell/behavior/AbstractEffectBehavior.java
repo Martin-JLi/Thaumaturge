@@ -11,7 +11,7 @@ import java.util.Set;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.NeoForge;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.NeoForge;
 
 /**
  * Base for effect behaviours. Runs {@link #apply} once per target the touch budget admits and no

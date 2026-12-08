@@ -6,9 +6,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.CommonHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.BlockSnapshot;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 
 public final class SpellBlockAccess {
     private SpellBlockAccess() {}

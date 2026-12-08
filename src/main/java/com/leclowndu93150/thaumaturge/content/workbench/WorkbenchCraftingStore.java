@@ -7,10 +7,11 @@ import com.leclowndu93150.thaumaturge.content.taint.item.ItemEssentiaCrystal;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.Holder;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.transaction.RootCommitJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.RootCommitJournal;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 public final class WorkbenchCraftingStore implements IArcaneCraftingStore {
     private static final int GRID_WIDTH = 3;
@@ -79,7 +80,7 @@ public final class WorkbenchCraftingStore implements IArcaneCraftingStore {
 
     private void giveBack(List<ItemStack> stacks) {
         for (ItemStack stack : stacks) {
-            player.getInventory().placeItemBackInInventory(stack);
+            player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
         }
     }
 

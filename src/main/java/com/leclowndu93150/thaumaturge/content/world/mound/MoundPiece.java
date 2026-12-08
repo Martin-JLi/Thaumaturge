@@ -9,9 +9,11 @@ import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -92,8 +94,8 @@ public class MoundPiece extends ScatteredFeaturePiece {
         placeLoot(level, random, chunkBB, URN_A_X, URN_A_Y, URN_A_Z);
         placeLoot(level, random, chunkBB, URN_B_X, URN_B_Y, URN_B_Z);
         placeChest(level, random, chunkBB);
-        placeSpawner(level, random, chunkBB, SKELETON_SPAWNER_X, SKELETON_SPAWNER_Y, SKELETON_SPAWNER_Z, EntityType.SKELETON);
-        placeSpawner(level, random, chunkBB, ZOMBIE_SPAWNER_X, ZOMBIE_SPAWNER_Y, ZOMBIE_SPAWNER_Z, EntityType.ZOMBIE);
+        placeSpawner(level, random, chunkBB, SKELETON_SPAWNER_X, SKELETON_SPAWNER_Y, SKELETON_SPAWNER_Z, EntityTypes.SKELETON);
+        placeSpawner(level, random, chunkBB, ZOMBIE_SPAWNER_X, ZOMBIE_SPAWNER_Y, ZOMBIE_SPAWNER_Z, EntityTypes.ZOMBIE);
         spawnPortal(level, chunkBB);
         placeNode(level, random, chunkBB);
     }
@@ -109,7 +111,7 @@ public class MoundPiece extends ScatteredFeaturePiece {
             BlockState state = stateFor(data.charAt(index + 3) - CHAR_BASE);
             placeBlock(level, state.mirror(getMirror()), x, y, z, chunkBB);
             int column = x * MoundLayout.SIZE_Z + z;
-            if (state.blocksMotion() && (lowestSolid[column] == NO_COLUMN_HEIGHT || y < lowestSolid[column])) {
+            if (state.is(BlockTags.BLOCKS_MOTION_IN_HEIGHTMAP) && (lowestSolid[column] == NO_COLUMN_HEIGHT || y < lowestSolid[column])) {
                 lowestSolid[column] = y;
             }
         }

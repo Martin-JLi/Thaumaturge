@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.bellows;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +28,6 @@ public class BlockBellows extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final BooleanProperty ENABLED = BlockStateProperties.ENABLED;
 
-    private static final MapCodec<BlockBellows> CODEC = simpleCodec(BlockBellows::new);
     private static final VoxelShape NORTH_SHAPE = Shapes.or(Block.box(2.0, 2.0, 2.0, 14.0, 4.0, 14.0), Block.box(2.0, 7.0, 2.0, 14.0, 9.0, 14.0), Block.box(2.0, 12.0, 2.0, 14.0, 14.0, 14.0),
             Block.box(3.0, 5.0, 3.0, 13.0, 7.0, 13.0), Block.box(3.0, 9.0, 3.0, 13.0, 11.0, 13.0), Block.box(5.0, 4.0, 5.0, 11.0, 5.0, 11.0), Block.box(5.0, 11.0, 5.0, 11.0, 12.0, 11.0),
             Block.box(6.0, 6.0, 1.0, 10.0, 10.0, 2.0), Block.box(7.0, 7.0, 0.0, 9.0, 9.0, 1.0));
@@ -38,11 +36,6 @@ public class BlockBellows extends BaseEntityBlock {
     public BlockBellows(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ENABLED, true));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

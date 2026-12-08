@@ -122,8 +122,8 @@ public final class GrappleRenderer extends EntityRenderer<EntityGrapple, Grapple
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         super.submit(state, poseStack, collector, camera);
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw - MODEL_YAW_OFFSET));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw - MODEL_YAW_OFFSET));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch));
         collector.submitModelPart(model.root, poseStack, RenderTypes.entityCutout(MODEL_TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
         poseStack.popPose();
         submitGlow(state, poseStack, collector, camera);
@@ -138,7 +138,7 @@ public final class GrappleRenderer extends EntityRenderer<EntityGrapple, Grapple
         float u1 = StripUv.u1(frame, ParticleTextures.GOLEM_ORB_FRAMES);
         float half = GLOW_HALF * (1.0F + (Mth.sin(state.ticks / GLOW_PULSE_DIVISOR) * GLOW_PULSE_AMPLITUDE + GLOW_PULSE_OFFSET));
         poseStack.pushPose();
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.additive(ParticleTextures.GOLEM_ORB_BLUE), (pose, buffer) -> writeGlow(buffer, pose.pose(), half, u0, u1));
         poseStack.popPose();
     }

@@ -12,6 +12,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -176,7 +177,7 @@ public final class BlockEntityLampGrowth extends AbstractSyncedBlockEntity imple
         if (block == Blocks.NETHER_WART) {
             return state.getValue(NetherWartBlock.AGE) >= NETHER_WART_MATURE_AGE;
         }
-        return block instanceof BonemealableBlock bonemealable && !bonemealable.isValidBonemealTarget(level, pos, state);
+        return block instanceof BonemealableBlock bonemealable && !bonemealable.isValidBonemealTarget(level, pos, state, BonemealSource.INTERACTION);
     }
 
     private void showFeedback(ServerLevel level) {

@@ -9,7 +9,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundTableDuplicatePayload(BlockPos pos) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<ServerboundTableDuplicatePayload> TYPE = new CustomPacketPayload.Type<>(TTIds.rl("table_duplicate"));

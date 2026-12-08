@@ -1,21 +1,21 @@
 package com.leclowndu93150.thaumaturge.client.render;
 
+import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
 import java.util.function.Function;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
 public final class TTFlatRenderTypes {
     private static final Function<Identifier, RenderType> CUTOUT_FLAT = Util
-            .memoize(texture -> RenderType.create("tc_cutout_flat", RenderSetup.builder(TTRenderPipelines.ENTITY_CUTOUT_FLAT).withTexture("Sampler0", texture).useLightmap().createRenderSetup()));
+            .memoize(texture -> RenderType.create("tc_cutout_flat", TTFXPipelines.setup(TTRenderPipelines.ENTITY_CUTOUT_FLAT).withTexture("Sampler0", texture).useLightmap().createRenderSetup()));
 
     private static final Function<Identifier, RenderType> TRANSLUCENT_FLAT = Util.memoize(texture -> RenderType.create("tc_translucent_flat",
-            RenderSetup.builder(TTRenderPipelines.ENTITY_TRANSLUCENT_FLAT).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()));
+            TTFXPipelines.setup(TTRenderPipelines.ENTITY_TRANSLUCENT_FLAT).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()));
 
     private static final Function<Identifier, RenderType> ADDITIVE_FLAT = Util.memoize(texture -> RenderType.create("tc_additive_flat",
-            RenderSetup.builder(TTRenderPipelines.ENTITY_ADDITIVE_EMISSIVE).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()));
+            TTFXPipelines.setup(TTRenderPipelines.ENTITY_ADDITIVE_EMISSIVE).withTexture("Sampler0", texture).useLightmap().sortOnUpload().createRenderSetup()));
 
     private TTFlatRenderTypes() {}
 

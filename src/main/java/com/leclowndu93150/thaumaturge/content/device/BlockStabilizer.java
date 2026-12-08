@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -18,8 +17,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockStabilizer extends BaseEntityBlock {
-    public static final MapCodec<BlockStabilizer> CODEC = simpleCodec(BlockStabilizer::new);
-
     public BlockStabilizer(BlockBehaviour.Properties properties) {
         super(properties);
     }
@@ -30,11 +27,6 @@ public final class BlockStabilizer extends BaseEntityBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
-    }
-
-    @Override
-    protected MapCodec<BlockStabilizer> codec() {
-        return CODEC;
     }
 
     @Override

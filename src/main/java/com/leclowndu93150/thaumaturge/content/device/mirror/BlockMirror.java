@@ -2,9 +2,6 @@ package com.leclowndu93150.thaumaturge.content.device.mirror;
 
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaStreamPort;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -35,8 +32,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockMirror extends BaseEntityBlock implements IEssentiaStreamPort {
-    public static final MapCodec<BlockMirror> CODEC = RecordCodecBuilder
-            .mapCodec(inst -> inst.group(propertiesCodec(), Codec.BOOL.fieldOf("essentia").forGetter(BlockMirror::isEssentia)).apply(inst, BlockMirror::new));
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     private static final double PANE_SURFACE = -0.34;
@@ -59,11 +54,6 @@ public final class BlockMirror extends BaseEntityBlock implements IEssentiaStrea
 
     public boolean isEssentia() {
         return essentia;
-    }
-
-    @Override
-    protected MapCodec<BlockMirror> codec() {
-        return CODEC;
     }
 
     @Override

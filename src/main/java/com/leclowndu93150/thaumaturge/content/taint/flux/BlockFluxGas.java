@@ -5,7 +5,6 @@ import com.leclowndu93150.thaumaturge.content.particle.TaintFumeParticleOptions;
 import com.leclowndu93150.thaumaturge.content.taint.FluxImmunityHelper;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +35,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockFluxGas extends Block implements PhysicalFluxBlock, LiquidBlockContainer {
-    public static final MapCodec<BlockFluxGas> CODEC = simpleCodec(BlockFluxGas::new);
     public static final IntegerProperty AMOUNT = IntegerProperty.create("amount", 1, PhysicalFlux.MAX_QUANTA);
 
     private static final int REPLACEABLE_AMOUNT = 2;
@@ -60,11 +58,6 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
     public BlockFluxGas(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(AMOUNT, 1));
-    }
-
-    @Override
-    protected MapCodec<BlockFluxGas> codec() {
-        return CODEC;
     }
 
     @Override

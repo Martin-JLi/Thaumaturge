@@ -14,7 +14,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayerFactory;
 
 public final class ResearchTests {
     private ResearchTests() {}

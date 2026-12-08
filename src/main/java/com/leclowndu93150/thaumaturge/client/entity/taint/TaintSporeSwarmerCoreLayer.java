@@ -24,6 +24,6 @@ public final class TaintSporeSwarmerCoreLayer extends RenderLayer<TaintSporeRend
 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, TaintSporeRenderState state, float yRot, float xRot) {
-        collector.order(1).submitModel(core, state, poseStack, CORE_GLOW, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        collector.order(1).submitModel(core, state, poseStack, CORE_GLOW, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor);
     }
 }

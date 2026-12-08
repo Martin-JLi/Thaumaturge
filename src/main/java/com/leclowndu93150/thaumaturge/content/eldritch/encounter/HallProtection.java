@@ -16,11 +16,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.level.ExplosionEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.BlockEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ExplosionEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.block.BreakBlockEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class HallProtection {

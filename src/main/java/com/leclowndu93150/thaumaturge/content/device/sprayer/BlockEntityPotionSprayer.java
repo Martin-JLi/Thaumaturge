@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity implements IEssentiaTransport {
@@ -170,7 +171,7 @@ public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity im
 
     private void applyPotion(ServerLevel level, BlockPos pos, Direction facing) {
         Iterable<MobEffectInstance> effects = potion.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects();
-        AABB area = AABB.ofSize(pos.relative(facing, SPRAY_REACH).getCenter(), SPRAY_SIDE, SPRAY_SIDE, SPRAY_SIDE);
+        AABB area = AABB.ofSize(Vec3.atCenterOf(pos.relative(facing, SPRAY_REACH)), SPRAY_SIDE, SPRAY_SIDE, SPRAY_SIDE);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area, BlockEntityPotionSprayer::canReceiveSpray)) {
             effects.forEach(effect -> applyEffect(level, target, effect));
         }
@@ -182,11 +183,11 @@ public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity im
 
     private static void applyEffect(ServerLevel level, LivingEntity target, MobEffectInstance effect) {
         Holder<MobEffect> holder = effect.getEffect();
-        if (!holder.value().isInstantenous()) {
+        if (!holder.value().isInstantaneous()) {
             target.addEffect(new MobEffectInstance(holder, effect.getDuration(), effect.getAmplifier()));
             return;
         }
-        holder.value().applyInstantenousEffect(level, null, null, target, effect.getAmplifier(), INSTANT_EFFECT_SCALE);
+        holder.value().applyInstantaneousEffect(level, null, null, target, effect.getAmplifier(), INSTANT_EFFECT_SCALE);
     }
 
     private void gatherEssentia(ServerLevel level, BlockPos pos, Direction facing) {

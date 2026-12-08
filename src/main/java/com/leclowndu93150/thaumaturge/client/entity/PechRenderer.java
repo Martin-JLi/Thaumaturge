@@ -79,8 +79,8 @@ public final class PechRenderer extends MobRenderer<EntityPech, PechRenderState,
         poseStack.pushPose();
         arm.translateAndRotate(poseStack);
         poseStack.translate(x, y, HAND_Z);
-        poseStack.mulPose(Axis.XP.rotationDegrees(ITEM_PITCH_DEGREES));
-        poseStack.mulPose(Axis.YP.rotationDegrees(ITEM_YAW_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(ITEM_PITCH_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(ITEM_YAW_DEGREES));
         item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
     }

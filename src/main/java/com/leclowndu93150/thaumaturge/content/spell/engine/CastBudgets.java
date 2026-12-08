@@ -11,6 +11,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 public final class CastBudgets {
     private static final int PRUNE_THRESHOLD = 64;
@@ -47,7 +48,9 @@ public final class CastBudgets {
         @Override
         public boolean claim(Entity entity) {
             if (!entities.add(entity.getId())) {
-                entity.invulnerableTime = 0;
+                if (entity instanceof LivingEntity living) {
+                    living.damageCooldownTime = 0;
+                }
                 return true;
             }
             if (entities.size() > ThaumaturgeServerConfig.SPELL_MAX_ENTITIES_PER_TICK.get()) {

@@ -5,7 +5,6 @@ import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,8 +37,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockThaumatorium extends BaseEntityBlock {
-    public static final MapCodec<BlockThaumatorium> CODEC = simpleCodec(BlockThaumatorium::new);
-
     private static final Map<Direction, VoxelShape> SHAPES = DeviceShapes.facingShapesFromNorth(Shapes.or(box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0), box(2.0, 2.0, 2.0, 14.0, 13.0, 14.0),
             box(1.0, 2.0, 1.0, 4.0, 13.0, 4.0), box(12.0, 2.0, 1.0, 15.0, 13.0, 4.0), box(1.0, 2.0, 12.0, 4.0, 13.0, 15.0), box(12.0, 2.0, 12.0, 15.0, 13.0, 15.0),
             box(0.0, 5.0, 5.0, 16.0, 11.0, 11.0), box(0.0, 21.0, 5.0, 16.0, 27.0, 11.0), box(5.0, 5.0, 14.0, 11.0, 11.0, 16.0), box(5.0, 21.0, 13.0, 11.0, 27.0, 16.0),
@@ -50,11 +47,6 @@ public final class BlockThaumatorium extends BaseEntityBlock {
     public BlockThaumatorium(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<BlockThaumatorium> codec() {
-        return CODEC;
     }
 
     @Override

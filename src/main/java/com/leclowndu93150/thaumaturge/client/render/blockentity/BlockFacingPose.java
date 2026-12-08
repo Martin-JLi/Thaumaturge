@@ -42,7 +42,7 @@ public final class BlockFacingPose {
     }
 
     private static void rotate(PoseStack poseStack, float xRot, float yRot) {
-        poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-xRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(-yRot));
+        poseStack.rotate(Axis.XP.rotationDegrees(-xRot));
     }
 }

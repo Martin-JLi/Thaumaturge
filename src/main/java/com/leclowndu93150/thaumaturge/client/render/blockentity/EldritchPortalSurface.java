@@ -1,15 +1,15 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.leclowndu93150.thaumaturge.client.effect.LateWorldRenderQueue;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
 public final class EldritchPortalSurface {
-    public static final RenderType SURFACE = RenderType.create("tc_eldritch_portal_surface", RenderSetup.builder(TTRenderPipelines.PORTAL_SURFACE).createRenderSetup());
+    public static final RenderType SURFACE = RenderType.create("tc_eldritch_portal_surface", TTFXPipelines.setup(TTRenderPipelines.PORTAL_SURFACE).createRenderSetup());
 
     private EldritchPortalSurface() {}
 

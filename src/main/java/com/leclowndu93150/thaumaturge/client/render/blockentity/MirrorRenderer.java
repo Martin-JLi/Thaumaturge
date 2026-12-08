@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.render.TTBlockModelSubmits;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.device.mirror.BlockEntityMirrorBase;
 import com.leclowndu93150.thaumaturge.content.device.mirror.BlockMirror;
@@ -21,7 +22,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.standalone.StandaloneModelKey;
 import org.jspecify.annotations.Nullable;
 
 public final class MirrorRenderer implements BlockEntityRenderer<BlockEntityMirrorBase, MirrorRenderState> {
@@ -70,7 +71,7 @@ public final class MirrorRenderer implements BlockEntityRenderer<BlockEntityMirr
         boolean essentia = block.getBlock() instanceof BlockMirror mirrorBlock && mirrorBlock.isEssentia();
         BlockStateModel frame = Minecraft.getInstance().getModelManager().getStandaloneModel(essentia ? FRAME_ESSENTIA_MODEL : FRAME_MODEL);
         if (frame != null && mirror.getLevel() instanceof ClientLevel clientLevel) {
-            frame.collectParts(clientLevel, mirror.getBlockPos(), block, clientLevel.getRandom(), state.frameParts);
+            TTBlockModelSubmits.collectParts(frame, clientLevel, mirror.getBlockPos(), block, clientLevel.getRandom(), state.frameParts);
         }
     }
 
@@ -78,14 +79,14 @@ public final class MirrorRenderer implements BlockEntityRenderer<BlockEntityMirr
     public void submit(MirrorRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(CENTER, CENTER, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-yaw(state.facing)));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-pitch(state.facing)));
+        poseStack.rotate(Axis.YP.rotationDegrees(-yaw(state.facing)));
+        poseStack.rotate(Axis.XP.rotationDegrees(-pitch(state.facing)));
         if (!state.frameParts.isEmpty()) {
             poseStack.pushPose();
             poseStack.translate(0.0F, -FRAME_DROP, 0.0F);
-            poseStack.mulPose(Axis.XP.rotationDegrees(FRAME_TILT));
+            poseStack.rotate(Axis.XP.rotationDegrees(FRAME_TILT));
             poseStack.translate(-CENTER, -CENTER, -CENTER);
-            collector.submitMultiLayerBlockModel(poseStack, state.frameParts, true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            TTBlockModelSubmits.submitMultiLayer(collector, poseStack, state.frameParts, true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }
         boolean portal = state.linked && state.inRange;

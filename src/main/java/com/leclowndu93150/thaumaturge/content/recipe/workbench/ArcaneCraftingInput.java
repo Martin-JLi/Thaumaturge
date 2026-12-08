@@ -9,11 +9,11 @@ import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 public class ArcaneCraftingInput implements IArcaneCraftingInput {
     public static final ArcaneCraftingInput EMPTY = new ArcaneCraftingInput(0, 0, List.of());
@@ -174,7 +174,7 @@ public class ArcaneCraftingInput implements IArcaneCraftingInput {
         List<ItemStack> crystals = items.subList(items.size() - 7, items.size() - 1);
         List<AspectInstance> aspects = new ArrayList<>();
         for (ItemStack crystal : crystals) {
-            if (crystal.is(TTItems.ESSENTIA_CRYSTAL) && crystal.has(TTDataComponents.CRYSTAL_ASPECT)) {
+            if (crystal.is(TTItems.ESSENTIA_CRYSTAL) && crystal.has(TTDataComponents.CRYSTAL_ASPECT.get())) {
                 Holder<IAspect> aspect = crystal.get(TTDataComponents.CRYSTAL_ASPECT.get()).aspect();
                 aspects.add(new AspectInstance(aspect, crystal.count()));
             }

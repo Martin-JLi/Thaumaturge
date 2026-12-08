@@ -3,9 +3,6 @@ package com.leclowndu93150.thaumaturge.content.essentia;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaStreamPort;
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,9 +26,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEssentiaPort extends BaseEntityBlock implements IEssentiaStreamPort {
-    public static final MapCodec<BlockEssentiaPort> CODEC = RecordCodecBuilder
-            .mapCodec(instance -> instance.group(Codec.BOOL.fieldOf("input").forGetter(block -> block.input), propertiesCodec()).apply(instance, BlockEssentiaPort::new));
-
     private static final VoxelShape MOUNT = box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0);
     private static final Map<Direction, VoxelShape> FILLING_SHAPES = DeviceShapes.facingShapesFromUp(
             Shapes.or(MOUNT, box(7.0, 1.0, 7.0, 9.0, 5.0, 9.0), Shapes.join(Shapes.or(box(6.0, 5.0, 6.0, 10.0, 6.0, 10.0), box(5.0, 6.0, 5.0, 11.0, 7.0, 11.0), box(4.0, 7.0, 4.0, 12.0, 8.0, 12.0)),
@@ -52,11 +46,6 @@ public final class BlockEssentiaPort extends BaseEntityBlock implements IEssenti
 
     public boolean isInput() {
         return input;
-    }
-
-    @Override
-    protected MapCodec<BlockEssentiaPort> codec() {
-        return CODEC;
     }
 
     @Override

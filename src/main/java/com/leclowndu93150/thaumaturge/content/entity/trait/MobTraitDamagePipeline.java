@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public final class MobTraitDamagePipeline {
     private MobTraitDamagePipeline() {}

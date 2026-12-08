@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.aura.node;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -19,7 +18,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockNodeStabilizer extends Block implements EntityBlock {
-    private static final MapCodec<BlockNodeStabilizer> CODEC = simpleCodec(props -> new BlockNodeStabilizer(props, false));
     public static final VoxelShape SHAPE = Shapes.or(box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0), box(1.0, 2.0, 5.0, 15.0, 3.0, 11.0), box(0.0, 3.0, 5.0, 16.0, 4.0, 11.0), box(1.0, 4.0, 5.0, 15.0, 5.0, 11.0),
             box(0.0, 5.0, 6.0, 16.0, 7.0, 10.0), box(2.0, 5.0, 5.0, 14.0, 6.0, 6.0), box(2.0, 5.0, 10.0, 14.0, 6.0, 11.0), box(1.0, 7.0, 6.0, 15.0, 8.0, 10.0), box(3.0, 2.0, 3.0, 13.0, 8.0, 5.0),
             box(3.0, 2.0, 11.0, 13.0, 8.0, 13.0), box(3.0, 6.0, 5.0, 13.0, 8.0, 6.0), box(3.0, 6.0, 10.0, 13.0, 8.0, 11.0), box(4.0, 8.0, 4.0, 12.0, 9.0, 12.0), box(6.0, 9.0, 6.0, 10.0, 10.0, 10.0),
@@ -32,11 +30,6 @@ public final class BlockNodeStabilizer extends Block implements EntityBlock {
     public BlockNodeStabilizer(BlockBehaviour.Properties properties, boolean advanced) {
         super(properties);
         this.advanced = advanced;
-    }
-
-    @Override
-    protected MapCodec<BlockNodeStabilizer> codec() {
-        return CODEC;
     }
 
     public boolean isAdvanced() {

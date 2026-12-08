@@ -5,17 +5,17 @@ import com.leclowndu93150.thaumaturge.content.particle.WardFlashParticleOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.level.ChunkWatchEvent;
-import net.neoforged.neoforge.event.level.ExplosionEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.ProjectileImpactEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.living.LivingDestroyBlockEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.player.PlayerEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ChunkEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ChunkWatchEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ExplosionEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.block.BreakBlockEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class WardEvents {

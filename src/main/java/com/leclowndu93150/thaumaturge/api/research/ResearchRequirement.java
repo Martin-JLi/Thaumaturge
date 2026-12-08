@@ -2,11 +2,10 @@ package com.leclowndu93150.thaumaturge.api.research;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.Map;
-import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -36,7 +35,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 public record ResearchRequirement(HolderSet<Item> items, DataComponentPatch components, int amount) {
     /** Codec for datapack serialization. */
     public static final Codec<ResearchRequirement> CODEC = RecordCodecBuilder
-            .create(instance -> instance.group(RegistryCodecs.homogeneousList(Registries.ITEM).fieldOf("items").forGetter(ResearchRequirement::items),
+            .create(instance -> instance.group(RegistryCodecs.holderSet(Registries.ITEM).fieldOf("items").forGetter(ResearchRequirement::items),
                     DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY).forGetter(ResearchRequirement::components),
                     Codec.INT.fieldOf("amount").forGetter(ResearchRequirement::amount)).apply(instance, ResearchRequirement::new));
 
@@ -51,17 +50,15 @@ public record ResearchRequirement(HolderSet<Item> items, DataComponentPatch comp
     }
 
     private boolean matchesComponents(ItemStack stack) {
-        for (Map.Entry<DataComponentType<?>, Optional<?>> entry : components.entrySet()) {
-            DataComponentType<?> type = entry.getKey();
-            Optional<?> required = entry.getValue();
-            if (required.isEmpty()) {
-                if (stack.has(type)) {
-                    return false;
-                }
-                continue;
+        DataComponentPatch.SplitResult split = components.split();
+        for (DataComponentType<?> removed : split.removed()) {
+            if (stack.has(removed)) {
+                return false;
             }
-            Object value = required.get();
-            Object present = stack.get(type);
+        }
+        for (TypedDataComponent<?> required : split.added()) {
+            Object value = required.value();
+            Object present = stack.get(required.type());
             if (value instanceof ItemEnchantments enchantments) {
                 if (!hasAtLeast(enchantments, present)) {
                     return false;

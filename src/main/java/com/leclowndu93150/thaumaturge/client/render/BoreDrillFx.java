@@ -65,13 +65,13 @@ public final class BoreDrillFx {
         int color = ARGB.colorFromFloat(BEAM_ALPHA, BEAM_RED, BEAM_GREEN, BEAM_BLUE);
         poseStack.pushPose();
         poseStack.translate(tip.x, tip.y, tip.z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(spin));
+        poseStack.rotate(Axis.YP.rotationDegrees(-yaw));
+        poseStack.rotate(Axis.XP.rotationDegrees(pitch));
+        poseStack.rotate(Axis.ZP.rotationDegrees(spin));
         for (int strip = 0; strip < STRIP_COUNT; strip++) {
             float nearV = STRIP_V_START + scroll + (float) strip / STRIP_COUNT;
             poseStack.pushPose();
-            poseStack.mulPose(Axis.ZP.rotationDegrees(strip * STRIP_SPREAD_DEGREES));
+            poseStack.rotate(Axis.ZP.rotationDegrees(strip * STRIP_SPREAD_DEGREES));
             collector.submitCustomGeometry(poseStack, BoreBeamRenderType.DRILL_BEAM, (pose, buffer) -> writeStrip(pose, buffer, nearV, color));
             poseStack.popPose();
         }
@@ -97,7 +97,7 @@ public final class BoreDrillFx {
         int color = ARGB.colorFromFloat(FLARE_ALPHA, BEAM_RED, BEAM_GREEN, BEAM_BLUE);
         poseStack.pushPose();
         poseStack.translate(tip.x, tip.y, tip.z);
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         collector.submitCustomGeometry(poseStack, BeamRenderType.NODE_TYPE, (pose, buffer) -> writeFlare(pose, buffer, uMin, uMin + cell, vMin, vMin + cell, color));
         poseStack.popPose();
     }

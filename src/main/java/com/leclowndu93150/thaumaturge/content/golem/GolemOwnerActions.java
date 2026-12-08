@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.api.golems.accessory.GolemAccessories;
 import com.leclowndu93150.thaumaturge.api.golems.accessory.GolemAccessory;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -50,7 +51,7 @@ final class GolemOwnerActions {
         carried.set(TTDataComponents.GOLEM_XP.get(), golem.getRankXp());
         golem.spawnAtLocation(level, carried, PICKUP_DROP_OFFSET);
         golem.discard();
-        player.swing(hand);
+        EntityActions.swing(player, hand);
     }
 
     private static void toggleFollow(EntityThaumaturgeGolem golem, Player player, InteractionHand hand) {
@@ -58,7 +59,7 @@ final class GolemOwnerActions {
         golem.setTrailingOwner(follow);
         golem.releaseTask();
         golem.playGolemSound(TTSounds.SCAN.get());
-        player.swing(hand);
+        EntityActions.swing(player, hand);
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.sendSystemMessage(Component.translatable(follow ? FOLLOW_MESSAGE_KEY : STAY_MESSAGE_KEY), true);
         }
@@ -83,7 +84,7 @@ final class GolemOwnerActions {
         golem.fitAccessory(accessory, held);
         golem.playGolemSound(TTSounds.CLACK.get());
         held.shrink(1);
-        player.swing(hand);
+        EntityActions.swing(player, hand);
         return true;
     }
 
@@ -95,6 +96,6 @@ final class GolemOwnerActions {
         golem.playGolemSound(TTSounds.ZAP.get());
         golem.paint((byte) (1 + dye.getId()));
         held.shrink(1);
-        player.swing(hand);
+        EntityActions.swing(player, hand);
     }
 }

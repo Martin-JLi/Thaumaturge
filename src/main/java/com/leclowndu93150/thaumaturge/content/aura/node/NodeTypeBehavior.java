@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 
 final class NodeTypeBehavior {
     private static final int TAINT_SPREAD_RANGE = 4;

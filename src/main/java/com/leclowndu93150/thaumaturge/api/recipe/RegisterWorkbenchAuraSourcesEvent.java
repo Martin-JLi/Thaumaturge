@@ -2,8 +2,8 @@ package com.leclowndu93150.thaumaturge.api.recipe;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.Event;
+import com.leclowndu93150.thaumaturge.platform.fml.event.IModBusEvent;
 
 /**
  * Lets addons register {@link IWorkbenchAuraSource}s that pay the aura part of crafts at hosts

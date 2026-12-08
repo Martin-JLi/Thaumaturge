@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.core.registries.codec.RegistryFixedCodec;
 
 public record Aspect(String tag, int color, List<Holder<IAspect>> components, Optional<String> chatColor, Identifier texture, int blend) implements IAspect {
     public static final int DEFAULT_BLEND = 1;

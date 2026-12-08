@@ -1,0 +1,43 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.leclowndu93150.thaumaturge.platform.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [],
+  "client": [
+    "AbstractContainerScreenAccessorMixin",
+    "AbstractContainerScreenMixin",
+    "BlockColorsMixin",
+    "BlockEntityRendererMixin",
+    "ClientLevelMixin",
+    "ClientPacketListenerMixin",
+    "CuboidItemModelWrapperInvoker",
+    "EntityRenderDispatcherAccessorMixin",
+    "EntityRenderDispatcherMixin",
+    "EntityRendererMixin",
+    "EquipmentLayerRendererInvoker",
+    "EquipmentLayerRendererMixin",
+    "FirstPersonHandsAndItemsRendererMixin",
+    "FogRendererMixin",
+    "GameRendererMixin",
+    "GuiGraphicsExtractorExtensionMixin",
+    "GuiGraphicsExtractorTooltipMixin",
+    "GuiScreenMixin",
+    "HudAccessor",
+    "ItemModelGeneratorInvoker",
+    "LevelExtractorMixin",
+    "LevelRendererMixin",
+    "MenuScreensAccessor",
+    "MinecraftMixin",
+    "ModelManagerMixin",
+    "ModelWrapperMixin",
+    "MouseHandlerMixin",
+    "RecipeMapInvoker",
+    "RenderPipelinesAccessor",
+    "RenderStateMixin",
+    "UnbakedModelJsonDeserializerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

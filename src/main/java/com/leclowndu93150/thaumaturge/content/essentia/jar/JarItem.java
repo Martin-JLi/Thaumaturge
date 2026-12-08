@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaJar;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -84,7 +85,7 @@ public class JarItem extends BlockItem {
         if (scoop <= 0 || !alembic.canOutputTo(Direction.UP)) {
             return super.useOn(context);
         }
-        player.swing(context.getHand());
+        EntityActions.swing(player, context.getHand());
         return InteractionResult.SUCCESS;
     }
 

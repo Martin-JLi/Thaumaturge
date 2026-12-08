@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.core.registries.codec.RegistryFixedCodec;
 
 /**
  * A knowledge gain attached to a research stage or completion reward.

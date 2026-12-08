@@ -3,18 +3,17 @@ package com.leclowndu93150.thaumaturge.content.manabean;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.data.worldgen.biome.TTBiomes;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.neoforged.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
 
-public final class ManaPodFeature extends Feature<NoneFeatureConfiguration> {
+public final class ManaPodFeature implements Feature {
     private static final int CAVE_SCAN_BELOW = 8;
     private static final int CAVE_SCAN_ABOVE = 8;
     private static final int SURFACE_SCAN_BELOW = 32;
@@ -26,15 +25,18 @@ public final class ManaPodFeature extends Feature<NoneFeatureConfiguration> {
     private static final int MIN_POD_AGE = 2;
     private static final int POD_AGE_SPREAD = 5;
 
-    public ManaPodFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public static final ManaPodFeature INSTANCE = new ManaPodFeature();
+    public static final MapCodec<ManaPodFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    private ManaPodFeature() {}
+
+    @Override
+    public MapCodec<ManaPodFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         int centre;
         int below;
         int above;

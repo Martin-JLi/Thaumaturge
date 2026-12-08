@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.content.aura.node.NodeHostBlock;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -25,15 +24,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockSilverwoodNodeLog extends RotatedPillarBlock implements EntityBlock, NodeHostBlock {
-    public static final MapCodec<BlockSilverwoodNodeLog> CODEC = simpleCodec(BlockSilverwoodNodeLog::new);
-
     public BlockSilverwoodNodeLog(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<BlockSilverwoodNodeLog> codec() {
-        return CODEC;
     }
 
     @Override

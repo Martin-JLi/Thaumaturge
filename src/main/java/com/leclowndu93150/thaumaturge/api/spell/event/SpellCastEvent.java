@@ -4,8 +4,8 @@ import com.leclowndu93150.thaumaturge.api.spell.CastStyle;
 import com.leclowndu93150.thaumaturge.api.spell.Spell;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancellableEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.Event;
+import com.leclowndu93150.thaumaturge.platform.bus.api.ICancellableEvent;
 
 /**
  * Fired on the game bus around a cast started by a caster item or a mob. Server side only.

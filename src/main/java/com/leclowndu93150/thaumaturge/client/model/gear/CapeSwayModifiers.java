@@ -12,11 +12,11 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.renderstate.AvatarRenderStateModifier;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class CapeSwayModifiers {
@@ -40,7 +40,7 @@ public final class CapeSwayModifiers {
     }
 
     private static <E extends LivingEntity & CloakWearer> void fromCloak(E entity, EntityRenderState state) {
-        float partialTick = state.partialTick;
+        float partialTick = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         CloakTracker cloak = entity.cloak();
         double dx = cloak.x(partialTick) - Mth.lerp(partialTick, entity.xo, entity.getX());
         double dy = cloak.y(partialTick) - Mth.lerp(partialTick, entity.yo, entity.getY());

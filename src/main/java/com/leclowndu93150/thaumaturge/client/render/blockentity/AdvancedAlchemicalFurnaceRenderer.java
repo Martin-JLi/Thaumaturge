@@ -118,7 +118,7 @@ public final class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRende
         boolean filled = state.stored > 0;
         poseStack.pushPose();
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.XN.rotationDegrees(QUARTER_TURN_DEGREES));
+        poseStack.rotate(Axis.XN.rotationDegrees(QUARTER_TURN_DEGREES));
         submitParts(hot, filled, poseStack, collector, state.lightCoords, state.meshLights.isEmpty() ? null : state.meshLights);
         poseStack.popPose();
         if (filled) {
@@ -160,7 +160,7 @@ public final class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRende
             for (int copy = 0; copy < copies; copy++) {
                 int[] quadLights = table == null ? null : table[copy];
                 poseStack.pushPose();
-                poseStack.mulPose(Axis.ZP.rotationDegrees(copy * QUARTER_TURN_DEGREES));
+                poseStack.rotate(Axis.ZP.rotationDegrees(copy * QUARTER_TURN_DEGREES));
                 collector.submitCustomGeometry(poseStack, renderType, (pose, buffer) -> GolemMeshes.renderPart(part, pose, buffer, light, WHITE, quadLights));
                 poseStack.popPose();
             }
@@ -210,7 +210,7 @@ public final class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRende
         if (normal.y > UPWARD_NORMAL && lightPos.equals(pos.above()) && level.getBlockState(lightPos).isSolidRender()) {
             lightPos = lightPos.above();
         }
-        return LevelRenderer.getLightCoords(level, lightPos);
+        return LightCoordsUtil.getLightCoords(level, lightPos);
     }
 
     private void submitEssentia(AdvancedAlchemicalFurnaceRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
@@ -240,7 +240,7 @@ public final class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRende
 
     private static void turnAboutCenter(PoseStack poseStack, int side) {
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(side * QUARTER_TURN_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(side * QUARTER_TURN_DEGREES));
         poseStack.translate(-CENTER, 0.0F, -CENTER);
     }
 

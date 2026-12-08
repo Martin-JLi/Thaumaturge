@@ -5,9 +5,9 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancellableEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import com.leclowndu93150.thaumaturge.platform.bus.api.Event;
+import com.leclowndu93150.thaumaturge.platform.bus.api.ICancellableEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.NeoForge;
 
 /**
  * Base class for research-related events fired on the {@link NeoForge#EVENT_BUS NeoForge event bus}.

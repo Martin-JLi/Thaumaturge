@@ -1,18 +1,17 @@
 package com.leclowndu93150.thaumaturge.content.world.objects;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-public final class MagicalCavePondFeature extends Feature<NoneFeatureConfiguration> {
+public final class MagicalCavePondFeature implements Feature {
     private static final int POND_CHANCE = 10;
     private static final int LARGE_POND_CHANCE = 4;
     private static final int SMALL_RADIUS = 1;
@@ -23,19 +22,21 @@ public final class MagicalCavePondFeature extends Feature<NoneFeatureConfigurati
     private static final int PLACE_FLAGS = 2;
     private static final Direction[] HORIZONTAL = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
 
-    public MagicalCavePondFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public static final MagicalCavePondFeature INSTANCE = new MagicalCavePondFeature();
+    public static final MapCodec<MagicalCavePondFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    private MagicalCavePondFeature() {}
+
+    @Override
+    public MapCodec<MagicalCavePondFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        RandomSource random = context.random();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         if (random.nextInt(POND_CHANCE) != 0) {
             return false;
         }
-
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
         BlockPos surface = origin.below();
         if (!level.getBlockState(origin).isAir() || !level.getBlockState(surface).is(TTBlockTags.MAGICAL_CAVE_GROUND_REPLACEABLE)) {
             return false;

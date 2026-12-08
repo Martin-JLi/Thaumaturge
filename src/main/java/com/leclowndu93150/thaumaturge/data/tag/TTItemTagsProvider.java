@@ -9,14 +9,15 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
-import top.theillusivec4.curios.api.CuriosTags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import com.leclowndu93150.thaumaturge.content.accessory.AccessoryTags;
 
 public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
     public TTItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTags) {
@@ -25,15 +26,15 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
-        copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
+        copy(BlockItemTags.LOGS_THAT_BURN.block(), ItemTags.LOGS_THAT_BURN);
         copy(BlockTags.LEAVES, ItemTags.LEAVES);
         copy(BlockTags.SAPLINGS, ItemTags.SAPLINGS);
         copy(BlockTags.PLANKS, ItemTags.PLANKS);
-        copy(BlockTags.FLOWERS, ItemTags.FLOWERS);
+        copy(BlockTags.FLOWERS, BlockItemTags.FLOWERS.item());
         copy(TTBlockTags.MAGICAL_PLANTS, TTItemTags.MAGICAL_PLANTS);
         copy(BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
-        copy(BlockTags.STAIRS, ItemTags.STAIRS);
-        copy(BlockTags.SLABS, ItemTags.SLABS);
+        copy(BlockTags.STAIRS, BlockItemTags.STAIRS.item());
+        copy(BlockTags.SLABS, BlockItemTags.SLABS.item());
         copy(BlockTags.WALLS, ItemTags.WALLS);
         copy(BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS);
         copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
@@ -43,8 +44,8 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
         copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
         copy(Tags.Blocks.FENCES_WOODEN, Tags.Items.FENCES_WOODEN);
         copy(Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
-        copy(BlockTags.SLABS, ItemTags.SLABS);
-        copy(BlockTags.STAIRS, ItemTags.STAIRS);
+        copy(BlockTags.SLABS, BlockItemTags.SLABS.item());
+        copy(BlockTags.STAIRS, BlockItemTags.STAIRS.item());
         copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
         copy(TTBlockTags.PLANKS, TTItemTags.PLANKS);
         copy(TTBlockTags.PLANKS_GREATWOOD, TTItemTags.PLANKS_GREATWOOD);
@@ -149,14 +150,14 @@ public final class TTItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(TTItemTags.RARE_EARTH_CHANCE_LOW).addOptionalTags(TTItemTags.ORES_TIN, TTItemTags.ORES_LEAD).addTags(Tags.Items.ORES_IRON, Tags.Items.ORES_COAL, Tags.Items.ORES_COPPER,
                 Tags.Items.ORES_LAPIS, Tags.Items.ORES_REDSTONE, Tags.Items.ORES_QUARTZ, Tags.Items.RAW_MATERIALS_IRON, Tags.Items.RAW_MATERIALS_COPPER);
 
-        tag(CuriosTags.HEAD).add(TTItems.GOGGLES_REVEALING.get(), TTItems.CURIOSITY_BAND.get());
-        tag(CuriosTags.NECKLACE).add(TTItems.AMULET_MUNDANE.get(), TTItems.AMULET_FANCY.get(), TTItems.AMULET_VIS.get(), TTItems.AMULET_VIS_CRAFTED.get());
-        tag(CuriosTags.RING).add(TTItems.RING_MUNDANE.get(), TTItems.RING_APPRENTICE.get(), TTItems.RING_FANCY.get(), TTItems.CLOUD_RING.get());
-        tag(CuriosTags.BELT).add(TTItems.GIRDLE_MUNDANE.get(), TTItems.GIRDLE_FANCY.get(), TTItems.FOCUS_POUCH.get());
-        tag(CuriosTags.CHARM).add(TTItems.CHARM_UNDYING.get(), TTItems.VERDANT_CHARM.get(), TTItems.VOIDSEER_CHARM.get());
-        tag(CuriosTags.BACK).add(TTItems.THAUMOSTATIC_HARNESS.get());
+        tag(AccessoryTags.HEAD).add(TTItems.GOGGLES_REVEALING.get(), TTItems.CURIOSITY_BAND.get());
+        tag(AccessoryTags.NECKLACE).add(TTItems.AMULET_MUNDANE.get(), TTItems.AMULET_FANCY.get(), TTItems.AMULET_VIS.get(), TTItems.AMULET_VIS_CRAFTED.get());
+        tag(AccessoryTags.RING).add(TTItems.RING_MUNDANE.get(), TTItems.RING_APPRENTICE.get(), TTItems.RING_FANCY.get(), TTItems.CLOUD_RING.get());
+        tag(AccessoryTags.BELT).add(TTItems.GIRDLE_MUNDANE.get(), TTItems.GIRDLE_FANCY.get(), TTItems.FOCUS_POUCH.get());
+        tag(AccessoryTags.CHARM).add(TTItems.CHARM_UNDYING.get(), TTItems.VERDANT_CHARM.get(), TTItems.VOIDSEER_CHARM.get());
+        tag(AccessoryTags.BACK).add(TTItems.THAUMOSTATIC_HARNESS.get());
 
-        tag(TTItemTags.RUNIC_SHIELDABLE).addOptionalTags(CuriosTags.HEAD, CuriosTags.NECKLACE, CuriosTags.RING, CuriosTags.BELT, CuriosTags.CHARM);
+        tag(TTItemTags.RUNIC_SHIELDABLE).addTags(AccessoryTags.HEAD, AccessoryTags.NECKLACE, AccessoryTags.RING, AccessoryTags.BELT, AccessoryTags.CHARM);
 
         tag(ItemTags.SWORDS).add(TTItems.THAUMIUM_SWORD.get(), TTItems.VOID_SWORD.get(), TTItems.ELEMENTAL_SWORD.get(), TTItems.CRIMSON_BLADE.get());
         tag(ItemTags.PICKAXES).add(TTItems.THAUMIUM_PICKAXE.get(), TTItems.VOID_PICKAXE.get(), TTItems.ELEMENTAL_PICKAXE.get(), TTItems.PRIMAL_CRUSHER.get());

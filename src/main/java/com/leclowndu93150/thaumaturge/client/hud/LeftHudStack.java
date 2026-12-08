@@ -6,7 +6,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.gui.GuiLayer;
 import org.jspecify.annotations.Nullable;
 
 public final class LeftHudStack implements GuiLayer {
@@ -31,7 +31,7 @@ public final class LeftHudStack implements GuiLayer {
     public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui) {
+        if (player == null || mc.gui.hud.isHidden()) {
             return;
         }
         List<String> claimedGroups = new ArrayList<>();

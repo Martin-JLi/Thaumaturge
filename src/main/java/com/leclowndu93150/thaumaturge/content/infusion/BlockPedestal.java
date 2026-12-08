@@ -1,9 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.content.device.BlockInlay;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -45,8 +44,6 @@ public final class BlockPedestal extends BaseEntityBlock {
     private static final double NARROW_HIGH = 12.0;
     private static final double STEP_TOP = 8.0;
 
-    public static final MapCodec<BlockPedestal> CODEC = RecordCodecBuilder
-            .mapCodec(instance -> instance.group(Variant.CODEC.fieldOf(VARIANT_FIELD).forGetter(block -> block.variant), propertiesCodec()).apply(instance, BlockPedestal::new));
     public static final IntegerProperty CHARGE = IntegerProperty.create(CHARGE_NAME, 0, MAX_CHARGE);
 
     private final Variant variant;
@@ -67,11 +64,6 @@ public final class BlockPedestal extends BaseEntityBlock {
         if (!level.isClientSide()) {
             BlockInlay.updateNetwork(level, pos);
         }
-    }
-
-    @Override
-    protected MapCodec<BlockPedestal> codec() {
-        return CODEC;
     }
 
     @Override
@@ -127,7 +119,7 @@ public final class BlockPedestal extends BaseEntityBlock {
     private static void giveToPlayer(Player player, ItemStack stack) {
         player.getInventory().add(stack);
         if (!stack.isEmpty()) {
-            player.drop(stack, false);
+            EntityActions.drop(player, stack, false);
         }
     }
 

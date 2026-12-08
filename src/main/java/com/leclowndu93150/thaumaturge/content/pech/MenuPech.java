@@ -1,10 +1,12 @@
 package com.leclowndu93150.thaumaturge.content.pech;
 
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.entity.EntityPech;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import java.util.Optional;
 import java.util.stream.IntStream;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
@@ -102,7 +104,7 @@ public final class MenuPech extends AbstractContainerMenu {
         ItemStack offered = table.removeItem(OFFER_SLOT, 1);
         for (ItemStack payout : PechBarter.haggle(trader, offered, player.level().getRandom(), player.level().registryAccess())) {
             if (!shelve(payout)) {
-                player.getInventory().placeItemBackInInventory(payout);
+                player.getInventory().placeItemBackInInventory(payout, Prediction.SERVER_ONLY);
             }
         }
         broadcastChanges();
@@ -193,7 +195,7 @@ public final class MenuPech extends AbstractContainerMenu {
         if (leftover.isEmpty()) {
             return;
         }
-        Optional.ofNullable(player.drop(leftover, true, false)).ifPresent(MenuPech::tagDropped);
+        Optional.ofNullable(EntityActions.drop(player, leftover, true, false)).ifPresent(MenuPech::tagDropped);
     }
 
     private static void tagDropped(ItemEntity dropped) {

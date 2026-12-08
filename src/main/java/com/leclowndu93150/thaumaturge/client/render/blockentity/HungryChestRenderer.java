@@ -48,7 +48,10 @@ public final class HungryChestRenderer implements BlockEntityRenderer<BlockEntit
         poseStack.mulPose(ChestRenderer.modelTransformation(state.facing));
         float open = 1.0F - state.open;
         open = 1.0F - open * open * open;
-        collector.submitModel(model, open, poseStack, state.lightCoords, OverlayTexture.NO_OVERLAY, -1, SPRITE, sprites, 0, state.breakProgress);
+        collector.submitModel(model, open, poseStack, state.lightCoords, OverlayTexture.NO_OVERLAY, -1, SPRITE, sprites, 0);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(model, open, poseStack, SPRITE.renderType(model.renderType()), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
         poseStack.popPose();
     }
 }

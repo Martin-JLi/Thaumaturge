@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.content.research.table.BlockResearchTable;
 import com.leclowndu93150.thaumaturge.content.research.table.ResearchTablePart;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
-import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,11 +23,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
 
 public final class BlockTable extends Block {
-    public static final MapCodec<BlockTable> CODEC = simpleCodec(BlockTable::new);
-
     private static final VoxelShape SHAPE = Shapes.or(Block.box(0.0, 13.0, 0.0, 16.0, 16.0, 16.0), Block.box(1.0, 0.0, 1.0, 5.0, 2.0, 5.0), Block.box(1.0, 0.0, 11.0, 5.0, 2.0, 15.0),
             Block.box(1.0, 11.0, 1.0, 15.0, 13.0, 15.0), Block.box(2.0, 2.0, 2.0, 4.0, 4.0, 14.0), Block.box(2.0, 4.0, 2.0, 5.0, 11.0, 5.0), Block.box(2.0, 4.0, 11.0, 5.0, 11.0, 14.0),
             Block.box(4.0, 2.0, 2.0, 5.0, 4.0, 5.0), Block.box(4.0, 2.0, 11.0, 5.0, 4.0, 14.0), Block.box(5.0, 2.0, 2.0, 14.0, 4.0, 4.0), Block.box(5.0, 2.0, 12.0, 14.0, 4.0, 14.0),
@@ -37,11 +34,6 @@ public final class BlockTable extends Block {
 
     public BlockTable(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockTable> codec() {
-        return CODEC;
     }
 
     @Override

@@ -8,7 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.core.registries.codec.RegistryFixedCodec;
 
 public record MobTraitState(List<Holder<MobTrait>> traits) {
     public static final MobTraitState EMPTY = new MobTraitState(List.of());

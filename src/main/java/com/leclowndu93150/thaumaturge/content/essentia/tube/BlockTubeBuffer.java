@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.essentia.tube;
 
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -19,15 +19,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockTubeBuffer extends BlockEssentiaTransport {
-    public static final MapCodec<BlockTubeBuffer> CODEC = simpleCodec(BlockTubeBuffer::new);
-
     public BlockTubeBuffer(BlockBehaviour.Properties properties) {
         super(properties, TubeGeometry.BUFFER);
-    }
-
-    @Override
-    protected MapCodec<BlockTubeBuffer> codec() {
-        return CODEC;
     }
 
     @Override
@@ -81,7 +74,7 @@ public final class BlockTubeBuffer extends BlockEssentiaTransport {
             return InteractionResult.PASS;
         int subHit = buffer.resolveClickPart(resolveSubHit(state, hit, pos), hit.getDirection());
         if (buffer.handleCasterClick(subHit, player.isShiftKeyDown())) {
-            player.swing(player.getUsedItemHand());
+            EntityActions.swing(player, player.getUsedItemHand());
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;

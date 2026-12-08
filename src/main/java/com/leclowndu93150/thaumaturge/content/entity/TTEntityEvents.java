@@ -18,13 +18,13 @@ import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.animal.sheep.Sheep;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.EntityAttributeCreationEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import com.leclowndu93150.thaumaturge.content.entity.ranger.EntityCultistRanger;
 import com.leclowndu93150.thaumaturge.content.entity.ranger.EntityCultistRangerCaptain;
 

@@ -7,7 +7,6 @@ import com.leclowndu93150.thaumaturge.content.item.PrimordialPearlItem;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -44,17 +43,11 @@ public final class BlockNode extends Block implements EntityBlock {
     private static final double PEARL_EXPLOSION_LIFT = 1.5;
     private static final int PEARL_SPILLS = 33;
     private static final int PEARL_SPILL_SPREAD = 6;
-    public static final MapCodec<BlockNode> CODEC = simpleCodec(BlockNode::new);
 
     private static final VoxelShape SHAPE = box(4.8, 4.8, 4.8, 11.2, 11.2, 11.2);
 
     public BlockNode(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockNode> codec() {
-        return CODEC;
     }
 
     @Override

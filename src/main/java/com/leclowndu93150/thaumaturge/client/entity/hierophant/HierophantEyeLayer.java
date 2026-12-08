@@ -21,6 +21,6 @@ public final class HierophantEyeLayer extends RenderLayer<HierophantRenderState,
         if (state.isInvisible) {
             return;
         }
-        collector.order(1).submitModel(eye, state, pose, HierophantRenderTypes.EYE, 0xF000F0, OverlayTexture.NO_OVERLAY, state.awakened ? 0xFFFF6960 : -1, null, state.outlineColor, null);
+        collector.order(1).submitModel(eye, state, pose, HierophantRenderTypes.EYE, 0xF000F0, OverlayTexture.NO_OVERLAY, state.awakened ? 0xFFFF6960 : -1, null, state.outlineColor);
     }
 }

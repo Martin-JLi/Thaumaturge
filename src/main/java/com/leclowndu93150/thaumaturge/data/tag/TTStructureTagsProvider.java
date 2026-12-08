@@ -10,7 +10,7 @@ import net.minecraft.data.tags.StructureTagsProvider;
 
 public final class TTStructureTagsProvider extends StructureTagsProvider {
     public TTStructureTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, TTIds.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

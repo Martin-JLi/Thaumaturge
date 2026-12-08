@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 public record ConnectedCornersModel(Identifier sprites, Identifier particle) implements CustomUnbakedBlockStateModel {
     public static final Identifier TYPE = TTIds.rl("connected_corners");

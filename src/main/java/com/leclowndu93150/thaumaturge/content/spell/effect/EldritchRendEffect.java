@@ -11,6 +11,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -49,10 +50,11 @@ public final class EldritchRendEffect extends AbstractEffectBehavior {
             return;
         }
         ServerLevel level = ctx.level();
-        if (living.hurtServer(level, TTDamageSources.eldritchSpell(level, ctx.caster()), power)) {
+        DamageSource source = TTDamageSources.eldritchSpell(level, ctx.caster());
+        if (living.hurtServer(level, source, power)) {
             Vec3 at = target.position();
             level.sendParticles(new DustParticleOptions(DUST_COLOR, DUST_SCALE), at.x, at.y, at.z, DUST_COUNT, DUST_SPREAD, DUST_SPREAD, DUST_SPREAD, 0.0);
-            living.knockback(knockback, -target.direction().x, -target.direction().z);
+            living.knockback(knockback, -target.direction().x, -target.direction().z, source, power);
         }
     }
 }

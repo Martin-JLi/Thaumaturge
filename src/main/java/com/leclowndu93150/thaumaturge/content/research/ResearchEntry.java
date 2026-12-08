@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.core.registries.codec.RegistryFixedCodec;
 
 public record ResearchEntry(Holder<IResearchCategory> category, String nameKey, Set<ResearchParent> parents, Set<Identifier> siblings, int column, int row, List<IResearchStage> stages,
         Set<ResearchEntryMeta> meta, List<ResearchIcon> icons, List<ResearchAddendum> addenda, AspectList noteAspects, int complexity) implements IResearchEntry {

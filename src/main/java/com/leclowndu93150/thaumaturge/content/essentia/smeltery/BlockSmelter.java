@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.smeltery;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -36,8 +35,6 @@ import org.jspecify.annotations.Nullable;
 
 public class BlockSmelter extends BaseEntityBlock {
 
-    private static final MapCodec<BlockSmelter> CODEC = simpleCodec(BlockSmelter::new);
-
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
@@ -51,11 +48,6 @@ public class BlockSmelter extends BaseEntityBlock {
     public BlockSmelter(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext context) {

@@ -8,7 +8,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
 
 public final class DynamicTreesCompat {
     private DynamicTreesCompat() {}

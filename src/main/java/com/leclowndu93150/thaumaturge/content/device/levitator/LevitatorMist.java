@@ -24,7 +24,7 @@ public final class LevitatorMist {
             return;
         }
         Vec3 push = facing.getUnitVec3();
-        Vec3 origin = pos.getCenter().add(push.scale(FACE_INSET)).add(planeJitter(random, facing));
+        Vec3 origin = Vec3.atCenterOf(pos).add(push.scale(FACE_INSET)).add(planeJitter(random, facing));
         Vec3 velocity = push.scale(STREAM_SPEED).add(random.triangle(0.0, STREAM_JITTER), random.triangle(0.0, STREAM_JITTER), random.triangle(0.0, STREAM_JITTER));
         level.addParticle(TTParticles.LEVITATOR_MIST.get(), origin.x, origin.y, origin.z, velocity.x, velocity.y, velocity.z);
     }

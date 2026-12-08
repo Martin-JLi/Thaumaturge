@@ -22,7 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredBlock;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
@@ -201,6 +201,6 @@ public class BlockPlaceholder extends Block {
 
     @Override
     public PushReaction getPistonPushReaction(BlockState state) {
-        return PushReaction.BLOCK;
+        return PushReaction.IMMOVEABLE;
     }
 }

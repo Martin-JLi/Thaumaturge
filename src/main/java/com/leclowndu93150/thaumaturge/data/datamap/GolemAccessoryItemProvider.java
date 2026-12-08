@@ -8,8 +8,8 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.DataMapProvider;
-import net.neoforged.neoforge.registries.DeferredItem;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.DataMapProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredItem;
 
 public final class GolemAccessoryItemProvider extends DataMapProvider {
     public GolemAccessoryItemProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

@@ -1,111 +1,85 @@
 package com.leclowndu93150.thaumaturge.compat.curio;
 
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
+import com.leclowndu93150.thaumaturge.api.items.IHoverGear;
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
-import com.leclowndu93150.thaumaturge.compat.curio.client.CuriosityBandCurioRenderer;
-import com.leclowndu93150.thaumaturge.compat.curio.client.GoggleCurioRenderer;
-import com.leclowndu93150.thaumaturge.compat.curio.client.HoverHarnessCurioRenderer;
+import com.leclowndu93150.thaumaturge.content.accessory.Accessories;
+import com.leclowndu93150.thaumaturge.content.accessory.AccessoryInventory;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.AmuletVisItem;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.VerdantCharmItem;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.VoidseerCharmItem;
+import com.leclowndu93150.thaumaturge.content.equipment.hover.HoverManager;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
-import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Predicate;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.CuriosCapability;
-import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.SlotResult;
-import top.theillusivec4.curios.api.client.ICurioRenderer;
-import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
-import top.theillusivec4.curios.api.type.capability.ICurio;
-import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 
+/**
+ * Accessory-slot integration. On NeoForge this talked to Curios; on Fabric it is backed by the built-in accessory
+ * inventory ({@link Accessories}). The public static API is unchanged so callers did not need to change.
+ */
 public final class ThaumaturgeCuriosCompat {
+    /** Accessory slots are always available on Fabric (replaces {@code ModList.isLoaded(CURIOS)} checks). */
+    public static final boolean ENABLED = true;
 
     private ThaumaturgeCuriosCompat() {}
 
     public static void init(IEventBus modBus) {
+        Accessories.init();
         GogglesAccess.bindCurios(ThaumaturgeCuriosCompat::anyCurioMatches);
-        modBus.addListener(ThaumaturgeCuriosCompat::registerCurio);
-        modBus.addListener(ThaumaturgeCuriosCompat::onClientSetup);
-        NeoForge.EVENT_BUS.addListener(ThaumaturgeCuriosCompat::onItemAttributeModifier);
     }
 
-    private static void registerCurio(RegisterCapabilitiesEvent event) {
-        registerPlain(event, TTItems.GOGGLES_REVEALING.get(), TTItems.AMULET_MUNDANE.get(), TTItems.RING_MUNDANE.get(), TTItems.GIRDLE_MUNDANE.get(), TTItems.RING_APPRENTICE.get(),
-                TTItems.AMULET_FANCY.get(), TTItems.RING_FANCY.get(), TTItems.GIRDLE_FANCY.get(), TTItems.CHARM_UNDYING.get(), TTItems.CLOUD_RING.get(), TTItems.CURIOSITY_BAND.get(),
-                TTItems.FOCUS_POUCH.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.AMULET_VIS.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.AMULET_VIS_CRAFTED.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.VERDANT_CHARM.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.VOIDSEER_CHARM.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> new HoverHarnessCurio(stack), TTItems.THAUMOSTATIC_HARNESS.get());
-    }
-
-    private static void registerPlain(RegisterCapabilitiesEvent event, Item... items) {
-        for (Item item : items) {
-            event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> (ICurio) () -> stack, item);
+    /** Per-tick behaviour of a worn accessory (was {@code ICurio#curioTick}). */
+    public static void tickWorn(ItemStack stack, LivingEntity wearer) {
+        if (stack.getItem() instanceof AmuletVisItem amulet) {
+            amulet.wornTick(stack, wearer);
+        } else if (stack.getItem() instanceof VerdantCharmItem charm) {
+            charm.wornTick(stack, wearer);
+        } else if (stack.getItem() instanceof VoidseerCharmItem charm) {
+            charm.wornTick(stack, wearer);
+        } else if (stack.getItem() instanceof IHoverGear gear && wearer instanceof ServerPlayer player && !(player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof IHoverGear)) {
+            HoverManager.tick(player, stack, gear);
         }
     }
 
-    private static ICurio tickingCurio(ItemStack stack) {
-        return new ICurio() {
-            @Override
-            public ItemStack getStack() {
-                return stack;
-            }
-
-            @Override
-            public void curioTick(SlotContext slotContext) {
-                LivingEntity wearer = slotContext.entity();
-                if (stack.getItem() instanceof AmuletVisItem amulet) {
-                    amulet.wornTick(stack, wearer);
-                } else if (stack.getItem() instanceof VerdantCharmItem charm) {
-                    charm.wornTick(stack, wearer);
-                } else if (stack.getItem() instanceof VoidseerCharmItem charm) {
-                    charm.wornTick(stack, wearer);
-                }
-            }
-
-            @Override
-            public void onUnequip(SlotContext slotContext, ItemStack newStack) {
-                if (stack.getItem() instanceof VoidseerCharmItem && !newStack.is(stack.getItem())) {
-                    VoidseerCharmItem.clearDiscount(slotContext.entity());
-                }
-            }
-        };
+    /** Called when an accessory is removed from or replaced in its slot (was {@code ICurio#onUnequip}). */
+    public static void onUnequip(ItemStack removed, ItemStack replacement, LivingEntity wearer) {
+        if (removed.getItem() instanceof VoidseerCharmItem && !replacement.is(removed.getItem())) {
+            VoidseerCharmItem.clearDiscount(wearer);
+        }
     }
 
-    private static void onClientSetup(FMLClientSetupEvent event) {
-        ICurioRenderer.register(TTItems.GOGGLES_REVEALING.get(), GoggleCurioRenderer::new);
-        ICurioRenderer.register(TTItems.CURIOSITY_BAND.get(), CuriosityBandCurioRenderer::new);
-        ICurioRenderer.register(TTItems.THAUMOSTATIC_HARNESS.get(), HoverHarnessCurioRenderer::new);
+    /** Attribute bonuses granted by a worn accessory (was the CurioAttributeModifierEvent listener). */
+    public static void applySlotModifiers(LivingEntity wearer, Identifier modifierId, ItemStack stack) {
+        AttributeInstance visDiscount = wearer.getAttribute(TTAttributes.VIS_DISCOUNT);
+        if (visDiscount == null) {
+            return;
+        }
+        float contribution = stack.getItem() instanceof IVisDiscountGear gear ? (float) gear.getVisDiscount(stack) / 100 : 0;
+        if (contribution != 0) {
+            visDiscount.addOrUpdateTransientModifier(new AttributeModifier(modifierId, contribution, AttributeModifier.Operation.ADD_VALUE));
+        } else {
+            visDiscount.removeModifier(modifierId);
+        }
     }
 
     public static List<ItemStack> equippedCurios(LivingEntity entity) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
-        if (invOpt.isEmpty()) {
-            return List.of();
-        }
-        IItemHandlerModifiable equipped = invOpt.get().getEquippedCurios();
-        List<ItemStack> stacks = new ArrayList<>(equipped.getSlots());
-        for (int slot = 0; slot < equipped.getSlots(); slot++) {
-            ItemStack stack = equipped.getStackInSlot(slot);
+        AccessoryInventory inventory = Accessories.get(entity);
+        List<ItemStack> stacks = new ArrayList<>(inventory.getContainerSize());
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
             if (!stack.isEmpty()) {
                 stacks.add(stack);
             }
@@ -114,13 +88,18 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static ItemStack findCurio(LivingEntity entity, Predicate<ItemStack> predicate) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
-        return invOpt.flatMap(inv -> inv.findFirstCurio(predicate)).map(SlotResult::stack).orElse(ItemStack.EMPTY);
+        AccessoryInventory inventory = Accessories.get(entity);
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (!stack.isEmpty() && predicate.test(stack)) {
+                return stack;
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     public static boolean anyCurioMatches(LivingEntity entity, Predicate<ItemStack> predicate) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
-        return invOpt.isPresent() && invOpt.get().findFirstCurio(predicate).isPresent();
+        return !findCurio(entity, predicate).isEmpty();
     }
 
     public static boolean isCurioEquipped(LivingEntity entity, Item item) {
@@ -128,32 +107,21 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static ItemStack extractCurio(LivingEntity entity, Item item) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
-        if (invOpt.isEmpty()) {
-            return ItemStack.EMPTY;
+        AccessoryInventory inventory = Accessories.get(entity);
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (inventory.getItem(slot).is(item)) {
+                ItemStack removed = inventory.getItem(slot).copy();
+                inventory.setItem(slot, ItemStack.EMPTY);
+                return removed;
+            }
         }
-        ICuriosItemHandler inv = invOpt.get();
-        Optional<SlotResult> slotOpt = inv.findFirstCurio(stack -> stack.is(item));
-        if (slotOpt.isEmpty()) {
-            return ItemStack.EMPTY;
-        }
-        int index = slotIndex(inv, slotOpt.get());
-        if (index < 0) {
-            return ItemStack.EMPTY;
-        }
-        ItemStack removed = inv.getEquippedCurios().getStackInSlot(index).copy();
-        inv.getEquippedCurios().setStackInSlot(index, ItemStack.EMPTY);
-        return removed;
+        return ItemStack.EMPTY;
     }
 
     public static boolean rechargeFirstCurio(Player player) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(player);
-        if (invOpt.isEmpty()) {
-            return false;
-        }
-        IItemHandlerModifiable equipped = invOpt.get().getEquippedCurios();
-        for (int slot = 0; slot < equipped.getSlots(); slot++) {
-            if (RechargeAccess.rechargeItem(player.level(), equipped.getStackInSlot(slot), player.blockPosition(), player, 1) > 0.0F) {
+        AccessoryInventory inventory = Accessories.get(player);
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (RechargeAccess.rechargeItem(player.level(), inventory.getItem(slot), player.blockPosition(), player, 1) > 0.0F) {
                 return true;
             }
         }
@@ -161,44 +129,24 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static List<CurioPouchRef> equippedPouches(LivingEntity entity, Predicate<ItemStack> predicate) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
-        if (invOpt.isEmpty()) {
-            return List.of();
-        }
-        IItemHandlerModifiable equipped = invOpt.get().getEquippedCurios();
+        AccessoryInventory inventory = Accessories.get(entity);
         List<CurioPouchRef> refs = new ArrayList<>();
-        for (int slot = 0; slot < equipped.getSlots(); slot++) {
-            ItemStack stack = equipped.getStackInSlot(slot);
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
             if (!stack.isEmpty() && predicate.test(stack)) {
-                refs.add(new CurioPouchRef(equipped, slot));
+                refs.add(new CurioPouchRef(inventory, slot));
             }
         }
         return refs;
     }
 
-    public record CurioPouchRef(IItemHandlerModifiable handler, int slot) {
+    public record CurioPouchRef(Container handler, int slot) {
         public ItemStack stack() {
-            return handler.getStackInSlot(slot);
+            return handler.getItem(slot);
         }
-    }
 
-    private static int slotIndex(ICuriosItemHandler inv, SlotResult result) {
-        IItemHandlerModifiable equipped = inv.getEquippedCurios();
-        for (int slot = 0; slot < equipped.getSlots(); slot++) {
-            if (equipped.getStackInSlot(slot) == result.stack()) {
-                return slot;
-            }
-        }
-        return -1;
-    }
-
-    private static void onItemAttributeModifier(CurioAttributeModifierEvent event) {
-        ItemStack stack = event.getItemStack();
-        if (stack.getItem() instanceof IVisDiscountGear gear) {
-            float contribution = (float) gear.getVisDiscount(stack) / 100;
-            if (contribution != 0) {
-                event.addModifier(TTAttributes.VIS_DISCOUNT, new AttributeModifier(BuiltInRegistries.ITEM.getKey(stack.getItem()), contribution, AttributeModifier.Operation.ADD_VALUE));
-            }
+        public void setStack(ItemStack stack) {
+            handler.setItem(slot, stack);
         }
     }
 }

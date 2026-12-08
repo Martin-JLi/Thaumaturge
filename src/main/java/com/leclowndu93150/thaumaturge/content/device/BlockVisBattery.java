@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -28,17 +27,11 @@ public final class BlockVisBattery extends Block {
     private static final int RELEASE_DELAY_SPREAD = 20;
     private static final int WAKE_DELAY = 1;
 
-    public static final MapCodec<BlockVisBattery> CODEC = simpleCodec(BlockVisBattery::new);
     public static final IntegerProperty CHARGE = IntegerProperty.create("charge", 0, MAX_CHARGE);
 
     public BlockVisBattery(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(CHARGE, 0));
-    }
-
-    @Override
-    protected MapCodec<BlockVisBattery> codec() {
-        return CODEC;
     }
 
     @Override

@@ -2,8 +2,8 @@ package com.leclowndu93150.thaumaturge.api.aspect;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.Event;
+import com.leclowndu93150.thaumaturge.platform.fml.event.IModBusEvent;
 
 /**
  * Lets addons contribute recipe-derived aspect strategies. Posted once during common setup to every

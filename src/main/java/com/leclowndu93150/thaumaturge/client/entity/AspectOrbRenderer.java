@@ -54,7 +54,7 @@ public final class AspectOrbRenderer extends EntityRenderer<EntityAspectOrb, Asp
         float u1 = StripUv.u1(frame, ParticleTextures.ORB_GLOW_FRAMES);
         int tint = ARGB.colorFromFloat(ALPHA, ARGB.red(state.color) / CHANNEL_MAX, ARGB.green(state.color) / CHANNEL_MAX, ARGB.blue(state.color) / CHANNEL_MAX);
         poseStack.pushPose();
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         poseStack.scale(scale, scale, scale);
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.additive(ParticleTextures.ORB_GLOW), (pose, buffer) -> writeQuad(buffer, pose.pose(), u0, u1, tint));
         poseStack.popPose();

@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.Event;
+import com.leclowndu93150.thaumaturge.platform.bus.api.Event;
 import org.jspecify.annotations.Nullable;
 
 /**

@@ -92,6 +92,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
@@ -100,11 +101,11 @@ import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.RegisterCommandsEvent;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = TTIds.MODID)
@@ -438,10 +439,10 @@ public final class TTCommands {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static int placeFeature(CommandSourceStack source, ResourceKey<ConfiguredFeature<?, ?>> key) throws CommandSyntaxException {
+    private static int placeFeature(CommandSourceStack source, ResourceKey<Feature> key) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         ServerLevel level = (ServerLevel) player.level();
-        Holder<ConfiguredFeature<?, ?>> holder = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(key);
+        Holder<Feature> holder = level.registryAccess().lookupOrThrow(Registries.FEATURE).getOrThrow(key);
         if (!holder.value().place(level, level.getChunkSource().getGenerator(), level.getRandom(), player.blockPosition())) {
             return failure(source, "feature.refused");
         }
@@ -543,7 +544,7 @@ public final class TTCommands {
         if (trait == null) {
             return failure(ctx.getSource(), "champion.unknown", modName);
         }
-        EntityType<?> toSpawn = entityType == null ? EntityType.ZOMBIE : entityType.value();
+        EntityType<?> toSpawn = entityType == null ? EntityTypes.ZOMBIE : entityType.value();
         Entity entity = toSpawn.create(level, EntitySpawnReason.COMMAND);
         if (!(entity instanceof Mob mob)) {
             if (entity != null) {

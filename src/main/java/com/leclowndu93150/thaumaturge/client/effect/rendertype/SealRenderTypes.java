@@ -2,15 +2,14 @@ package com.leclowndu93150.thaumaturge.client.effect.rendertype;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RegisterRenderPipelinesEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class SealRenderTypes {
@@ -30,12 +29,12 @@ public final class SealRenderTypes {
     private SealRenderTypes() {}
 
     private static RenderType create(String name, RenderPipeline pipeline, Identifier texture) {
-        return RenderType.create(name, RenderSetup.builder(pipeline).withTexture("Sampler0", texture).createRenderSetup());
+        return RenderType.create(name, TTFXPipelines.setup(pipeline).withTexture("Sampler0", texture).createRenderSetup());
     }
 
     @SubscribeEvent
     static void register(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(PIPELINE);
-        event.registerPipeline(SEE_THROUGH_PIPELINE);
+        TTFXPipelines.register(event, PIPELINE);
+        TTFXPipelines.register(event, SEE_THROUGH_PIPELINE);
     }
 }

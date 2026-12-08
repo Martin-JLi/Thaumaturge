@@ -7,7 +7,6 @@ import com.leclowndu93150.thaumaturge.content.entity.EntityTaintCrawler;
 import com.leclowndu93150.thaumaturge.content.taint.TaintHelper;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -31,8 +30,6 @@ import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintBiomeManager;
 
 public final class BlockTaintFeature extends DirectionalBlock implements ITaintBlock {
-    public static final MapCodec<BlockTaintFeature> CODEC = simpleCodec(BlockTaintFeature::new);
-
     private static final int DECAY_ONE_IN = 10;
     private static final float POLLUTION_AMOUNT = 1.0F;
     private static final int GEYSER_ONE_IN = 100;
@@ -51,11 +48,6 @@ public final class BlockTaintFeature extends DirectionalBlock implements ITaintB
     public BlockTaintFeature(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
-    }
-
-    @Override
-    public MapCodec<BlockTaintFeature> codec() {
-        return CODEC;
     }
 
     @Override

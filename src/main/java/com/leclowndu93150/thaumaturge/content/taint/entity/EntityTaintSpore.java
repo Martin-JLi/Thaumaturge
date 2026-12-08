@@ -10,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.level.Level;
@@ -53,7 +54,7 @@ public final class EntityTaintSpore extends AbstractTaintSpore {
     }
 
     private void spawnSpider(ServerLevel level, RandomSource random) {
-        Spider spider = EntityType.SPIDER.create(level, EntitySpawnReason.MOB_SUMMONED);
+        Spider spider = EntityTypes.SPIDER.create(level, EntitySpawnReason.MOB_SUMMONED);
         if (spider == null) {
             return;
         }

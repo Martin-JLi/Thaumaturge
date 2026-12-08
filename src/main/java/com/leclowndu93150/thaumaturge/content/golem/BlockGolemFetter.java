@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.golem;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -13,17 +12,11 @@ import net.minecraft.world.level.redstone.Orientation;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockGolemFetter extends Block {
-    public static final MapCodec<BlockGolemFetter> CODEC = simpleCodec(BlockGolemFetter::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public BlockGolemFetter(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
-    }
-
-    @Override
-    protected MapCodec<BlockGolemFetter> codec() {
-        return CODEC;
     }
 
     @Override

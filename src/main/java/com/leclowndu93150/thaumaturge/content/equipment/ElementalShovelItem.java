@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.api.items.IArchitect;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -26,8 +27,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.BlockSnapshot;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
 public final class ElementalShovelItem extends Item implements IArchitect {
@@ -129,7 +130,7 @@ public final class ElementalShovelItem extends Item implements IArchitect {
         float pitch = PLACE_PITCH_BASE + level.getRandom().nextFloat() * PLACE_PITCH_SPREAD;
         level.playSound(null, centre.x, centre.y, centre.z, source.getSoundType().getBreakSound(), SoundSource.BLOCKS, PLACE_VOLUME, pitch);
         Effects.bamf(level, centre).color(PUFF_RED, PUFF_GREEN, PUFF_BLUE).side(face).send();
-        player.swing(hand, true);
+        EntityActions.swing(player, hand, true);
         tool.hurtAndBreak(PLACE_WEAR, player, hand.asEquipmentSlot());
         return true;
     }

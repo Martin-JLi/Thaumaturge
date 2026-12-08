@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.entity;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -13,11 +12,8 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.neoforged.neoforge.event.EventHooks;
 
 public class EntityBrainyZombie extends Zombie {
-    private static final int CONVERSION_EVENT = 1040;
-
     public EntityBrainyZombie(EntityType<? extends EntityBrainyZombie> type, Level level) {
         super(type, level);
     }
@@ -36,13 +32,7 @@ public class EntityBrainyZombie extends Zombie {
     }
 
     @Override
-    protected void doUnderWaterConversion(ServerLevel level) {
-        if (!EventHooks.canLivingConvert(this, TTEntities.BRAINY_DROWNED.get(), timer -> this.conversionTime = timer)) {
-            return;
-        }
-        this.convertToZombieType(level, TTEntities.BRAINY_DROWNED.get());
-        if (!this.isSilent()) {
-            level.levelEvent(null, CONVERSION_EVENT, this.blockPosition(), 0);
-        }
+    protected EntityType<? extends Zombie> convertsToWhenDrowning() {
+        return TTEntities.BRAINY_DROWNED.get();
     }
 }

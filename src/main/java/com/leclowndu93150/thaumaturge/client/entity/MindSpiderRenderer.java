@@ -84,7 +84,7 @@ public final class MindSpiderRenderer extends MobRenderer<EntityMindSpider, Mind
 
         @Override
         public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, MindSpiderRenderState state, float yRot, float xRot) {
-            collector.order(EYES_ORDER).submitModel(getParentModel(), state, poseStack, EYES, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+            collector.order(EYES_ORDER).submitModel(getParentModel(), state, poseStack, EYES, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor);
         }
     }
 }

@@ -22,9 +22,9 @@ import com.leclowndu93150.thaumaturge.content.spell.action.TeleportAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.WindBurstAction;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
 
 public final class TTSpellActions {
     public static final DeferredRegister<SpellActionType<?>> ACTIONS = DeferredRegister.create(SpellActionType.REGISTRY_KEY, TTIds.MODID);

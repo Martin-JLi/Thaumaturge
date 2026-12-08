@@ -2,28 +2,33 @@ package com.leclowndu93150.thaumaturge.content.world.objects;
 
 import com.leclowndu93150.thaumaturge.content.entity.EntityCultistPortalLesser;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 
-public final class CrimsonPortalFeature extends Feature<NoneFeatureConfiguration> {
+public final class CrimsonPortalFeature implements Feature {
     private static final int HEADROOM = 3;
     private static final double CENTER_OFFSET = 0.5;
 
-    public CrimsonPortalFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public static final CrimsonPortalFeature INSTANCE = new CrimsonPortalFeature();
+    public static final MapCodec<CrimsonPortalFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    private CrimsonPortalFeature() {}
+
+    @Override
+    public MapCodec<CrimsonPortalFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos spawnPos = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        BlockPos spawnPos = origin;
         if (!isSolidFloor(level, spawnPos) || !isOpenAbove(level, spawnPos)) {
             return false;
         }

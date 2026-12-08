@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -75,7 +76,7 @@ public final class ItemArcaneKey extends Item {
         boundKey.set(TTDataComponents.ARCANE_KEY_LINK.get(), target);
         stack.consume(1, player);
         if (!player.getInventory().add(boundKey)) {
-            player.drop(boundKey, false);
+            EntityActions.drop(player, boundKey, false);
         }
         message(player, MESSAGE_BOUND);
         return InteractionResult.SUCCESS;

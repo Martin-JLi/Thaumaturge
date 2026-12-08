@@ -21,7 +21,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayerFactory;
 
 public final class RunicShieldingTests {
     private RunicShieldingTests() {}

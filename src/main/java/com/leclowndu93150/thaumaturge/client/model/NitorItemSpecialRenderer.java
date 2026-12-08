@@ -61,9 +61,9 @@ public final class NitorItemSpecialRenderer implements NoDataSpecialModelRendere
         float u1 = sheet.u1(frame);
         poseStack.pushPose();
         submitQuad(poseStack, collector, sheet, radius, tint, u0, u1);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(90.0F));
         submitQuad(poseStack, collector, sheet, radius, tint, u0, u1);
-        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
         submitQuad(poseStack, collector, sheet, radius, tint, u0, u1);
         poseStack.popPose();
     }

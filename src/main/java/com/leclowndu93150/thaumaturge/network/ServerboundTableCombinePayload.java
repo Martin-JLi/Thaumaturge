@@ -14,7 +14,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 import org.jspecify.annotations.Nullable;
 
 public record ServerboundTableCombinePayload(BlockPos pos, Identifier first, Identifier second, boolean bonusFirst, boolean bonusSecond) implements CustomPacketPayload {

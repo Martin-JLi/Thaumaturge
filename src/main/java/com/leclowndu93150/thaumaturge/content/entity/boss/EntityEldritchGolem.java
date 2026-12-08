@@ -47,7 +47,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
 public class EntityEldritchGolem extends EntityThaumaturgeBoss implements RangedAttackMob {
@@ -288,7 +288,7 @@ public class EntityEldritchGolem extends EntityThaumaturgeBoss implements Ranged
                 push = push.add(facing.x * HEADLESS_PUSH, HEADLESS_LIFT, facing.z * HEADLESS_PUSH);
             }
             target.push(push.x, push.y, push.z);
-            target.hurtMarked = true;
+            target.syncVelocity = true;
         }
         return hit;
     }

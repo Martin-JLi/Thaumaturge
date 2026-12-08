@@ -95,7 +95,7 @@ public final class EldritchReliquaryRenderer implements BlockEntityRenderer<Bloc
     public void submit(EldritchReliquaryRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0.0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.facing.getOpposite().toYRot()));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.facing.getOpposite().toYRot()));
         poseStack.translate(-0.5F, 0.0F, -0.5F);
         if (state.view == ReliquaryView.CLAIMABLE) {
             submitPanel(poseStack, collector, Minecraft.getInstance().getAtlasManager().get(GLOW_SPRITE), BACK_Z);
@@ -106,7 +106,7 @@ public final class EldritchReliquaryRenderer implements BlockEntityRenderer<Bloc
         if (state.reward != null) {
             poseStack.pushPose();
             poseStack.translate(REWARD_X, REWARD_Y + Mth.sin(state.ticks / BOB_PERIOD) * BOB_HEIGHT, REWARD_Z);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.ticks * SPIN_PER_TICK % FULL_TURN));
+            poseStack.rotate(Axis.YP.rotationDegrees(state.ticks * SPIN_PER_TICK % FULL_TURN));
             poseStack.scale(REWARD_SCALE, REWARD_SCALE, REWARD_SCALE);
             poseStack.translate(0.0F, state.rewardLift, 0.0F);
             state.reward.submit(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);

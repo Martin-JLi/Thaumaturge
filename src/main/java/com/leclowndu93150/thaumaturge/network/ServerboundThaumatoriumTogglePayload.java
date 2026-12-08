@@ -11,7 +11,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundThaumatoriumTogglePayload(BlockPos pos, Identifier recipeId) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<ServerboundThaumatoriumTogglePayload> TYPE = new CustomPacketPayload.Type<>(TTIds.rl("thaumatorium_toggle"));

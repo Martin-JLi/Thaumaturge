@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.essentia.item.ComponentEssentia;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
@@ -126,7 +127,7 @@ public final class PhialItem extends Item {
         private InteractionResult preview(Transfer transfer) {
             boolean possible = transfer.apply(true) == transfer.amount();
             if (possible) {
-                player.swing(hand);
+                EntityActions.swing(player, hand);
             }
             return possible ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
@@ -159,7 +160,7 @@ public final class PhialItem extends Item {
 
     private static void give(Player player, ItemStack stack) {
         if (!player.getInventory().add(stack)) {
-            player.drop(stack, false);
+            EntityActions.drop(player, stack, false);
         }
     }
 }

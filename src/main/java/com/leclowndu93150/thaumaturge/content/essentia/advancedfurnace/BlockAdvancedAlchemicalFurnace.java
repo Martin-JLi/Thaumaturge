@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.advancedfurnace;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockAdvancedAlchemicalFurnace extends BaseEntityBlock {
-    public static final MapCodec<BlockAdvancedAlchemicalFurnace> CODEC = simpleCodec(BlockAdvancedAlchemicalFurnace::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final Identifier RESEARCH = TTIds.rl("advanced_alchemical_furnace");
     private static final VoxelShape INPUT_COLLISION = Block.box(0.0, 0.0, 0.0, 16.0, 11.2, 16.0);
@@ -41,11 +39,6 @@ public final class BlockAdvancedAlchemicalFurnace extends BaseEntityBlock {
     public BlockAdvancedAlchemicalFurnace(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(LIT, false));
-    }
-
-    @Override
-    protected MapCodec<BlockAdvancedAlchemicalFurnace> codec() {
-        return CODEC;
     }
 
     @Override

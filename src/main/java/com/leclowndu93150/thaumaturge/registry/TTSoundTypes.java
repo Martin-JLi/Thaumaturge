@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.registry;
 
 import net.minecraft.world.level.block.SoundType;
-import net.neoforged.neoforge.common.util.Lazy;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.Lazy;
 
 public final class TTSoundTypes {
     public static final Lazy<SoundType> GORE = Lazy

@@ -21,8 +21,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.common.crafting.ICustomIngredient;
-import net.neoforged.neoforge.common.crafting.IngredientType;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.crafting.ICustomIngredient;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.crafting.IngredientType;
 
 public record SpellPartIngredient(Set<ResourceKey<SpellPart>> parts) implements ICustomIngredient {
     public static final MapCodec<SpellPartIngredient> CODEC = RecordCodecBuilder

@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.aura.relay;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockVisRelay extends BaseEntityBlock {
-    public static final MapCodec<BlockVisRelay> CODEC = simpleCodec(BlockVisRelay::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     private static final Map<Direction, VoxelShape> SHAPES = DeviceShapes.facingShapesFromUp(box(5.0, 0.0, 5.0, 11.0, 11.0, 11.0));
@@ -40,11 +38,6 @@ public final class BlockVisRelay extends BaseEntityBlock {
     public BlockVisRelay(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

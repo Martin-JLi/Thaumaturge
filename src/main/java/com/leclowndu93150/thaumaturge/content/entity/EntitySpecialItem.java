@@ -20,7 +20,7 @@ public final class EntitySpecialItem extends ItemEntity {
         this(TTEntities.SPECIAL_ITEM.get(), level);
         setPos(x, y, z);
         setItem(stack);
-        lifespan = stack.getEntityLifespan(level);
+        setLifespan(stack.getEntityLifespan(level));
         setDeltaMovement(random.triangle(0.0, TOSS_SPREAD), TOSS_LIFT, random.triangle(0.0, TOSS_SPREAD));
     }
 

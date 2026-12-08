@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.render.TTBlockModelSubmits;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.essentia.BlockEntityCentrifuge;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,7 +16,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.standalone.StandaloneModelKey;
 import org.jspecify.annotations.Nullable;
 
 public final class CentrifugeRenderer implements BlockEntityRenderer<BlockEntityCentrifuge, CentrifugeRenderState> {
@@ -43,7 +44,7 @@ public final class CentrifugeRenderer implements BlockEntityRenderer<BlockEntity
         if (spinner == null) {
             return;
         }
-        spinner.collectParts(clientLevel, centrifuge.getBlockPos(), centrifuge.getBlockState(), clientLevel.getRandom(), state.spinnerParts);
+        TTBlockModelSubmits.collectParts(spinner, clientLevel, centrifuge.getBlockPos(), centrifuge.getBlockState(), clientLevel.getRandom(), state.spinnerParts);
     }
 
     @Override
@@ -53,9 +54,9 @@ public final class CentrifugeRenderer implements BlockEntityRenderer<BlockEntity
         }
         poseStack.pushPose();
         pivot(poseStack, BLOCK_CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.rotation));
         pivot(poseStack, -BLOCK_CENTER);
-        collector.submitMultiLayerBlockModel(poseStack, state.spinnerParts, true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        TTBlockModelSubmits.submitMultiLayer(collector, poseStack, state.spinnerParts, true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
     }
 

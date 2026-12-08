@@ -5,7 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aura.BiomeAspects;
 import com.leclowndu93150.thaumaturge.content.world.crystal.CrystalClusterConfig.Entry;
 import com.leclowndu93150.thaumaturge.data.worldgen.biome.TTBiomes;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -20,11 +20,11 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.neoforged.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
 
-public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
+public final class CrystalClusterFeature implements Feature {
     private static final int CLUSTER_SPREAD = 6;
     private static final int CLUSTER_OFFSET = 8;
     private static final int SURFACE_MARGIN = 5;
@@ -36,25 +36,35 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final List<Vec3i> RADIAL_OFFSETS = buildRadialOffsets();
 
-    public CrystalClusterFeature(Codec<CrystalClusterConfig> codec) {
-        super(codec);
+    public static final MapCodec<CrystalClusterFeature> CODEC = CrystalClusterConfig.CODEC.xmap(CrystalClusterFeature::new, CrystalClusterFeature::config);
+
+    private final CrystalClusterConfig config;
+
+    public CrystalClusterFeature(CrystalClusterConfig config) {
+        this.config = config;
+    }
+
+    public CrystalClusterConfig config() {
+        return this.config;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<CrystalClusterConfig> context) {
-        CrystalClusterConfig config = context.config();
+    public MapCodec<CrystalClusterFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         if (config.crystals().isEmpty()) {
             return false;
         }
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
         CenterStrategy centers = config.atOrigin() ? new OriginCenter() : new UndergroundCenter();
         CrystalSelector selector = new BiomeFlavouredSelector(config.crystals(), config.biomeAspectChance());
         PlacementBudget budget = new PlacementBudget(config.attempts(), config.maxTotal());
         boolean placed = false;
         while (budget.canStart()) {
             budget.consumeAttempt();
-            BlockPos center = centers.pick(level, random, context.origin());
+            BlockPos center = centers.pick(level, random, origin);
             if (center == null) {
                 continue;
             }

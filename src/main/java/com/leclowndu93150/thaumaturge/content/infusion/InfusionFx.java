@@ -5,7 +5,7 @@ import com.leclowndu93150.thaumaturge.network.effect.ClientboundInfusionSourcePa
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.PacketDistributor;
 
 public final class InfusionFx {
     private static final double ITEM_STREAM_RANGE = 32.0;

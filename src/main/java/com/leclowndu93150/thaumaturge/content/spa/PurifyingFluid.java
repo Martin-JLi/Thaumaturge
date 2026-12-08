@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import com.leclowndu93150.thaumaturge.platform.neoforge.fluids.BaseFlowingFluid;
 
 public abstract class PurifyingFluid extends BaseFlowingFluid {
     private static final int SOURCE_AMOUNT = 8;

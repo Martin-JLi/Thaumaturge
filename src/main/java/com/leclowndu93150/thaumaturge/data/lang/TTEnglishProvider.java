@@ -8,7 +8,7 @@ import com.leclowndu93150.thaumaturge.data.labyrinth.LabyrinthEncounterBootstrap
 import com.leclowndu93150.thaumaturge.data.trim.TTTrimBootstrap;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.common.data.LanguageProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.LanguageProvider;
 
 public final class TTEnglishProvider extends LanguageProvider {
     public TTEnglishProvider(PackOutput output) {
@@ -1052,6 +1052,14 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("key.thaumaturge.change_focus", "Change Wand Focus");
         add("key.thaumaturge.misc_toggle", "Misc Wand Toggle");
         add("key.thaumaturge.toggle_hover", "Activate Hover Harness");
+        add("key.thaumaturge.open_accessories", "Open Accessories");
+        add("container.thaumaturge.accessories", "Accessories");
+        add("accessory_slot.thaumaturge.head", "Head");
+        add("accessory_slot.thaumaturge.necklace", "Necklace");
+        add("accessory_slot.thaumaturge.ring", "Ring");
+        add("accessory_slot.thaumaturge.belt", "Belt");
+        add("accessory_slot.thaumaturge.charm", "Charm");
+        add("accessory_slot.thaumaturge.back", "Back");
         add("item.thaumaturge.wand", "Wand");
         add("item.thaumaturge.wand.named", "%1$s %2$s Wand");
         add("item.thaumaturge.wand.sceptre", "%1$s %2$s Scepter");

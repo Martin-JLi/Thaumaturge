@@ -2,7 +2,7 @@ package com.leclowndu93150.thaumaturge.api.aura;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 /**
  * A block that feeds primal vis into the vis relay network. Thaumaturge's energized aura nodes are

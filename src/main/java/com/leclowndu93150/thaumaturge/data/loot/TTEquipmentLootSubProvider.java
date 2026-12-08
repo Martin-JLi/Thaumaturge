@@ -1,5 +1,11 @@
 package com.leclowndu93150.thaumaturge.data.loot;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import com.leclowndu93150.thaumaturge.content.entity.loot.DifficultyValue;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
@@ -18,8 +24,6 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 
 public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
     private static final float CLERIC_BOOTS_CHANCE = 0.1F;
@@ -32,10 +36,14 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
     private static final float ZOMBIE_GEAR_CHANCE = 0.6F;
     private static final float ZOMBIE_GEAR_CHANCE_HARD = 0.9F;
 
-    public TTEquipmentLootSubProvider(HolderLookup.Provider registries) {}
+    private final LootTableSubProvider.Context output;
+
+    public TTEquipmentLootSubProvider(LootTableSubProvider.Context output) {
+        this.output = output;
+    }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void run() {
         output.accept(TTLootTables.EQUIPMENT_CULTIST_CLERIC, withEach(LootTable.lootTable(), TTItems.CRIMSON_ROBE_HELM.get(), TTItems.CRIMSON_ROBE_CHEST.get(), TTItems.CRIMSON_ROBE_LEGS.get())
                 .withPool(chance(TTItems.CRIMSON_BOOTS.get(), hardOr(CLERIC_BOOTS_CHANCE_HARD, CLERIC_BOOTS_CHANCE))));
         output.accept(TTLootTables.EQUIPMENT_CULTIST_KNIGHT,
@@ -49,14 +57,14 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
                         .withPool(chance(TTItems.CRIMSON_BOOTS.get(), hardOr(CLERIC_BOOTS_CHANCE_HARD, CLERIC_BOOTS_CHANCE))));
         output.accept(TTLootTables.EQUIPMENT_CULTIST_RANGER_CAPTAIN, withEach(LootTable.lootTable(), TTItems.CRIMSON_CAPTAIN_HELM.get(), TTItems.CRIMSON_CAPTAIN_CHEST.get(),
                 TTItems.CRIMSON_RANGER_LEGS.get(), TTItems.CRIMSON_BOOTS.get(), TTItems.THAUMIUM_AXE.get()));
-        NumberProvider zombieGear = hardOr(ZOMBIE_GEAR_CHANCE_HARD, ZOMBIE_GEAR_CHANCE);
+        Holder<ContextFloatProvider> zombieGear = hardOr(ZOMBIE_GEAR_CHANCE_HARD, ZOMBIE_GEAR_CHANCE);
         output.accept(TTLootTables.EQUIPMENT_INHABITED_ZOMBIE, withEach(LootTable.lootTable(), TTItems.CRIMSON_PLATE_HELM.get()).withPool(chance(TTItems.CRIMSON_PLATE_CHEST.get(), zombieGear))
                 .withPool(chance(TTItems.CRIMSON_PLATE_LEGS.get(), zombieGear)));
     }
 
     private static LootPool.Builder knightArms() {
         LootTable special = LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                         .add(NestedLootTable.inlineLootTable(kit(TTItems.VOID_SWORD.get(), TTItems.CRIMSON_ROBE_HELM.get())).setWeight(KNIGHT_VOID_WEIGHT))
                         .add(LootItem.lootTableItem(TTItems.THAUMIUM_SWORD.get()).setWeight(KNIGHT_THAUMIUM_BARE_WEIGHT))
                         .add(NestedLootTable.inlineLootTable(kit(TTItems.THAUMIUM_SWORD.get(), TTItems.CRIMSON_PLATE_HELM.get())).setWeight(KNIGHT_THAUMIUM_HELMED_WEIGHT)))
@@ -77,19 +85,19 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
         return table;
     }
 
-    private static LootPool.Builder chance(ItemLike item, NumberProvider chance) {
+    private static LootPool.Builder chance(ItemLike item, Holder<ContextFloatProvider> chance) {
         return single(LootItem.lootTableItem(item)).when(LootItemRandomChanceCondition.randomChance(chance));
     }
 
     private static LootPool.Builder single(LootPoolEntryContainer.Builder<?> entry) {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(entry);
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(entry);
     }
 
-    private static NumberProvider hardOr(float hard, float otherwise) {
-        return DifficultyValue.of(Map.of(Difficulty.HARD, hard), otherwise);
+    private static Holder<ContextFloatProvider> hardOr(float hard, float otherwise) {
+        return Holder.direct(DifficultyValue.of(Map.of(Difficulty.HARD, hard), otherwise));
     }
 
-    private static NumberProvider onlyOn(Difficulty difficulty) {
-        return DifficultyValue.of(Map.of(difficulty, 1.0F), 0.0F);
+    private static Holder<ContextFloatProvider> onlyOn(Difficulty difficulty) {
+        return Holder.direct(DifficultyValue.of(Map.of(difficulty, 1.0F), 0.0F));
     }
 }

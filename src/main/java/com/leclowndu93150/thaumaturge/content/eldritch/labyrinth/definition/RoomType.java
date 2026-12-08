@@ -9,7 +9,7 @@ import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
@@ -22,7 +22,7 @@ public record RoomType(WeightedList<Identifier> templates, int width, int depth,
     public static final ResourceKey<Registry<RoomType>> REGISTRY_KEY = ResourceKey.createRegistryKey(TTIds.rl("labyrinth_room"));
     public static final int MAX_FOOTPRINT = 4;
     public static final int UNLIMITED = Integer.MAX_VALUE;
-    public static final Codec<HolderSet<RoomType>> SET_CODEC = RegistryCodecs.homogeneousList(REGISTRY_KEY);
+    public static final Codec<HolderSet<RoomType>> SET_CODEC = RegistryCodecs.holderSet(REGISTRY_KEY);
 
     private static final Codec<Integer> FOOTPRINT = Codec.intRange(1, MAX_FOOTPRINT);
 

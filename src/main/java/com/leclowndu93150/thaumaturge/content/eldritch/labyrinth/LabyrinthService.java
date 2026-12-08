@@ -142,7 +142,7 @@ public final class LabyrinthService {
 
     public static Predicate<Holder<RoomType>> roomFilter(MinecraftServer server, LabyrinthRuntime runtime) {
         RoomFilter config = new RoomFilter(ThaumaturgeServerConfig.LABYRINTH.disabledRooms.get());
-        return config.and(room -> runtime.templates().usable(server.getStructureManager(), server.registryAccess(), room));
+        return config.and(room -> runtime.templates().usable(server.getStructureTemplateManager(), server.registryAccess(), room));
     }
 
     public static Optional<MazeRecord> open(MinecraftServer server, GlobalPos origin, Optional<Identifier> definitionId) {
@@ -218,7 +218,7 @@ public final class LabyrinthService {
         }
         MazeGeometry geometry = new MazeGeometry(slot.region(), layout.width(), layout.depth(), runtime.band().baseY(), SocketProfile.HEIGHT, runtime.band().floorY());
         MazeAssembler.Assembly assembly = MazeAssembler.assemble(slot.id(), slot.generation(), slot.origin(), geometry, random.nextLong(), definition.key(), tuning, layout,
-                template -> runtime.templates().get(server.getStructureManager(), server.registryAccess(), template));
+                template -> runtime.templates().get(server.getStructureTemplateManager(), server.registryAccess(), template));
         return Optional.of(new MazeRecord(assembly.plan(), MazeState.fresh(outer.getGameTime(), assembly.triggers())));
     }
 

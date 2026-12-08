@@ -5,23 +5,22 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor.Clust
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor.ExposedSurfaceProcessor;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor.StairMirrorProcessor;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor.StripMarkersProcessor;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
 
 public final class TTStructureProcessors {
-    public static final DeferredRegister<StructureProcessorType<?>> PROCESSORS = DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, TTIds.MODID);
+    public static final DeferredRegister<MapCodec<? extends StructureProcessor>> PROCESSORS = DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, TTIds.MODID);
 
-    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<StripMarkersProcessor>> STRIP_MARKERS = PROCESSORS.register("strip_markers",
-            () -> () -> StripMarkersProcessor.CODEC);
-    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<ExposedSurfaceProcessor>> EXPOSED_SURFACE = PROCESSORS.register("exposed_surface",
-            () -> () -> ExposedSurfaceProcessor.CODEC);
-    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<ClusteredReplaceProcessor>> CLUSTERED_REPLACE = PROCESSORS.register("clustered_replace",
-            () -> () -> ClusteredReplaceProcessor.CODEC);
-    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<StairMirrorProcessor>> STAIR_MIRROR = PROCESSORS.register("stair_mirror",
-            () -> () -> StairMirrorProcessor.CODEC);
+    public static final DeferredHolder<MapCodec<? extends StructureProcessor>, MapCodec<StripMarkersProcessor>> STRIP_MARKERS = PROCESSORS.register("strip_markers", () -> StripMarkersProcessor.CODEC);
+    public static final DeferredHolder<MapCodec<? extends StructureProcessor>, MapCodec<ExposedSurfaceProcessor>> EXPOSED_SURFACE = PROCESSORS.register("exposed_surface",
+            () -> ExposedSurfaceProcessor.CODEC);
+    public static final DeferredHolder<MapCodec<? extends StructureProcessor>, MapCodec<ClusteredReplaceProcessor>> CLUSTERED_REPLACE = PROCESSORS.register("clustered_replace",
+            () -> ClusteredReplaceProcessor.CODEC);
+    public static final DeferredHolder<MapCodec<? extends StructureProcessor>, MapCodec<StairMirrorProcessor>> STAIR_MIRROR = PROCESSORS.register("stair_mirror", () -> StairMirrorProcessor.CODEC);
 
     private TTStructureProcessors() {}
 

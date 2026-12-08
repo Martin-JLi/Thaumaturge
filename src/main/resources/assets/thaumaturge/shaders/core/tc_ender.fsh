@@ -1,13 +1,17 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:dynamictransforms.glsl>
-#moj_import <minecraft:globals.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:globals.glsl>
+#include <minecraft:oit.glsl>
 
 uniform sampler2D Sampler0;
 
-in vec3 eyePos;
+layout(location = 0) in vec3 eyePos;
 
-out vec4 fragColor;
+#ifndef OIT_ALPHA_ONLY
+layout(location = 0) out vec4 fragColor;
+#endif
 
 const float TAU = 6.283185307179586;
 const float PI = 3.141592653589793;
@@ -53,6 +57,14 @@ vec3 starfield(vec3 look, float scroll) {
 }
 
 void main() {
+    #ifdef OIT_ALPHA_ONLY
+    executeAlphaOnlyPhase(gl_FragCoord.z, 1.0);
+    #else
     vec3 look = normalize(transpose(mat3(ModelViewMat)) * normalize(-eyePos));
-    fragColor = vec4(starfield(look, GameTime * 24000.0 * SCROLL_RATE), 1.0);
+    vec4 color = vec4(starfield(look, GameTime * 24000.0 * SCROLL_RATE), 1.0);
+    #ifdef OIT_ACCUMULATE
+    color = sampleColorForAccumulation(color);
+    #endif
+    fragColor = color;
+    #endif
 }

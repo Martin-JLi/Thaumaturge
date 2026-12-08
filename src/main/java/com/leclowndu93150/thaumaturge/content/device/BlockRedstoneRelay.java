@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,8 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock {
-    public static final MapCodec<BlockRedstoneRelay> CODEC = simpleCodec(BlockRedstoneRelay::new);
-
     private static final int DELAY_TICKS = 2;
     private static final int DEFAULT_IN = 1;
     private static final int DEFAULT_OUT = 15;
@@ -40,11 +37,6 @@ public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock 
     public BlockRedstoneRelay(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
-    }
-
-    @Override
-    public MapCodec<BlockRedstoneRelay> codec() {
-        return CODEC;
     }
 
     @Override

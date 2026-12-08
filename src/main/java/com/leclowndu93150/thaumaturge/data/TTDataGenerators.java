@@ -8,8 +8,6 @@ import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanEntry;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.AspectAffinity;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
-import com.leclowndu93150.thaumaturge.compat.apothicenchanting.data.EnchantingStatsProvider;
-import com.leclowndu93150.thaumaturge.compat.curio.data.TTCurioProvider;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.LabyrinthDefinition;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.RoomType;
 import com.leclowndu93150.thaumaturge.content.eldritch.site.ObeliskSite;
@@ -73,80 +71,101 @@ import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTStructureBootstrap
 import com.leclowndu93150.thaumaturge.data.worldgen.pech.PechTradeBootstrap;
 import com.leclowndu93150.thaumaturge.data.worldgen.research.CategoryBootstrap;
 import com.leclowndu93150.thaumaturge.data.worldgen.scan.ScanEntryBootstrap;
+import com.leclowndu93150.thaumaturge.platform.datagen.RegistryEntriesProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.world.BiomeModifier;
 import java.util.List;
+import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.world.level.block.Block;
 import java.util.Set;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.NeoForgeRegistries;
 import com.leclowndu93150.thaumaturge.data.tag.TTStructureTagsProvider;
 
-@EventBusSubscriber(modid = TTIds.MODID)
-public final class TTDataGenerators {
-    private TTDataGenerators() {}
+/**
+ * Fabric datagen entrypoint ({@code fabric-datagen}). Replaces NeoForge's {@code GatherDataRegistryEntriesEvent} /
+ * {@code GatherDataEvent.Client}: datapack registry entries are bootstrapped through {@link #buildRegistry} (world layer) and
+ * {@link #buildReloadableRegistry} (loot tables) and written by {@link RegistryEntriesProvider}; everything else is a
+ * regular provider in the mod's pack.
+ */
+public final class TTDataGenerators implements DataGeneratorEntrypoint {
+    @Override
+    public void buildRegistry(RegistrySetBuilder registries) {
+        registries.add(IAspect.REGISTRY_KEY, AspectBootstrap::bootstrap).add(IResearchCategory.REGISTRY_KEY, CategoryBootstrap::bootstrap).add(ScanEntry.REGISTRY_KEY, ScanEntryBootstrap::bootstrap)
+                .add(PechTradeTable.REGISTRY_KEY, PechTradeBootstrap::bootstrap).add(Blueprint.REGISTRY_KEY, BlueprintBootstrap::bootstrap)
+                .add(Registries.DAMAGE_TYPE, TTDamageTypeBootstrap::bootstrap).add(Registries.FEATURE, TTConfiguredFeatures::bootstrap).add(Registries.PLACED_FEATURE, TTPlacedFeatures::bootstrap)
+                .add(Registries.BIOME, TTBiomes::bootstrap).add(Registries.DIMENSION_TYPE, OuterLandsBootstrap::bootstrapTypes).add(Registries.LEVEL_STEM, OuterLandsBootstrap::bootstrapStems)
+                .add(Registries.STRUCTURE, TTStructureBootstrap::bootstrapStructures).add(Registries.STRUCTURE_SET, TTStructureBootstrap::bootstrapSets)
+                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, TTBiomeModifiers::bootstrap).add(SpellPart.REGISTRY_KEY, SpellPartBootstrap::bootstrap)
+                .add(AspectAffinity.REGISTRY_KEY, AffinityBootstrap::bootstrap).add(Registries.PROCESSOR_LIST, LabyrinthProcessorBootstrap::bootstrap)
+                .add(RoomType.REGISTRY_KEY, LabyrinthRoomBootstrap::bootstrap).add(LabyrinthEncounter.REGISTRY_KEY, LabyrinthEncounterBootstrap::bootstrap)
+                .add(LabyrinthDefinition.REGISTRY_KEY, LabyrinthDefinitionBootstrap::bootstrap).add(ObeliskSite.REGISTRY_KEY, ObeliskSiteBootstrap::bootstrap)
+                .add(InstabilityOutcome.REGISTRY_KEY, InstabilityOutcomeBootstrap::bootstrap).add(Registries.TRIM_MATERIAL, TTTrimBootstrap::materials)
+                .add(Registries.TRIM_PATTERN, TTTrimBootstrap::patterns).add(Registries.VILLAGER_TRADE, TTVillagerTradeBootstrap::bootstrap);
+    }
 
-    @SubscribeEvent
-    public static void onGatherData(GatherDataEvent.Client event) {
-        RegistrySetBuilder registries = new RegistrySetBuilder().add(IAspect.REGISTRY_KEY, AspectBootstrap::bootstrap).add(IResearchCategory.REGISTRY_KEY, CategoryBootstrap::bootstrap)
-                .add(ScanEntry.REGISTRY_KEY, ScanEntryBootstrap::bootstrap).add(PechTradeTable.REGISTRY_KEY, PechTradeBootstrap::bootstrap).add(Blueprint.REGISTRY_KEY, BlueprintBootstrap::bootstrap)
-                .add(Registries.DAMAGE_TYPE, TTDamageTypeBootstrap::bootstrap).add(Registries.CONFIGURED_FEATURE, TTConfiguredFeatures::bootstrap)
-                .add(Registries.PLACED_FEATURE, TTPlacedFeatures::bootstrap).add(Registries.BIOME, TTBiomes::bootstrap).add(Registries.DIMENSION_TYPE, OuterLandsBootstrap::bootstrapTypes)
-                .add(Registries.LEVEL_STEM, OuterLandsBootstrap::bootstrapStems).add(Registries.STRUCTURE, TTStructureBootstrap::bootstrapStructures)
-                .add(Registries.STRUCTURE_SET, TTStructureBootstrap::bootstrapSets).add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, TTBiomeModifiers::bootstrap)
-                .add(SpellPart.REGISTRY_KEY, SpellPartBootstrap::bootstrap).add(AspectAffinity.REGISTRY_KEY, AffinityBootstrap::bootstrap)
-                .add(Registries.PROCESSOR_LIST, LabyrinthProcessorBootstrap::bootstrap).add(RoomType.REGISTRY_KEY, LabyrinthRoomBootstrap::bootstrap)
-                .add(LabyrinthEncounter.REGISTRY_KEY, LabyrinthEncounterBootstrap::bootstrap).add(LabyrinthDefinition.REGISTRY_KEY, LabyrinthDefinitionBootstrap::bootstrap)
-                .add(ObeliskSite.REGISTRY_KEY, ObeliskSiteBootstrap::bootstrap).add(InstabilityOutcome.REGISTRY_KEY, InstabilityOutcomeBootstrap::bootstrap)
-                .add(Registries.TRIM_MATERIAL, TTTrimBootstrap::materials).add(Registries.TRIM_PATTERN, TTTrimBootstrap::patterns).add(Registries.VILLAGER_TRADE, TTVillagerTradeBootstrap::bootstrap);
-        event.createDatapackRegistryObjects(registries);
+    @Override
+    public void buildReloadableRegistry(RegistrySetBuilder registries) {
+        registries.add(Registries.LOOT_TABLE,
+                new LootTableProvider(Set.of(),
+                        List.of(new LootTableProvider.SubProviderEntry(TTBlockLootSubProvider::new, LootContextParamSets.BLOCK),
+                                new LootTableProvider.SubProviderEntry(TTEntityLootSubProvider::new, LootContextParamSets.ENTITY),
+                                new LootTableProvider.SubProviderEntry(TTTaintedLootSubProvider::new, LootContextParamSets.ENTITY),
+                                new LootTableProvider.SubProviderEntry(TTEntityRewardLootSubProvider::new, LootContextParamSets.ENTITY),
+                                new LootTableProvider.SubProviderEntry(TTEquipmentLootSubProvider::new, LootContextParamSets.EQUIPMENT),
+                                new LootTableProvider.SubProviderEntry(TTGameplayLootSubProvider::new, LootContextParamSets.CHEST))));
+    }
 
-        event.createProvider(TTEnglishProvider::new);
-        event.createProvider(TTSoundDefinitionsProvider::new);
-        event.createProvider(TTEquipmentAssetProvider::new);
+    @Override
+    public void onInitializeDataGenerator(FabricDataGenerator generator) {
+        if (System.getenv("THAUMATURGE_MIXIN_AUDIT") != null) {
+            // Dev aid: force-load every mixin target so broken injections surface in one run.
+            org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
+        }
+        FabricDataGenerator.Pack pack = generator.createPack();
 
-        event.createProvider(TTModelProvider::new);
-        event.createProvider(TTRecipeProvider.Runner::new);
-        event.createProvider(AuraModifierProvider::new);
-        event.createProvider(EntityAspectsProvider::new);
-        event.createProvider(ChampionWhitelistProvider::new);
-        event.createProvider(SmelterStatsProvider::new);
-        event.createProvider(InfusionModifierProvider::new);
-        event.createProvider(TaintedProfileProvider::new);
-        event.createProvider(InfernalBonusProvider::new);
-        event.createProvider(GolemAccessoryItemProvider::new);
-        event.createProvider(StrippingProvider::new);
-        event.createProvider(FuelValuesProvider::new);
-        event.createProvider(TTCurioProvider::new);
-        event.createProvider(EnchantingStatsProvider::new);
-        event.createProvider(FocusTierProvider::new);
-        event.createProvider(TrimMaterialBonusProvider::new);
-        event.createProvider(CrystalTrimMaterialProvider::new);
-        event.createProvider(LabyrinthRoomProvider::new);
-        event.createProvider(SparseTemplateProvider::new);
+        // Datapack registry entries (incl. loot tables); biome modifiers use NeoForge's format and location (data/<ns>/neoforge/biome_modifier/)
+        pack.addProvider((output, lookup) -> new RegistryEntriesProvider(output, lookup, TTIds.MODID,
+                List.of(RegistryEntriesProvider.registry(NeoForgeRegistries.Keys.BIOME_MODIFIERS, BiomeModifier.DIRECT_CODEC))));
 
-        event.createBlockAndItemTags(TTBlockTagsProvider::new, TTItemTagsProvider::new);
-        event.createProvider(TTDamageTypeTagsProvider::new);
-        event.createProvider(TTStructureTagsProvider::new);
-        event.createProvider(TTBiomeTagsProvider::new);
-        event.createProvider(TTMobEffectTagsProvider::new);
-        event.createProvider(TTFluidTagsProvider::new);
-        event.createProvider(TTEntityTypeTagsProvider::new);
-        event.createProvider(TTLabyrinthRoomTagsProvider::new);
-        event.createProvider(TTVillagerTradeTagsProvider::new);
+        pack.addProvider((FabricPackOutput output) -> new TTEnglishProvider(output));
+        pack.addProvider((FabricPackOutput output) -> new TTSoundDefinitionsProvider(output));
+        pack.addProvider((FabricPackOutput output) -> new TTEquipmentAssetProvider(output));
 
-        event.createProvider((output, lookupProvider) -> new LootTableProvider(output, Set.of(),
-                List.of(new LootTableProvider.SubProviderEntry(TTBlockLootSubProvider::new, LootContextParamSets.BLOCK),
-                        new LootTableProvider.SubProviderEntry(TTEntityLootSubProvider::new, LootContextParamSets.ENTITY),
-                        new LootTableProvider.SubProviderEntry(TTTaintedLootSubProvider::new, LootContextParamSets.ENTITY),
-                        new LootTableProvider.SubProviderEntry(TTEntityRewardLootSubProvider::new, LootContextParamSets.ENTITY),
-                        new LootTableProvider.SubProviderEntry(TTEquipmentLootSubProvider::new, LootContextParamSets.EQUIPMENT),
-                        new LootTableProvider.SubProviderEntry(TTGameplayLootSubProvider::new, LootContextParamSets.CHEST)),
-                lookupProvider));
+        pack.addProvider((FabricPackOutput output) -> new TTModelProvider(output));
+        pack.addProvider(TTRecipeProvider.Provider::new);
+        pack.addProvider(AuraModifierProvider::new);
+        pack.addProvider(EntityAspectsProvider::new);
+        pack.addProvider(ChampionWhitelistProvider::new);
+        pack.addProvider(SmelterStatsProvider::new);
+        pack.addProvider(InfusionModifierProvider::new);
+        pack.addProvider(TaintedProfileProvider::new);
+        pack.addProvider(InfernalBonusProvider::new);
+        pack.addProvider(GolemAccessoryItemProvider::new);
+        pack.addProvider(StrippingProvider::new);
+        pack.addProvider(FuelValuesProvider::new);
+        pack.addProvider(FocusTierProvider::new);
+        pack.addProvider(TrimMaterialBonusProvider::new);
+        pack.addProvider(CrystalTrimMaterialProvider::new);
+        pack.addProvider((FabricPackOutput output) -> new LabyrinthRoomProvider(output));
+        pack.addProvider((FabricPackOutput output) -> new SparseTemplateProvider(output));
 
-        event.createProvider(TTGlobalLootModifierProvider::new);
+        TagsProvider<Block> blockTags = pack.addProvider(TTBlockTagsProvider::new);
+        pack.addProvider((output, lookup) -> new TTItemTagsProvider(output, lookup, blockTags.contentsGetter()));
+        pack.addProvider(TTDamageTypeTagsProvider::new);
+        pack.addProvider(TTStructureTagsProvider::new);
+        pack.addProvider(TTBiomeTagsProvider::new);
+        pack.addProvider(TTMobEffectTagsProvider::new);
+        pack.addProvider(TTFluidTagsProvider::new);
+        pack.addProvider(TTEntityTypeTagsProvider::new);
+        pack.addProvider(TTLabyrinthRoomTagsProvider::new);
+        pack.addProvider(TTVillagerTradeTagsProvider::new);
+
+        pack.addProvider(TTGlobalLootModifierProvider::new);
     }
 }

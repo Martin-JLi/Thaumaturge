@@ -33,7 +33,7 @@ public final class CultSpells {
         if (!(caster.level() instanceof ServerLevel level)) {
             return;
         }
-        caster.swing(InteractionHand.MAIN_HAND);
+        caster.swingForAttack(InteractionHand.MAIN_HAND);
         select(caster.getRandom()).fire(caster, level, target, distanceFactor);
     }
 

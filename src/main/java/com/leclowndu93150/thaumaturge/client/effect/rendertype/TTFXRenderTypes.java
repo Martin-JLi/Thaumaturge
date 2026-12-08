@@ -3,18 +3,17 @@ package com.leclowndu93150.thaumaturge.client.effect.rendertype;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.util.function.Function;
 import net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RegisterRenderPipelinesEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class TTFXRenderTypes {
@@ -25,14 +24,14 @@ public final class TTFXRenderTypes {
     private static final RenderPipeline WARD_RUNES_PIPELINE = TTFXPipelines.additiveTextured(TTIds.rl("pipeline/ward_runes"), TTIds.rl("core/ward_add"));
     private static final RenderPipeline ARCHITECT_PIPELINE = TTFXPipelines.additiveTexturedNoDepth(TTIds.rl("pipeline/architect_overlay"));
 
-    public static final RenderType SPARKLE = RenderType.create("tc_sparkle", RenderSetup.builder(TTRenderPipelines.SPARKLE_CULLED).createRenderSetup());
+    public static final RenderType SPARKLE = RenderType.create("tc_sparkle", TTFXPipelines.setup(TTRenderPipelines.SPARKLE_CULLED).createRenderSetup());
     public static final RenderType WARD_RUNES = RenderType.create("thaumaturge_ward_runes",
-            RenderSetup.builder(WARD_RUNES_PIPELINE).withTexture(SAMPLER, TextureAtlas.LOCATION_BLOCKS).createRenderSetup());
+            TTFXPipelines.setup(WARD_RUNES_PIPELINE).withTexture(SAMPLER, TextureAtlas.LOCATION_BLOCKS).createRenderSetup());
     public static final RenderType RIFT_GLOW = endPortal("tc_rift_glow", TTRenderPipelines.RIFT_GLOW);
     public static final RenderType RIFT_GLOW_NO_DEPTH = endPortal("tc_rift_glow_no_depth", TTRenderPipelines.RIFT_GLOW_NO_DEPTH);
     public static final RenderType RIFT_SOLID = endPortal("tc_rift_solid", TTRenderPipelines.RIFT_SOLID);
     public static final RenderType HOLE_SURFACE = RenderType.create("tc_hole_surface",
-            RenderSetup.builder(TTRenderPipelines.HOLE_SURFACE).withTexture(SAMPLER, AbstractEndPortalRenderer.END_PORTAL_LOCATION).createRenderSetup());
+            TTFXPipelines.setup(TTRenderPipelines.HOLE_SURFACE).withTexture(SAMPLER, AbstractEndPortalRenderer.END_PORTAL_LOCATION).createRenderSetup());
 
     private static final Function<Identifier, RenderType> ADDITIVE = lit("tc_fx_additive", TTRenderPipelines.FX_ADDITIVE);
     private static final Function<Identifier, RenderType> ADDITIVE_NO_DEPTH = lit("tc_fx_additive_no_depth", TTRenderPipelines.FX_ADDITIVE_NO_DEPTH);
@@ -42,7 +41,7 @@ public final class TTFXRenderTypes {
     private static final Function<Identifier, RenderType> ENTITY_ADDITIVE = lit("tc_entity_additive", TTRenderPipelines.ENTITY_ADDITIVE_EMISSIVE);
     private static final Function<Identifier, RenderType> ENTITY_ADDITIVE_UNLIT = unlit("tc_entity_additive_unlit", TTRenderPipelines.ENTITY_ADDITIVE_EMISSIVE);
     private static final Function<Identifier, RenderType> ADDITIVE_SORTED = Util.memoize(
-            texture -> RenderType.create("tc_fx_additive_sorted", RenderSetup.builder(TTRenderPipelines.FX_ADDITIVE).withTexture(SAMPLER, texture).useLightmap().sortOnUpload().createRenderSetup()));
+            texture -> RenderType.create("tc_fx_additive_sorted", TTFXPipelines.setup(TTRenderPipelines.FX_ADDITIVE).withTexture(SAMPLER, texture).useLightmap().sortOnUpload().createRenderSetup()));
     private static final Function<Identifier, RenderType> DIOPTRA = unlit("tc_dioptra", DIOPTRA_PIPELINE);
     private static final Function<Identifier, RenderType> ARCHITECT = unlit("thaumaturge_architect", ARCHITECT_PIPELINE);
 
@@ -89,22 +88,22 @@ public final class TTFXRenderTypes {
     }
 
     private static Function<Identifier, RenderType> lit(String name, RenderPipeline pipeline) {
-        return Util.memoize(texture -> RenderType.create(name, RenderSetup.builder(pipeline).withTexture(SAMPLER, texture).useLightmap().createRenderSetup()));
+        return Util.memoize(texture -> RenderType.create(name, TTFXPipelines.setup(pipeline).withTexture(SAMPLER, texture).useLightmap().createRenderSetup()));
     }
 
     private static Function<Identifier, RenderType> unlit(String name, RenderPipeline pipeline) {
-        return Util.memoize(texture -> RenderType.create(name, RenderSetup.builder(pipeline).withTexture(SAMPLER, texture).createRenderSetup()));
+        return Util.memoize(texture -> RenderType.create(name, TTFXPipelines.setup(pipeline).withTexture(SAMPLER, texture).createRenderSetup()));
     }
 
     private static RenderType endPortal(String name, RenderPipeline pipeline) {
-        return RenderType.create(name, RenderSetup.builder(pipeline).withTexture(SAMPLER, AbstractEndPortalRenderer.END_PORTAL_LOCATION)
+        return RenderType.create(name, TTFXPipelines.setup(pipeline).withTexture(SAMPLER, AbstractEndPortalRenderer.END_PORTAL_LOCATION)
                 .withTexture(SECOND_SAMPLER, AbstractEndPortalRenderer.END_PORTAL_LOCATION).createRenderSetup());
     }
 
     @SubscribeEvent
     public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(DIOPTRA_PIPELINE);
-        event.registerPipeline(WARD_RUNES_PIPELINE);
-        event.registerPipeline(ARCHITECT_PIPELINE);
+        TTFXPipelines.register(event, DIOPTRA_PIPELINE);
+        TTFXPipelines.register(event, WARD_RUNES_PIPELINE);
+        TTFXPipelines.register(event, ARCHITECT_PIPELINE);
     }
 }

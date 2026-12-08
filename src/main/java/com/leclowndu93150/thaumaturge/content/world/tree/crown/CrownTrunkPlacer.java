@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
@@ -68,9 +68,9 @@ public final class CrownTrunkPlacer extends TrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeConfiguration config) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int treeHeight, BlockPos origin, TreeFeature config) {
         List<FoliagePlacer.FoliageAttachment> attachments = new ArrayList<>();
-        Block leaves = config.foliageProvider.getState(level, random, origin).getBlock();
+        Block leaves = config.foliageProvider().value().getState(level, random, origin).getBlock();
         int height = clearHeight(level, origin, treeHeight, leaves);
         if (height == INVALID_HEIGHT) {
             return attachments;
@@ -153,7 +153,7 @@ public final class CrownTrunkPlacer extends TrunkPlacer {
         return span <= 0.0 ? 0.0 : SHRINK_FACTOR * Math.sqrt(span);
     }
 
-    private void placeLimbs(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, TreeConfiguration config, BlockPos base, int height, List<CrownNode> nodes, List<FoliagePlacer.FoliageAttachment> attachments) {
+    private void placeLimbs(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, TreeFeature config, BlockPos base, int height, List<CrownNode> nodes, List<FoliagePlacer.FoliageAttachment> attachments) {
         for (CrownNode node : nodes) {
             if (node.branchFootY() - base.getY() < LIMB_FLOOR_FRACTION * height) {
                 continue;
@@ -169,7 +169,7 @@ public final class CrownTrunkPlacer extends TrunkPlacer {
         }
     }
 
-    private void placeColumn(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, TreeConfiguration config, BlockPos base, int fromOffset, int toOffset) {
+    private void placeColumn(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, TreeFeature config, BlockPos base, int fromOffset, int toOffset) {
         int width = shape.trunkWidth();
         boolean wideTrunk = width == TrunkQuadrant.TRUNK_WIDTH;
         for (int y = fromOffset; y <= toOffset; y++) {
@@ -182,11 +182,11 @@ public final class CrownTrunkPlacer extends TrunkPlacer {
         }
     }
 
-    private void placeLog(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, TreeConfiguration config, BlockPos pos, Direction.Axis axis, @Nullable TrunkQuadrant quadrant) {
+    private void placeLog(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, TreeFeature config, BlockPos pos, Direction.Axis axis, @Nullable TrunkQuadrant quadrant) {
         if (level.isOutsideBuildHeight(pos) || !CrownRule.canHostLog(level.getBlockState(pos))) {
             return;
         }
-        BlockState log = config.trunkProvider.getState(level, random, pos);
+        BlockState log = config.trunkProvider().value().getState(level, random, pos);
         if (log.hasProperty(RotatedPillarBlock.AXIS)) {
             log = log.setValue(RotatedPillarBlock.AXIS, axis);
         }

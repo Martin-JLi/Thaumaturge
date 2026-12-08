@@ -86,7 +86,7 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic, 
         int iconColor = state.filterColor;
         poseStack.pushPose();
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(yawOf(state.facing)));
+        poseStack.rotate(Axis.YP.rotationDegrees(yawOf(state.facing)));
         poseStack.translate(0.0F, CENTER, -LABEL_DISTANCE);
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(LABEL_TEXTURE), (pose, buffer) -> writeSquare(pose, buffer, LABEL_HALF, UPRIGHT, WHITE, light));
         if (icon != null) {

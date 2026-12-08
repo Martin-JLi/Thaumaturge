@@ -9,7 +9,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.Holder;
@@ -25,9 +24,9 @@ import org.jspecify.annotations.Nullable;
  * that should ignore the player. The {@code missing} methods draw the unknown-aspect placeholder
  * for an aspect id that is not in the registry.
  *
- * <p>World drawing comes in two forms: {@code submit} methods for 26.1 block entity and entity
- * renderers, which queue the icon on a {@link SubmitNodeCollector}, and {@code render} methods
- * that write straight to a {@link MultiBufferSource}. Billboards face the main camera. The
+ * <p>World drawing uses the {@code submit} methods, which queue the icon on a
+ * {@link SubmitNodeCollector} (block entity and entity renderers, or a level submit hook).
+ * Billboards face the main camera. The
  * implementation is bound at client setup by Thaumaturge via {@link #bind(Bindings)}; addons must
  * not call {@code bind}.
  *
@@ -180,54 +179,6 @@ public final class AspectRendering {
     }
 
     /**
-     * Draws a camera-facing aspect icon at the pose origin into a buffer source, using the client
-     * player's knowledge.
-     *
-     * @param poseStack   the pose stack, positioned at the icon's centre
-     * @param buffers     the buffer source
-     * @param aspect      the aspect
-     * @param scale       the icon's width in blocks
-     * @param alpha       the opacity, zero to one
-     * @param monochrome  whether to draw it grey
-     * @param packedLight the packed light
-     * @param blend       how the icon blends
-     */
-    public static void renderBillboard(PoseStack poseStack, MultiBufferSource buffers, Holder<IAspect> aspect, float scale, float alpha, boolean monochrome, int packedLight, BlendMode blend) {
-        renderBillboard(poseStack, buffers, aspect, scale, alpha, monochrome, packedLight, blend, AspectKnowledgeAccess.of(aspect));
-    }
-
-    /**
-     * Draws a camera-facing aspect icon at the pose origin into a buffer source.
-     *
-     * @param poseStack   the pose stack, positioned at the icon's centre
-     * @param buffers     the buffer source
-     * @param aspect      the aspect
-     * @param scale       the icon's width in blocks
-     * @param alpha       the opacity, zero to one
-     * @param monochrome  whether to draw it grey
-     * @param packedLight the packed light
-     * @param blend       how the icon blends
-     * @param knowledge   how much of the aspect to reveal
-     */
-    public static void renderBillboard(PoseStack poseStack, MultiBufferSource buffers, Holder<IAspect> aspect, float scale, float alpha, boolean monochrome, int packedLight, BlendMode blend, AspectKnowledge knowledge) {
-        renderFacingCamera(poseStack, buffers, scale, renderType(aspect, knowledge, blend), (pose, buffer) -> renderQuad(pose, buffer, aspect, knowledge, alpha, monochrome, packedLight));
-    }
-
-    /**
-     * Draws a camera-facing unknown-aspect placeholder at the pose origin into a buffer source.
-     *
-     * @param poseStack   the pose stack, positioned at the icon's centre
-     * @param buffers     the buffer source
-     * @param scale       the icon's width in blocks
-     * @param alpha       the opacity, zero to one
-     * @param packedLight the packed light
-     * @param blend       how the icon blends
-     */
-    public static void renderMissingBillboard(PoseStack poseStack, MultiBufferSource buffers, float scale, float alpha, int packedLight, BlendMode blend) {
-        renderFacingCamera(poseStack, buffers, scale, missingRenderType(blend), (pose, buffer) -> renderMissingQuad(pose, buffer, alpha, packedLight));
-    }
-
-    /**
      * Binds the implementation. Called once at client setup by Thaumaturge; addons must not call
      * this.
      *
@@ -240,17 +191,9 @@ public final class AspectRendering {
 
     private static void submitFacingCamera(PoseStack poseStack, SubmitNodeCollector collector, float scale, RenderType renderType, SubmitNodeCollector.CustomGeometryRenderer quad) {
         poseStack.pushPose();
-        poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
+        poseStack.rotate(Minecraft.getInstance().gameRenderer.mainCamera().rotation());
         poseStack.scale(scale, scale, scale);
         collector.submitCustomGeometry(poseStack, renderType, quad);
-        poseStack.popPose();
-    }
-
-    private static void renderFacingCamera(PoseStack poseStack, MultiBufferSource buffers, float scale, RenderType renderType, SubmitNodeCollector.CustomGeometryRenderer quad) {
-        poseStack.pushPose();
-        poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
-        poseStack.scale(scale, scale, scale);
-        quad.render(poseStack.last(), buffers.getBuffer(renderType));
         poseStack.popPose();
     }
 

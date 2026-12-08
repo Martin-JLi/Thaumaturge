@@ -8,7 +8,6 @@ import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintBlooms;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintEcology;
 import com.leclowndu93150.thaumaturge.content.taint.effect.FluxTaintExposure;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -42,7 +41,6 @@ import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintBiomeManager;
 
 public final class BlockTaintFibre extends Block implements ITaintBlock {
-    public static final MapCodec<BlockTaintFibre> CODEC = simpleCodec(BlockTaintFibre::new);
     private static final String GROWTH_PREFIX = "growth";
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
     public static final BooleanProperty EAST = BlockStateProperties.EAST;
@@ -93,11 +91,6 @@ public final class BlockTaintFibre extends Block implements ITaintBlock {
             case Z -> direction == Direction.SOUTH ? SOUTH : NORTH;
             case Y -> direction == Direction.UP ? UP : DOWN;
         };
-    }
-
-    @Override
-    public MapCodec<BlockTaintFibre> codec() {
-        return CODEC;
     }
 
     @Override

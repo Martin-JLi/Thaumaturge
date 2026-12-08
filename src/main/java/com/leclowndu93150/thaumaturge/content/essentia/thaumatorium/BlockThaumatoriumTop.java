@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.essentia.thaumatorium;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -23,8 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockThaumatoriumTop extends BaseEntityBlock {
-    public static final MapCodec<BlockThaumatoriumTop> CODEC = simpleCodec(BlockThaumatoriumTop::new);
-
     private static final Map<Direction, VoxelShape> SHAPES = lowered();
 
     public BlockThaumatoriumTop(BlockBehaviour.Properties properties) {
@@ -37,11 +34,6 @@ public final class BlockThaumatoriumTop extends BaseEntityBlock {
             lowered.put(facing, BlockThaumatorium.shapeFacing(facing).move(0.0, -1.0, 0.0));
         }
         return lowered;
-    }
-
-    @Override
-    protected MapCodec<BlockThaumatoriumTop> codec() {
-        return CODEC;
     }
 
     @Override

@@ -6,13 +6,13 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.KeyTagProvider;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.VillagerTradeTags;
 import net.minecraft.world.item.trading.VillagerTrade;
 
-public final class TTVillagerTradeTagsProvider extends KeyTagProvider<VillagerTrade> {
+public final class TTVillagerTradeTagsProvider extends TagsProvider<VillagerTrade> {
     public TTVillagerTradeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.VILLAGER_TRADE, lookupProvider, TTIds.MODID);
+        super(output, Registries.VILLAGER_TRADE, lookupProvider);
     }
 
     @Override

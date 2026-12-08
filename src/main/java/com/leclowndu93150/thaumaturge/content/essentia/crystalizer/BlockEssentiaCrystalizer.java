@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.crystalizer;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
-    public static final MapCodec<BlockEssentiaCrystalizer> CODEC = simpleCodec(BlockEssentiaCrystalizer::new);
     private static final VoxelShape BODY = Shapes.or(Block.box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0), Block.box(2.0, 1.0, 2.0, 14.0, 3.0, 14.0), Block.box(5.0, 3.0, 5.0, 11.0, 10.0, 11.0),
             Block.box(4.0, 4.0, 4.0, 12.0, 5.0, 12.0), Block.box(4.0, 8.0, 4.0, 12.0, 9.0, 12.0), Block.box(3.0, 10.0, 3.0, 13.0, 11.0, 13.0), Block.box(3.0, 11.0, 3.0, 4.0, 14.0, 4.0),
             Block.box(12.0, 11.0, 3.0, 13.0, 14.0, 4.0), Block.box(3.0, 11.0, 12.0, 4.0, 14.0, 13.0), Block.box(12.0, 11.0, 12.0, 13.0, 14.0, 13.0));
@@ -37,11 +35,6 @@ public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
     public BlockEssentiaCrystalizer(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.FACING, Direction.DOWN));
-    }
-
-    @Override
-    protected MapCodec<BlockEssentiaCrystalizer> codec() {
-        return CODEC;
     }
 
     @Override

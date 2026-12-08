@@ -30,7 +30,7 @@ public final class WardedChampionTrait extends AbstractChampionTrait {
 
     @Override
     public void tick(LivingEntity mob) {
-        boolean ready = mob.invulnerableTime <= 0 && mob.tickCount % REGENERATION_INTERVAL == 0;
+        boolean ready = mob.damageCooldownTime <= 0 && mob.tickCount % REGENERATION_INTERVAL == 0;
         float current = mob.getAbsorptionAmount();
         if (ready && current < ward(mob)) {
             mob.setAbsorptionAmount(current + REGENERATION_AMOUNT);

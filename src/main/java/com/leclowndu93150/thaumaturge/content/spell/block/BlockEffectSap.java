@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.spell.block;
 import com.leclowndu93150.thaumaturge.api.entity.ThaumaturgeEntityTypeTags;
 import com.leclowndu93150.thaumaturge.content.particle.SparkParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -43,15 +42,8 @@ public final class BlockEffectSap extends Block {
     private static final float HUM_VOLUME = 0.25F;
     private static final float HUM_PITCH_SPREAD = 0.2F;
 
-    public static final MapCodec<BlockEffectSap> CODEC = simpleCodec(BlockEffectSap::new);
-
     public BlockEffectSap(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockEffectSap> codec() {
-        return CODEC;
     }
 
     @Override

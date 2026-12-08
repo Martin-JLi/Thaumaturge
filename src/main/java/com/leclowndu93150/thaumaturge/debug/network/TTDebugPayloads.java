@@ -1,10 +1,10 @@
 package com.leclowndu93150.thaumaturge.debug.network;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.event.RegisterPayloadHandlersEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.network.registration.PayloadRegistrar;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class TTDebugPayloads {

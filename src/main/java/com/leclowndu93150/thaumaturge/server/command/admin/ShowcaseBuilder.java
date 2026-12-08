@@ -173,7 +173,7 @@ final class ShowcaseBuilder {
         for (int i = 0; i < items.size(); i++) {
             ItemFrame frame = new ItemFrame(level, at(WALL_BORDER + i % frameColumns, wallRow - 1, frameRows - i / frameColumns), facing);
             frame.setItem(new ItemStack(items.get(i)), false);
-            frame.setInvulnerable(true);
+            frame.setPermanentlyInvulnerable(true);
             level.addFreshEntity(frame);
         }
     }

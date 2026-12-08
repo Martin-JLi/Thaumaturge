@@ -33,9 +33,9 @@ public final class TaintOverlayLayer<S extends LivingEntityRenderState, M extend
             return;
         }
         RenderType skinType = skin.replacesBase() ? model.renderType(skin.texture()) : RenderTypes.entityTranslucent(skin.texture());
-        collector.order(SKIN_ORDER).submitModel(model, state, poseStack, skinType, lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), NO_TINT, null, state.outlineColor, null);
+        collector.order(SKIN_ORDER).submitModel(model, state, poseStack, skinType, lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), NO_TINT, null, state.outlineColor);
         if (skin.glow() != null) {
-            collector.order(GLOW_ORDER).submitModel(model, state, poseStack, RenderTypes.eyes(skin.glow()), lightCoords, OverlayTexture.NO_OVERLAY, NO_TINT, null, state.outlineColor, null);
+            collector.order(GLOW_ORDER).submitModel(model, state, poseStack, RenderTypes.eyes(skin.glow()), lightCoords, OverlayTexture.NO_OVERLAY, NO_TINT, null, state.outlineColor);
         }
     }
 }

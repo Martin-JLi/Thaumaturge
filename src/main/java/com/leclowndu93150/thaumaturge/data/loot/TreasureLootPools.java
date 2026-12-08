@@ -1,5 +1,12 @@
 package com.leclowndu93150.thaumaturge.data.loot;
 
+import net.minecraft.core.HolderGetter;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import com.leclowndu93150.thaumaturge.content.item.PrimordialPearlItem;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
@@ -16,9 +23,6 @@ import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunctio
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction;
 import net.minecraft.world.level.storage.loot.functions.SetPotionFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public final class TreasureLootPools {
     public static final int COMMON = 0;
@@ -30,7 +34,7 @@ public final class TreasureLootPools {
 
     private TreasureLootPools() {}
 
-    public static LootPool.Builder treasurePool(HolderLookup.Provider registries, int rarity, NumberProvider rolls) {
+    public static LootPool.Builder treasurePool(HolderGetter<Enchantment> enchantments, int rarity, Holder<ContextIntProvider> rolls) {
         LootPool.Builder pool = LootPool.lootPool().setRolls(rolls);
         pool.add(nugget(rarity));
         pool.add(counted(TTItems.SALIS_MUNDUS.get(), 1, 3 + rarity * 3));
@@ -44,7 +48,7 @@ public final class TreasureLootPools {
         pool.add(counted(Items.EXPERIENCE_BOTTLE, 1, 5 * (1 << rarity)));
         pool.add(counted(Items.ENCHANTED_GOLDEN_APPLE, 1, 1 + rarity));
         pool.add(counted(Items.GOLDEN_APPLE, 1, 3 + rarity * 3));
-        pool.add(LootItem.lootTableItem(Items.BOOK).setWeight(10).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, UniformGenerator.between(5.0F, 5.0F + rarity * 13.0F))));
+        pool.add(LootItem.lootTableItem(Items.BOOK).setWeight(10).apply(EnchantWithLevelsFunction.enchantWithLevels(enchantments, ContextIntProviders.between(5, 5 + rarity * 13))));
         switch (rarity) {
             case COMMON -> pool.add(pearl(1, 7));
             case UNCOMMON -> {
@@ -73,7 +77,7 @@ public final class TreasureLootPools {
     }
 
     private static LootPoolEntryContainer.Builder<?> counted(ItemLike item, int count, int weight) {
-        return LootItem.lootTableItem(item).setWeight(weight).apply(SetItemCountFunction.setCount(ConstantValue.exactly(count)));
+        return LootItem.lootTableItem(item).setWeight(weight).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(count)));
     }
 
     private static LootPoolEntryContainer.Builder<?> nugget(int rarity) {
@@ -86,6 +90,7 @@ public final class TreasureLootPools {
     }
 
     private static LootPoolEntryContainer.Builder<?> pearl(int weight, int damage) {
-        return LootItem.lootTableItem(TTItems.PRIMORDIAL_PEARL.get()).setWeight(weight).apply(SetItemDamageFunction.setDamage(ConstantValue.exactly((float) damage / PrimordialPearlItem.MAX_DAMAGE)));
+        return LootItem.lootTableItem(TTItems.PRIMORDIAL_PEARL.get()).setWeight(weight)
+                .apply(SetItemDamageFunction.setDamage(ContextFloatProviders.exactly((float) damage / PrimordialPearlItem.MAX_DAMAGE)));
     }
 }

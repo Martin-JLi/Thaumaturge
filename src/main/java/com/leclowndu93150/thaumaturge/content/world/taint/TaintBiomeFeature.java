@@ -1,13 +1,13 @@
 package com.leclowndu93150.thaumaturge.content.world.taint;
 
-import net.neoforged.neoforge.event.EventHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeGenerator;
 import com.leclowndu93150.thaumaturge.content.entity.EntityTaintacle;
 import com.leclowndu93150.thaumaturge.content.taint.block.BlockTaintFibre;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
@@ -18,30 +18,40 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import org.jspecify.annotations.Nullable;
 
-public final class TaintBiomeFeature extends Feature<TaintBiomeConfig> {
+public final class TaintBiomeFeature implements Feature {
     private static final int PLACE_FLAGS = Block.UPDATE_CLIENTS;
     private static final int CHUNK_WIDTH = 16;
     private static final int CHUNK_CENTER_QUART = 2;
     private static final float FULL_TURN = 360.0F;
 
-    public TaintBiomeFeature(Codec<TaintBiomeConfig> codec) {
-        super(codec);
+    public static final MapCodec<TaintBiomeFeature> CODEC = TaintBiomeConfig.CODEC.xmap(TaintBiomeFeature::new, TaintBiomeFeature::config);
+
+    private final TaintBiomeConfig config;
+
+    public TaintBiomeFeature(TaintBiomeConfig config) {
+        this.config = config;
+    }
+
+    public TaintBiomeConfig config() {
+        return this.config;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<TaintBiomeConfig> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        TaintBiomeConfig config = context.config();
-        ChunkPos chunk = ChunkPos.containing(context.origin());
+    public MapCodec<TaintBiomeFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        ChunkPos chunk = ChunkPos.containing(origin);
         boolean any = false;
         int blobs = random.nextInt(config.maxCrustBlobs() + 1);
         for (int i = 0; i < blobs; i++) {
@@ -157,16 +167,16 @@ public final class TaintBiomeFeature extends Feature<TaintBiomeConfig> {
 
     private static boolean isLandmarkChunk(WorldGenLevel level, ChunkPos chunk, int radius) {
         BiomeSource source = level.getLevel().getChunkSource().getGenerator().getBiomeSource();
-        Climate.Sampler sampler = level.getLevel().getChunkSource().randomState().sampler();
+        BiomeResolver resolver = source.createUncachedResolver(level.getLevel().getChunkSource().randomState());
         int quartY = QuartPos.fromBlock(level.getSeaLevel());
-        if (!isNaturallyTainted(source, sampler, chunk.x(), chunk.z(), quartY)) {
+        if (!isNaturallyTainted(resolver, chunk.x(), chunk.z(), quartY)) {
             return false;
         }
         long seed = level.getSeed();
         long own = mix(seed, chunk.x(), chunk.z());
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
-                if ((dx != 0 || dz != 0) && Long.compareUnsigned(mix(seed, chunk.x() + dx, chunk.z() + dz), own) < 0 && isNaturallyTainted(source, sampler, chunk.x() + dx, chunk.z() + dz, quartY)) {
+                if ((dx != 0 || dz != 0) && Long.compareUnsigned(mix(seed, chunk.x() + dx, chunk.z() + dz), own) < 0 && isNaturallyTainted(resolver, chunk.x() + dx, chunk.z() + dz, quartY)) {
                     return false;
                 }
             }
@@ -174,8 +184,8 @@ public final class TaintBiomeFeature extends Feature<TaintBiomeConfig> {
         return true;
     }
 
-    private static boolean isNaturallyTainted(BiomeSource source, Climate.Sampler sampler, int chunkX, int chunkZ, int quartY) {
-        return source.getNoiseBiome(QuartPos.fromSection(chunkX) + CHUNK_CENTER_QUART, quartY, QuartPos.fromSection(chunkZ) + CHUNK_CENTER_QUART, sampler).is(TTBiomeTags.IS_TAINTED);
+    private static boolean isNaturallyTainted(BiomeResolver resolver, int chunkX, int chunkZ, int quartY) {
+        return resolver.getNoiseBiome(QuartPos.fromSection(chunkX) + CHUNK_CENTER_QUART, quartY, QuartPos.fromSection(chunkZ) + CHUNK_CENTER_QUART).is(TTBiomeTags.IS_TAINTED);
     }
 
     private static long mix(long seed, int x, int z) {

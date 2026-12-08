@@ -3,7 +3,7 @@ package com.leclowndu93150.thaumaturge.api.essentia;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import net.minecraft.core.Holder;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 /**
  * An essentia storage block seen from one side: its contents can be listed, and essentia can be

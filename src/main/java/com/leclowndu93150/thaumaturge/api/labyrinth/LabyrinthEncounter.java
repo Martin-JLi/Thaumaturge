@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.RegistryFileCodec;
+import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.resources.ResourceKey;
 
 /**
@@ -32,7 +32,7 @@ public interface LabyrinthEncounter {
     /**
      * Reference codec: accepts an encounter id or an inline encounter.
      */
-    Codec<Holder<LabyrinthEncounter>> CODEC = RegistryFileCodec.create(REGISTRY_KEY, DIRECT_CODEC);
+    Codec<Holder<LabyrinthEncounter>> CODEC = RegistryFileCodec.create(REGISTRY_KEY, DIRECT_CODEC, true);
 
     /**
      * @return the registered type of this encounter

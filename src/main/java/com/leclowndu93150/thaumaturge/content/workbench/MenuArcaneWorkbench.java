@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.recipe.ArcaneCraftingTransaction;
 import com.leclowndu93150.thaumaturge.api.recipe.ArcaneWorkbenchContext;
 import com.leclowndu93150.thaumaturge.api.recipe.IArcaneCraftingStore;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneCraftingInput;
 import com.leclowndu93150.thaumaturge.content.research.ResearchProgressionEvents;
@@ -34,9 +35,10 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.transaction.RootCommitJournal;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.RootCommitJournal;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.Transaction;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public final class MenuArcaneWorkbench extends AbstractContainerMenu {
@@ -285,7 +287,7 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
         if (!level.getBlockState(pos).is(TTBlocks.ARCANE_WORKBENCH)) {
             return false;
         }
-        return user.distanceToSqr(pos.getCenter()) <= VALID_DISTANCE_SQUARED;
+        return user.distanceToSqr(Vec3.atCenterOf(pos)) <= VALID_DISTANCE_SQUARED;
     }
 
     @Override
@@ -423,7 +425,7 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
         }
         resultSlot.onQuickCraft(remainder, crafted);
         if (!remainder.isEmpty()) {
-            clicker.drop(remainder, false);
+            EntityActions.drop(clicker, remainder, false);
         }
         resultSlot.onTake(clicker, crafted);
         return crafted.copy();

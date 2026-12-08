@@ -11,7 +11,7 @@ import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
 import com.leclowndu93150.thaumaturge.client.item.TintedGuiItems;
 import com.leclowndu93150.thaumaturge.client.screen.TTScreenTextures;
 import com.leclowndu93150.thaumaturge.client.screen.casters.SpellPartIcons;
-import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import java.util.List;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;

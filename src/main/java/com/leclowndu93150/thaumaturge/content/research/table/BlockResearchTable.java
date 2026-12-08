@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.research.table;
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,8 +35,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockResearchTable extends BaseEntityBlock {
-    public static final MapCodec<BlockResearchTable> CODEC = simpleCodec(BlockResearchTable::new);
-
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<ResearchTablePart> PART = EnumProperty.create("part", ResearchTablePart.class);
 
@@ -51,11 +48,6 @@ public final class BlockResearchTable extends BaseEntityBlock {
     public BlockResearchTable(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, ResearchTablePart.MAIN));
-    }
-
-    @Override
-    protected MapCodec<BlockResearchTable> codec() {
-        return CODEC;
     }
 
     @Override

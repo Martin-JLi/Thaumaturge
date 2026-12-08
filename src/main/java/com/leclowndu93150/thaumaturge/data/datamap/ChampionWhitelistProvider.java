@@ -1,13 +1,14 @@
 package com.leclowndu93150.thaumaturge.data.datamap;
 
 import com.leclowndu93150.thaumaturge.content.entity.champion.ChampionDataMaps;
+import net.minecraft.world.entity.EntityTypes;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.neoforge.common.data.DataMapProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.DataMapProvider;
 
 public final class ChampionWhitelistProvider extends DataMapProvider {
     public ChampionWhitelistProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -22,17 +23,17 @@ public final class ChampionWhitelistProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         Builder<Integer, EntityType<?>> b = builder(ChampionDataMaps.CHAMPION_WHITELIST);
-        add(b, EntityType.ZOMBIE, 0);
-        add(b, EntityType.HUSK, 0);
-        add(b, EntityType.DROWNED, 0);
-        add(b, EntityType.ZOMBIE_VILLAGER, 0);
-        add(b, EntityType.ZOMBIFIED_PIGLIN, 0);
-        add(b, EntityType.SPIDER, 0);
-        add(b, EntityType.CAVE_SPIDER, 0);
-        add(b, EntityType.BLAZE, 0);
-        add(b, EntityType.ENDERMAN, 0);
-        add(b, EntityType.SKELETON, 0);
-        add(b, EntityType.WITCH, 1);
+        add(b, EntityTypes.ZOMBIE, 0);
+        add(b, EntityTypes.HUSK, 0);
+        add(b, EntityTypes.DROWNED, 0);
+        add(b, EntityTypes.ZOMBIE_VILLAGER, 0);
+        add(b, EntityTypes.ZOMBIFIED_PIGLIN, 0);
+        add(b, EntityTypes.SPIDER, 0);
+        add(b, EntityTypes.CAVE_SPIDER, 0);
+        add(b, EntityTypes.BLAZE, 0);
+        add(b, EntityTypes.ENDERMAN, 0);
+        add(b, EntityTypes.SKELETON, 0);
+        add(b, EntityTypes.WITCH, 1);
         add(b, TTEntities.BRAINY_ZOMBIE.get(), 0);
         add(b, TTEntities.BRAINY_DROWNED.get(), 0);
         add(b, TTEntities.BRAINY_HUSK.get(), 0);

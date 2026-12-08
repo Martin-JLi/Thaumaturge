@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.infernalfurnace;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -12,6 +11,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -43,7 +43,6 @@ import org.jspecify.annotations.Nullable;
 public class BlockInfernalFurnace extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    private static final MapCodec<BlockInfernalFurnace> CODEC = simpleCodec(BlockInfernalFurnace::new);
     private static final VoxelShape COLLISION = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
     private static final VoxelShape OCCLUSION = Shapes.box(-1.0, -1.0, -1.0, 2.0, 2.0, 2.0);
     private static final int SHELL_RADIUS = 1;
@@ -63,11 +62,6 @@ public class BlockInfernalFurnace extends BaseEntityBlock {
     public BlockInfernalFurnace(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -197,7 +191,7 @@ public class BlockInfernalFurnace extends BaseEntityBlock {
     }
 
     private static void spawnBlaze(ServerLevelAccessor level, BlockPos furnacePos) {
-        Mob blaze = EntityType.BLAZE.create(level.getLevel(), EntitySpawnReason.TRIGGERED);
+        Mob blaze = EntityTypes.BLAZE.create(level.getLevel(), EntitySpawnReason.TRIGGERED);
         if (blaze == null) {
             return;
         }

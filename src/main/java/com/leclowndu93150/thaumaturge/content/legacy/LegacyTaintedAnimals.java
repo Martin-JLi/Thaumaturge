@@ -11,15 +11,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public final class LegacyTaintedAnimals {
-    private static final List<Replacement> REPLACEMENTS = List.of(new Replacement(TTEntities.LEGACY_TAINT_CHICKEN, () -> EntityType.CHICKEN),
-            new Replacement(TTEntities.LEGACY_TAINT_PIG, () -> EntityType.PIG), new Replacement(TTEntities.LEGACY_TAINT_SHEEP, () -> EntityType.SHEEP));
+    private static final List<Replacement> REPLACEMENTS = List.of(new Replacement(TTEntities.LEGACY_TAINT_CHICKEN, () -> EntityTypes.CHICKEN),
+            new Replacement(TTEntities.LEGACY_TAINT_PIG, () -> EntityTypes.PIG), new Replacement(TTEntities.LEGACY_TAINT_SHEEP, () -> EntityTypes.SHEEP));
 
     private LegacyTaintedAnimals() {}
 

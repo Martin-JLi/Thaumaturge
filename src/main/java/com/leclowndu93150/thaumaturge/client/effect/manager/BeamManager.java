@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.effect.manager;
 
+import com.leclowndu93150.thaumaturge.client.effect.TTWorldSubmits;
 import com.leclowndu93150.thaumaturge.client.effect.geometry.BeamSpriteQuad;
 import com.leclowndu93150.thaumaturge.client.effect.geometry.PolyCone;
 import com.leclowndu93150.thaumaturge.client.effect.instance.ArcInstance;
@@ -16,9 +17,9 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -97,15 +98,14 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
     }
 
     @Override
-    public void renderAll(PoseStack poseStack, Camera camera, float partialTick) {
+    public void renderAll(SubmitNodeCollector collector, Camera camera, float partialTick) {
         if (ARCS.isEmpty() && BOLTS.isEmpty() && BEAMS.isEmpty()) {
             return;
         }
-        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         Vec3 cameraPos = camera.position();
-        renderArcs(poseStack, buffers, cameraPos, partialTick);
-        renderBolts(poseStack, buffers, cameraPos, partialTick);
-        renderBeams(poseStack, buffers, camera, partialTick);
+        renderArcs(collector, List.copyOf(ARCS), cameraPos, partialTick);
+        renderBolts(collector, List.copyOf(BOLTS), cameraPos, partialTick);
+        renderBeams(collector, List.copyOf(BEAMS), camera, partialTick);
     }
 
     private static <I extends IFXInstance> void tickList(List<I> instances) {
@@ -119,13 +119,15 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
         }
     }
 
-    private static void renderArcs(PoseStack poseStack, MultiBufferSource.BufferSource buffers, Vec3 cameraPos, float partialTick) {
-        if (ARCS.isEmpty()) {
+    private static void renderArcs(OrderedSubmitNodeCollector collector, List<ArcInstance> arcs, Vec3 cameraPos, float partialTick) {
+        if (arcs.isEmpty()) {
             return;
         }
-        RenderType type = ArcRenderType.RENDER_TYPE;
-        VertexConsumer consumer = buffers.getBuffer(type);
-        for (ArcInstance arc : ARCS) {
+        TTWorldSubmits.afterTerrain(collector, ArcRenderType.RENDER_TYPE, (unused, consumer) -> drawArcs(new PoseStack(), consumer, arcs, cameraPos, partialTick));
+    }
+
+    private static void drawArcs(PoseStack poseStack, VertexConsumer consumer, List<ArcInstance> arcs, Vec3 cameraPos, float partialTick) {
+        for (ArcInstance arc : arcs) {
             float alpha = arc.alpha(partialTick);
             if (alpha <= 0.0F) {
                 continue;
@@ -135,7 +137,6 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
             drawArc(consumer, poseStack.last().pose(), arc, alpha);
             poseStack.popPose();
         }
-        buffers.endBatch(type);
     }
 
     private static void drawArc(VertexConsumer consumer, Matrix4f matrix, ArcInstance arc, float alpha) {
@@ -156,13 +157,15 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
         }
     }
 
-    private static void renderBolts(PoseStack poseStack, MultiBufferSource.BufferSource buffers, Vec3 cameraPos, float partialTick) {
-        if (BOLTS.isEmpty()) {
+    private static void renderBolts(OrderedSubmitNodeCollector collector, List<BoltInstance> bolts, Vec3 cameraPos, float partialTick) {
+        if (bolts.isEmpty()) {
             return;
         }
-        RenderType type = BoltRenderType.RENDER_TYPE;
-        VertexConsumer consumer = buffers.getBuffer(type);
-        for (BoltInstance bolt : BOLTS) {
+        TTWorldSubmits.afterTerrain(collector, BoltRenderType.RENDER_TYPE, (unused, consumer) -> drawBolts(new PoseStack(), consumer, bolts, cameraPos, partialTick));
+    }
+
+    private static void drawBolts(PoseStack poseStack, VertexConsumer consumer, List<BoltInstance> bolts, Vec3 cameraPos, float partialTick) {
+        for (BoltInstance bolt : bolts) {
             List<BoltInstance.PathStep> path = bolt.computePath(partialTick);
             if (path.size() < MIN_BOLT_POINTS) {
                 continue;
@@ -192,35 +195,36 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
             PolyCone.render(poseStack, consumer, points, colours, radii, 0, BOLT_TEX_SLICE, 0.0F);
             poseStack.popPose();
         }
-        buffers.endBatch(type);
     }
 
-    private static void renderBeams(PoseStack poseStack, MultiBufferSource.BufferSource buffers, Camera camera, float partialTick) {
-        if (BEAMS.isEmpty()) {
+    private static void renderBeams(OrderedSubmitNodeCollector collector, List<BeamInstance> beams, Camera camera, float partialTick) {
+        if (beams.isEmpty()) {
             return;
         }
         Vec3 cameraPos = camera.position();
         for (int slot = 0; slot < TRUNK_SLOTS; slot++) {
+            int trunk = slot;
             RenderType type = BeamRenderType.trunkForType(slot);
-            VertexConsumer consumer = buffers.getBuffer(type);
-            for (BeamInstance beam : BEAMS) {
-                if (trunkSlot(beam) == slot) {
-                    drawTrunk(poseStack, consumer, cameraPos, beam, partialTick);
+            TTWorldSubmits.afterTerrain(collector, type, (unused, consumer) -> {
+                PoseStack poseStack = new PoseStack();
+                for (BeamInstance beam : beams) {
+                    if (trunkSlot(beam) == trunk) {
+                        drawTrunk(poseStack, consumer, cameraPos, beam, partialTick);
+                    }
+                }
+            });
+        }
+        TTWorldSubmits.afterTerrain(collector, BeamRenderType.NODE_TYPE, (unused, nodeConsumer) -> {
+            PoseStack poseStack = new PoseStack();
+            for (BeamInstance beam : beams) {
+                if (beam.withSource()) {
+                    drawGlow(poseStack, nodeConsumer, camera, beam, partialTick);
+                }
+                if (beam.flareActive()) {
+                    drawImpactFlare(poseStack, nodeConsumer, camera, beam, partialTick);
                 }
             }
-            buffers.endBatch(type);
-        }
-        RenderType nodeType = BeamRenderType.NODE_TYPE;
-        VertexConsumer nodeConsumer = buffers.getBuffer(nodeType);
-        for (BeamInstance beam : BEAMS) {
-            if (beam.withSource()) {
-                drawGlow(poseStack, nodeConsumer, camera, beam, partialTick);
-            }
-            if (beam.flareActive()) {
-                drawImpactFlare(poseStack, nodeConsumer, camera, beam, partialTick);
-            }
-        }
-        buffers.endBatch(nodeType);
+        });
     }
 
     private static int trunkSlot(BeamInstance beam) {
@@ -242,11 +246,11 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
         float worldRotation = beam.worldRotation(partialTick);
         poseStack.pushPose();
         poseStack.translate(source.x - cameraPos.x, source.y - cameraPos.y, source.z - cameraPos.z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(beam.yawAt(partialTick) + YAW_FLIP_DEGREES));
-        poseStack.mulPose(Axis.XP.rotationDegrees(beam.pitchAt(partialTick) + PITCH_TURN_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(beam.yawAt(partialTick) + YAW_FLIP_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(beam.pitchAt(partialTick) + PITCH_TURN_DEGREES));
         for (int strip = 0; strip < STRIPS; strip++) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(worldRotation + STRIP_SPACING_DEGREES * (strip + 1)));
+            poseStack.rotate(Axis.YP.rotationDegrees(worldRotation + STRIP_SPACING_DEGREES * (strip + 1)));
             Matrix4f matrix = poseStack.last().pose();
             float sourceV = STRIP_V_BASE + scroll + (float) strip / STRIPS;
             float farV = sourceV + stripLength;

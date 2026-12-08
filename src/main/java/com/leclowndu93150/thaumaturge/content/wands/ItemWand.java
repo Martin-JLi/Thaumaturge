@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.effect.EffectDispatch;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.content.spell.casting.SpellCasting;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItem;
@@ -259,7 +260,7 @@ public class ItemWand extends Item implements ICaster, IArchitect, IChanneledIte
             return false;
         }
         if (level.isClientSide()) {
-            player.swing(hand);
+            EntityActions.swing(player, hand);
         } else if (!state.isAir()) {
             stack.set(TTDataComponents.PICKED_BLOCK.get(), state);
         }

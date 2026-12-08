@@ -1,5 +1,8 @@
 package com.leclowndu93150.thaumaturge.client.item;
 
+import com.leclowndu93150.thaumaturge.mixin.client.renderer.item.LayerRenderStateAccessor;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
+import java.util.ArrayList;
 import com.leclowndu93150.thaumaturge.mixin.client.renderer.item.ItemStackRenderStateAccessor;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.List;
@@ -32,7 +35,7 @@ public final class TintedGuiItems {
     }
 
     private static void tintLayer(ItemStackRenderState.LayerRenderState layer, int tint) {
-        List<BakedQuad> quads = layer.prepareQuadList();
+        List<BakedQuad> quads = new ArrayList<>(((LayerRenderStateAccessor) (Object) layer).thaumaturge$quads().all());
         IntList tints = layer.tintLayers();
         int highest = UNTINTED_INDEX;
         for (BakedQuad quad : quads) {
@@ -50,7 +53,8 @@ public final class TintedGuiItems {
             BakedQuad quad = quads.get(i);
             BakedQuad.MaterialInfo info = quad.materialInfo();
             if (info.tintIndex() == UNTINTED_INDEX) {
-                BakedQuad.MaterialInfo tinted = new BakedQuad.MaterialInfo(info.sprite(), info.layer(), info.itemRenderType(), plainSlot, info.shade(), info.lightEmission());
+                BakedQuad.MaterialInfo tinted = new BakedQuad.MaterialInfo(info.sprite(), info.layer(), info.itemRenderType(), info.itemGlintRenderType(), info.itemGlintSpecialRenderType(), plainSlot,
+                        info.shadeDirectionOverride(), info.lightEmission());
                 quads.set(i, new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(), quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(),
                         quad.direction(), tinted));
                 plainUsed = true;
@@ -58,6 +62,7 @@ public final class TintedGuiItems {
         }
         if (plainUsed) {
             tints.add(tint);
+            layer.setQuads(ItemQuads.split(quads));
         }
     }
 

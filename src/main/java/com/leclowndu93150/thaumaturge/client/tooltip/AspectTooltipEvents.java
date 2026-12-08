@@ -8,10 +8,10 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.RenderTooltipEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class AspectTooltipEvents {
@@ -33,7 +33,7 @@ public final class AspectTooltipEvents {
     }
 
     private static boolean isContainerScreenOpen() {
-        return Minecraft.getInstance().screen instanceof AbstractContainerScreen<?>;
+        return Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?>;
     }
 
     private static boolean shouldShowAspects() {

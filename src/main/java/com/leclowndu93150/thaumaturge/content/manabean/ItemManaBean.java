@@ -65,8 +65,8 @@ public final class ItemManaBean extends Item {
     }
 
     private static void applyEffect(ServerLevel level, ServerPlayer player, Holder<MobEffect> effect, RandomSource random) {
-        if (effect.value().isInstantenous()) {
-            effect.value().applyInstantenousEffect(level, null, null, player, INSTANT_EFFECT_AMPLIFIER, INSTANT_EFFECT_SCALE);
+        if (effect.value().isInstantaneous()) {
+            effect.value().applyInstantaneousEffect(level, null, null, player, INSTANT_EFFECT_AMPLIFIER, INSTANT_EFFECT_SCALE);
         } else {
             player.addEffect(new MobEffectInstance(effect, EFFECT_MIN_DURATION_TICKS + random.nextInt(EFFECT_DURATION_SPREAD_TICKS), EFFECT_AMPLIFIER));
         }

@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
@@ -87,11 +87,11 @@ public final class SilverwoodTrunkPlacer extends TrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int height, BlockPos origin, TreeConfiguration config) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> trunkSetter, RandomSource random, int height, BlockPos origin, TreeFeature config) {
         if (!siteAccepts(level, random, height, origin, config)) {
             return List.of();
         }
-        BlockState leaf = config.foliageProvider.getState(level, random, origin);
+        BlockState leaf = config.foliageProvider().value().getState(level, random, origin);
         List<FoliagePlacer.FoliageAttachment> cells = sowCrown(level, random, height, origin, leaf);
         LogSink sink = new LogSink(level, trunkSetter, random, config);
         raiseTrunk(sink, level, random, height, origin);
@@ -100,7 +100,7 @@ public final class SilverwoodTrunkPlacer extends TrunkPlacer {
         return cells;
     }
 
-    private boolean siteAccepts(WorldGenLevel level, RandomSource random, int height, BlockPos origin, TreeConfiguration config) {
+    private boolean siteAccepts(WorldGenLevel level, RandomSource random, int height, BlockPos origin, TreeFeature config) {
         boolean basicsPass = origin.getY() + height + CLEARANCE_ABOVE_TOP <= level.getMaxY() && hasClearance(level, height, origin) && level.getFluidState(origin).isEmpty()
                 && isPlantableSoil(level.getBlockState(origin.below()));
         if (!basicsPass) {
@@ -112,8 +112,8 @@ public final class SilverwoodTrunkPlacer extends TrunkPlacer {
         return true;
     }
 
-    private static Block trunkBlockOf(WorldGenLevel level, RandomSource random, BlockPos origin, TreeConfiguration config) {
-        return config.trunkProvider.getState(level, random, origin).getBlock();
+    private static Block trunkBlockOf(WorldGenLevel level, RandomSource random, BlockPos origin, TreeFeature config) {
+        return config.trunkProvider().value().getState(level, random, origin).getBlock();
     }
 
     private static boolean isPlantableSoil(BlockState soil) {
@@ -311,12 +311,12 @@ public final class SilverwoodTrunkPlacer extends TrunkPlacer {
         }
     }
 
-    private record LogSink(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random, TreeConfiguration config) {
+    private record LogSink(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random, TreeFeature config) {
         void place(BlockPos pos, Direction.Axis axis) {
             if (!canHold(this.level.getBlockState(pos))) {
                 return;
             }
-            BlockState log = this.config.trunkProvider.getState(this.level, this.random, pos);
+            BlockState log = this.config.trunkProvider().value().getState(this.level, this.random, pos);
             if (log.hasProperty(BlockStateProperties.AXIS)) {
                 log = log.setValue(BlockStateProperties.AXIS, axis);
             }

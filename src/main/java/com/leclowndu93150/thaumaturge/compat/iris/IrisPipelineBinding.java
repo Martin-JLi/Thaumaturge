@@ -2,9 +2,9 @@ package com.leclowndu93150.thaumaturge.compat.iris;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTRenderPipelines;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import java.util.Set;
 import net.irisshaders.iris.api.v0.IrisApi;
 import net.irisshaders.iris.api.v0.IrisProgram;
@@ -20,7 +20,7 @@ public final class IrisPipelineBinding {
 
     public static void bindModPipelines() {
         IrisApi iris = IrisApi.getInstance();
-        for (RenderPipeline pipeline : RenderPipelines.getStaticPipelines()) {
+        for (RenderPipeline pipeline : RenderPipelines.requiredPipelines()) {
             if (!TTIds.MODID.equals(pipeline.getLocation().getNamespace()) || OWN_SHADER.contains(pipeline)) {
                 continue;
             }
@@ -40,7 +40,7 @@ public final class IrisPipelineBinding {
     }
 
     private static @Nullable IrisProgram programFor(RenderPipeline pipeline) {
-        VertexFormat format = pipeline.getVertexFormat();
+        VertexFormat format = pipeline.getVertexFormatBinding(0);
         if (format == DefaultVertexFormat.PARTICLE) {
             return IrisProgram.PARTICLES_TRANSLUCENT;
         }

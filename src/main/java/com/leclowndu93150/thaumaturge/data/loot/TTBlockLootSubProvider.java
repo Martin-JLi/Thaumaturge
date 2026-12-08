@@ -1,5 +1,18 @@
 package com.leclowndu93150.thaumaturge.data.loot;
 
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import com.leclowndu93150.thaumaturge.platform.mixin.datagen.BlockLootSubProviderAccessor;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.BuiltInRegistries;
+import java.util.Map;
+import java.util.Locale;
+import java.util.HashSet;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
@@ -12,7 +25,7 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.Set;
-import net.minecraft.advancements.criterion.StatePropertiesPredicate;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -28,18 +41,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.SingleEntryContainerBase;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredBlock;
 
 public final class TTBlockLootSubProvider extends BlockLootSubProvider {
     private static final float[] TAINT_ROCK_CRYSTAL_CHANCES = {1 / 15.0F, 2 / 15.0F, 3 / 15.0F, 4 / 15.0F, 5 / 15.0F, 6 / 15.0F, 7 / 15.0F, 8 / 15.0F, 9 / 15.0F, 10 / 15.0F, 11 / 15.0F, 12 / 15.0F,
@@ -48,93 +59,112 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
     private static final float[] VENT_CURIO_CHANCES = {0.01F, 0.01F, 0.02F, 0.03F};
 
     private LootTable.Builder dropSelfWithoutExplosion(Block block) {
-        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block)));
+        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block)));
     }
 
     private LootTable.Builder taintRockTable(Block block) {
-        Holder<IAspect> aspect = lookupProvider.lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
+        Holder<IAspect> aspect = output.lookup(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
         LootItem.Builder<?> crystal = LootItem.lootTableItem(TTItems.ESSENTIA_CRYSTAL.get())
                 .apply(SetComponentsFunction.setComponent(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1)));
-        return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block))))
-                .withPool(applyExplosionCondition(block,
-                        LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(doesNotHaveSilkTouch())
-                                .when(BonusLevelTableCondition.bonusLevelFlatChance(lookupProvider.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE), TAINT_ROCK_CRYSTAL_CHANCES))
-                                .add(crystal)));
+        return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block))))
+                .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(doesNotHaveSilkTouch())
+                        .when(BonusLevelTableCondition.bonusLevelFlatChance(this.enchantments.getOrThrow(Enchantments.FORTUNE), TAINT_ROCK_CRYSTAL_CHANCES)).add(crystal)));
     }
 
     private LootTable.Builder candleHolderTable(Block holder) {
-        LootTable.Builder table = LootTable.lootTable().withPool(this.applyExplosionCondition(holder, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(holder))));
+        LootTable.Builder table = LootTable.lootTable()
+                .withPool(this.applyExplosionCondition(holder, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(holder))));
         for (HeldCandle held : HeldCandle.values()) {
             if (!held.isPresent()) {
                 continue;
             }
             Item candle = TTItems.CANDLES.get(held.dye().orElseThrow()).get();
-            table.withPool(this.applyExplosionCondition(holder, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(candle)).when(
-                    LootItemBlockStatePropertyCondition.hasBlockStateProperties(holder).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockCandleHolder.CANDLE, held)))));
+            table.withPool(this.applyExplosionCondition(holder, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(candle))
+                    .when(MatchBlock.blockMatches(this.blocks, holder, StatePropertiesPredicate.Builder.properties().hasProperty(BlockCandleHolder.CANDLE, held)))));
         }
         return table;
     }
 
     private LootTable.Builder crystalTable(BlockCrystal block) {
-        Holder<IAspect> aspect = lookupProvider.lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(block.aspect());
-        LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(TTItems.ESSENTIA_CRYSTAL.get())
+        Holder<IAspect> aspect = output.lookup(IAspect.REGISTRY_KEY).getOrThrow(block.aspect());
+        SingleEntryContainerBase.Builder<?> entry = LootItem.lootTableItem(TTItems.ESSENTIA_CRYSTAL.get())
                 .apply(SetComponentsFunction.setComponent(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1)));
         for (int size = 1; size <= 3; size++) {
-            entry = entry.apply(SetItemCountFunction.setCount(ConstantValue.exactly(size + 1), false)
-                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockCrystal.SIZE, size))));
+            entry = entry.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(size + 1), false)
+                    .when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(BlockCrystal.SIZE, size))));
         }
-        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(entry));
+        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(entry));
     }
 
     private static final float SECOND_BEAN_CHANCE = 0.67F;
 
     private LootTable.Builder manaPodTable(Block block) {
-        LootItemBlockStatePropertyCondition.Builder[] grownStages = new LootItemBlockStatePropertyCondition.Builder[BlockEntityManaPod.MAX_AGE - 1];
+        LootItemCondition.Builder[] grownStages = new LootItemCondition.Builder[BlockEntityManaPod.MAX_AGE - 1];
         for (int age = 2; age <= BlockEntityManaPod.MAX_AGE; age++) {
-            grownStages[age - 2] = LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockManaPod.AGE, age));
+            grownStages[age - 2] = MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(BlockManaPod.AGE, age));
         }
         return LootTable.lootTable()
                 .withPool(this.applyExplosionCondition(block,
-                        LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(AnyOfCondition.anyOf(grownStages))
+                        LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(AnyOfCondition.anyOf(grownStages))
                                 .add(LootItem.lootTableItem(TTItems.MANA_BEAN.get())
                                         .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(TTDataComponents.CRYSTAL_ASPECT.get())))))
                 .withPool(this.applyExplosionCondition(block,
-                        LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockManaPod.AGE, BlockEntityManaPod.MAX_AGE)))
+                        LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+                                .when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(BlockManaPod.AGE, BlockEntityManaPod.MAX_AGE)))
                                 .when(LootItemRandomChanceCondition.randomChance(SECOND_BEAN_CHANCE)).add(LootItem.lootTableItem(TTItems.MANA_BEAN.get())
                                         .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(TTDataComponents.CRYSTAL_ASPECT.get())))));
     }
 
     private LootTable.Builder mirrorTable(Block block) {
-        return LootTable.lootTable().withPool(this.applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+        return LootTable.lootTable().withPool(this.applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(LootItem.lootTableItem(block).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(TTDataComponents.MIRROR_LINK.get())))));
     }
 
     private LootTable.Builder bannerTable(ItemLike item) {
-        return LootTable.lootTable().withPool(this.applyExplosionCondition(item,
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(item).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)))));
+        return LootTable.lootTable().withPool(this.applyExplosionCondition(item, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(item).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)))));
     }
 
     private LootTable.Builder lootContainerTable(Block block, int rarity) {
-        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(this.hasSilkTouch()).add(LootItem.lootTableItem(block)))
-                .withPool(TreasureLootPools.treasurePool(lookupProvider, rarity, UniformGenerator.between(1.0F + rarity, 3.0F + rarity)).when(this.doesNotHaveSilkTouch()));
+        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(this.hasSilkTouch()).add(LootItem.lootTableItem(block)))
+                .withPool(TreasureLootPools.treasurePool(this.enchantments, rarity, ContextIntProviders.between(1 + rarity, 3 + rarity)).when(this.doesNotHaveSilkTouch()));
     }
 
-    private final HolderLookup.Provider lookupProvider;
-
-    public TTBlockLootSubProvider(HolderLookup.Provider lookupProvider) {
-        super(Set.of(), FeatureFlags.DEFAULT_FLAGS, lookupProvider);
-        this.lookupProvider = lookupProvider;
+    public TTBlockLootSubProvider(LootTableSubProvider.Context output) {
+        super(Set.of(), FeatureFlags.DEFAULT_FLAGS, output);
     }
 
+    // NeoForge's BlockLootSubProvider#run only validates getKnownBlocks(); vanilla 26.3 validates every registered block.
     @Override
-    protected Iterable<Block> getKnownBlocks() {
+    public void run() {
+        generate();
+        Map<ResourceKey<LootTable>, LootTable.Builder> tables = ((BlockLootSubProviderAccessor) (Object) this).thaumaturge$getMap();
+        Set<ResourceKey<LootTable>> seen = new HashSet<>();
+        for (Block block : getKnownBlocks()) {
+            if (!block.isEnabled(FeatureFlags.DEFAULT_FLAGS)) {
+                continue;
+            }
+            block.getLootTable().ifPresent(lootTable -> {
+                if (seen.add(lootTable)) {
+                    LootTable.Builder builder = tables.remove(lootTable);
+                    if (builder == null) {
+                        throw new IllegalStateException(String.format(Locale.ROOT, "Missing loottable '%s' for '%s'", lootTable.identifier(), BuiltInRegistries.BLOCK.getKey(block)));
+                    }
+                    this.output.accept(lootTable, builder);
+                }
+            });
+        }
+        if (!tables.isEmpty()) {
+            throw new IllegalStateException("Created block loot tables for non-blocks: " + tables.keySet());
+        }
+    }
+
+    private Iterable<Block> getKnownBlocks() {
         return TTBlocks.BLOCKS.getEntries().stream().map(holder -> (Block) holder.value()).toList();
     }
 
     @Override
-    protected void generate() {
+    public void generate() {
         add(TTBlocks.POTTED_SAPLING_GREATWOOD.get(), createPotFlowerItemTable(TTBlocks.SAPLING_GREATWOOD.get()));
         add(TTBlocks.POTTED_SAPLING_SILVERWOOD.get(), createPotFlowerItemTable(TTBlocks.SAPLING_SILVERWOOD.get()));
         add(TTBlocks.POTTED_SHIMMERLEAF.get(), createPotFlowerItemTable(TTBlocks.PLANT_SHIMMERLEAF.get()));
@@ -145,7 +175,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(TTBlocks.NODE_STABILIZER_ADVANCED.get());
         dropSelf(TTBlocks.NODE_TRANSDUCER.get());
         dropSelf(TTBlocks.VIS_RELAY.get());
-        add(TTBlocks.JAR_NODE.get(), LootTable.lootTable().withPool(this.applyExplosionCondition(TTBlocks.JAR_NODE.get(), LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem
+        add(TTBlocks.JAR_NODE.get(), LootTable.lootTable().withPool(this.applyExplosionCondition(TTBlocks.JAR_NODE.get(), LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem
                 .lootTableItem(TTBlocks.JAR_NODE.get()).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(TTDataComponents.NODE_DATA.get()))))));
 
         for (DeferredBlock<BlockCandleHolder> holder : TTBlocks.CANDLE_HOLDERS.values()) {
@@ -266,7 +296,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
     }
 
     private LootTable.Builder jarLootTable(Block block) {
-        return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block).apply(CopyComponentsFunction
+        return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block).apply(CopyComponentsFunction
                 .copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(TTDataComponents.ESSENTIA_CONTENTS.get()).include(TTDataComponents.ASPECT_FILTER.get())))));
     }
 
@@ -278,8 +308,8 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
         add(TTBlocks.MANA_POD.get(), this::manaPodTable);
         add(TTBlocks.ELDRITCH_CRAB_SPAWNER.get(),
                 b -> LootTable.lootTable()
-                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                                .when(BonusLevelTableCondition.bonusLevelFlatChance(lookupProvider.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE), VENT_CURIO_CHANCES))
+                        .withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+                                .when(BonusLevelTableCondition.bonusLevelFlatChance(this.enchantments.getOrThrow(Enchantments.FORTUNE), VENT_CURIO_CHANCES))
                                 .add(LootItem.lootTableItem(TTItems.CURIO_PRESERVED.get()))));
         add(TTBlocks.ORE_CINNABAR.get(), b -> createOreDrop(b, TTItems.RAW_CINNABAR.get()));
         add(TTBlocks.DEEPSLATE_ORE_CINNABAR.get(), b -> createOreDrop(b, TTItems.RAW_CINNABAR.get()));
@@ -369,8 +399,8 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
         add(TTBlocks.ELDRITCH_STONE_CRYSTAL.get(), createSingleItemTable(TTItems.CURIO_KNOWLEDGE.get()));
         dropSelf(TTBlocks.ELDRITCH_DOOR.get());
         dropSelf(TTBlocks.VOID_SIPHON.get());
-        add(TTBlocks.THAUMATORIUM.get(), LootTable.lootTable().withPool(applyExplosionCondition(TTBlocks.THAUMATORIUM.get(), LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(TTBlocks.ALCHEMICAL_CONSTRUCT.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(2), false))))));
+        add(TTBlocks.THAUMATORIUM.get(), LootTable.lootTable().withPool(applyExplosionCondition(TTBlocks.THAUMATORIUM.get(), LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(TTBlocks.ALCHEMICAL_CONSTRUCT.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2), false))))));
         dropSelf(TTBlocks.BRAIN_BOX.get());
         dropSelf(TTBlocks.VIS_BATTERY.get());
         dropSelf(TTBlocks.MATRIX_SPEED.get());
@@ -396,7 +426,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
     }
 
     private LootTable.Builder amberOreTable(Block block) {
-        return createOreDrop(block, TTItems.AMBER.get()).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(this.doesNotHaveSilkTouch())
+        return createOreDrop(block, TTItems.AMBER.get()).withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(this.doesNotHaveSilkTouch())
                 .when(LootItemRandomChanceCondition.randomChance(AMBER_CURIO_CHANCE)).add(LootItem.lootTableItem(TTItems.CURIO_PRESERVED.get())));
     }
 }

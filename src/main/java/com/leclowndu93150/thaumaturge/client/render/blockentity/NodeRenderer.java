@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.effect.TTWorldSubmits;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
@@ -263,7 +264,7 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
         if (state.jarred) {
             poseStack.pushPose();
             poseStack.translate(CENTER, JAR_CENTER_Y, CENTER);
-            poseStack.mulPose(orientation);
+            poseStack.rotate(orientation);
             submitLayers(state, poseStack, collector, 0);
             poseStack.popPose();
             if (draining) {
@@ -279,11 +280,11 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
                 FloatyLineRenderer.draw(late, buffers, from, lineTime, lineColor, LINE_SPEED, lineProgress, LINE_WIDTH);
             }
             late.pushPose();
-            late.mulPose(orientation);
+            late.rotate(orientation);
             for (LayerDraw draw : draws) {
                 late.pushPose();
-                late.mulPose(Axis.ZP.rotation(draw.angle()));
-                emitQuad(late.last().pose(), buffers.getBuffer(draw.type()), draw.halfSize(), draw.tint(), draw.row(), draw.column());
+                late.rotate(Axis.ZP.rotation(draw.angle()));
+                TTWorldSubmits.afterTerrain(buffers, late, draw.type(), (pose, buffer) -> emitQuad(pose.pose(), buffer, draw.halfSize(), draw.tint(), draw.row(), draw.column()));
                 late.popPose();
             }
             late.popPose();
@@ -295,7 +296,7 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode, 
         forEachLayer(state, (index, type, angle, halfSize, alpha, rgb, row, column) -> {
             int tint = tint(alpha, rgb, brightness);
             poseStack.pushPose();
-            poseStack.mulPose(Axis.ZP.rotation(angle));
+            poseStack.rotate(Axis.ZP.rotation(angle));
             collector.order(orderBase + index).submitCustomGeometry(poseStack, type, (pose, buffer) -> emitQuad(pose.pose(), buffer, halfSize, tint, row, column));
             poseStack.popPose();
         });

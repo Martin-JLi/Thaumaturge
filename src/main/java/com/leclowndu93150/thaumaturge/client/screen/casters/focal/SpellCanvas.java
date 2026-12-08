@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.screen.casters.focal;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
 import com.leclowndu93150.thaumaturge.api.spell.SpellProblem;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
@@ -191,10 +192,10 @@ public final class SpellCanvas {
         }
         SpellTreeLayout.Placed node = hit(layout, mouseX, mouseY);
         if (node == null) {
-            panning = button == 0;
+            panning = button == InputConstants.MOUSE_BUTTON_LEFT;
             return true;
         }
-        if (button == 1 && !node.ghost()) {
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT && !node.ghost()) {
             host.edit(spell -> spell.withRoot(SpellPaths.remove(spell.root(), node.path(), host::maxChildren)));
             host.select(Selection.node(SpellPaths.parent(node.path())));
             host.playClick();

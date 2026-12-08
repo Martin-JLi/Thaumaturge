@@ -26,7 +26,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import com.leclowndu93150.thaumaturge.platform.neoforge.entity.IEntityWithComplexSpawn;
 import org.jspecify.annotations.Nullable;
 
 public final class SpellProjectile extends ThrowableProjectile implements IEntityWithComplexSpawn {
@@ -207,7 +207,7 @@ public final class SpellProjectile extends ThrowableProjectile implements IEntit
             if (outgoing.length() < BOUNCE_REST_SPEED) {
                 bounces = 0;
             }
-            hurtMarked = true;
+            syncVelocity = true;
         }
     }
 
@@ -240,7 +240,7 @@ public final class SpellProjectile extends ThrowableProjectile implements IEntit
         Vec3 pull = goal.subtract(position()).normalize().scale(HOMING_PULL);
         Vec3 heading = velocity.normalize().add(pull).normalize();
         setDeltaMovement(heading.scale(velocity.length()));
-        hurtMarked = true;
+        syncVelocity = true;
     }
 
     private Optional<LivingEntity> acquire(ServerLevel server, LivingEntity master, Vec3 velocity) {

@@ -70,7 +70,7 @@ public final class GolemBuilderRenderer implements BlockEntityRenderer<BlockEnti
     public void submit(GolemBuilderRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(yaw(state.facing)));
+        poseStack.rotate(Axis.YP.rotationDegrees(yaw(state.facing)));
         submitParts(state.press, poseStack, collector, state.lightCoords);
         TextureAtlasSprite lava = sprites.get(LAVA_SPRITE);
         collector.submitCustomGeometry(poseStack, Sheets.translucentBlockItemSheet(), (pose, buffer) -> lavaQuad(pose, lava.wrap(buffer)));

@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.decor;
 
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.content.particle.SparkParticleOptions;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -24,7 +23,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockEffectShock extends Block {
-    public static final MapCodec<BlockEffectShock> CODEC = simpleCodec(BlockEffectShock::new);
     private static final float SHOCK_DAMAGE = 1.0F;
     private static final int SLOWNESS_TICKS = 20;
     private static final int SLOWNESS_AMPLIFIER = 0;
@@ -44,11 +42,6 @@ public final class BlockEffectShock extends Block {
 
     public BlockEffectShock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockEffectShock> codec() {
-        return CODEC;
     }
 
     @Override

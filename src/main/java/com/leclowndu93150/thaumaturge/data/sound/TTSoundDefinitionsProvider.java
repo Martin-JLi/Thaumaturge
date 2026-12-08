@@ -3,7 +3,7 @@ package com.leclowndu93150.thaumaturge.data.sound;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.data.SoundDefinitionsProvider;
 
 public final class TTSoundDefinitionsProvider extends SoundDefinitionsProvider {
     public TTSoundDefinitionsProvider(PackOutput output) {

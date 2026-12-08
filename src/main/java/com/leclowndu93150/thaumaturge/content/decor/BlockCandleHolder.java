@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.decor;
 
 import com.leclowndu93150.thaumaturge.api.research.IResearchTableAid;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -97,7 +98,7 @@ public final class BlockCandleHolder extends AbstractCandleBlock implements IRes
         }
         ItemStack candle = held.toStack();
         if (!player.getInventory().add(candle)) {
-            player.drop(candle, false);
+            EntityActions.drop(player, candle, false);
         }
         level.setBlock(pos, state.setValue(CANDLE, HeldCandle.NONE), Block.UPDATE_ALL);
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, TAKE_VOLUME, 1.0F);

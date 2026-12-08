@@ -12,7 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.common.Tags;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.Tags;
 
 public record TeleportAction(float base, float perPower) implements SpellAction {
     public static final MapCodec<TeleportAction> CODEC = RecordCodecBuilder
@@ -42,7 +42,7 @@ public record TeleportAction(float base, float perPower) implements SpellAction 
             double tx = x + Mth.nextDouble(random, -range, range);
             double ty = Mth.clamp(y + (random.nextInt((int) range * 2 + 1) - range), living.level().getMinY(), living.level().getMaxY());
             double tz = z + Mth.nextDouble(random, -range, range);
-            if (living.randomTeleport(tx, ty, tz, true)) {
+            if (living.randomTeleport(tx, ty, tz, true, state -> false)) {
                 ctx.cast().level().playSound(null, x, y, z, SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.PLAYERS, 0.8F, 1.0F);
                 return;
             }

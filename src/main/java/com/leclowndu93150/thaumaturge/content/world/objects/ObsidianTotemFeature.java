@@ -3,7 +3,7 @@ package com.leclowndu93150.thaumaturge.content.world.objects;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeGenerator;
 import com.leclowndu93150.thaumaturge.content.decor.BlockObsidianTotem;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -11,11 +11,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-public final class ObsidianTotemFeature extends Feature<NoneFeatureConfiguration> {
+public final class ObsidianTotemFeature implements Feature {
     private static final int MIN_CLEARANCE = 2;
     private static final int MAX_CLEARANCE_SCAN = 3;
     private static final int MAX_HEIGHT = 5;
@@ -23,15 +22,19 @@ public final class ObsidianTotemFeature extends Feature<NoneFeatureConfiguration
     private static final int LEAF_DESCENT_MIN_Y = 40;
     private static final int PLACE_FLAGS = 3;
 
-    public ObsidianTotemFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public static final ObsidianTotemFeature INSTANCE = new ObsidianTotemFeature();
+    public static final MapCodec<ObsidianTotemFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    private ObsidianTotemFeature() {}
+
+    @Override
+    public MapCodec<ObsidianTotemFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos.MutableBlockPos ground = context.origin().mutable().move(Direction.DOWN);
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        BlockPos.MutableBlockPos ground = origin.mutable().move(Direction.DOWN);
         if (level.getBlockState(ground).is(BlockTags.LEAVES)) {
             while (!level.getBlockState(ground).is(Blocks.GRASS_BLOCK) && ground.getY() > LEAF_DESCENT_MIN_Y) {
                 ground.move(Direction.DOWN);

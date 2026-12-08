@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.compat.jei.category;
 
+import net.minecraft.network.chat.TextColor;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.recipe.DustTrigger;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
@@ -24,7 +25,6 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeHolderType;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -132,8 +132,8 @@ public final class DustTriggerCategory implements IRecipeCategory<RecipeHolder<D
         Font font = Minecraft.getInstance().font;
         guiGraphics.pose().pushMatrix();
         guiGraphics.pose().scale(2);
-        guiGraphics.text(font, "+", (((DUST_SLOT_X + 16) + TARGET_SLOT_X) / 2 - 5) / 2, 20 / 2, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
-        guiGraphics.text(font, "=", (((TARGET_SLOT_X + 16) + RESULT_SLOT_X) / 2 - 5) / 2, 20 / 2, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
+        guiGraphics.text(font, "+", (((DUST_SLOT_X + 16) + TARGET_SLOT_X) / 2 - 5) / 2, 20 / 2, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
+        guiGraphics.text(font, "=", (((TARGET_SLOT_X + 16) + RESULT_SLOT_X) / 2 - 5) / 2, 20 / 2, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
         guiGraphics.pose().popMatrix();
 
         boolean doesPassGate = recipe.value().doesPassGate(Minecraft.getInstance().player);

@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.render.TTBlockModelSubmits;
 import com.leclowndu93150.thaumaturge.content.essentia.bellows.BlockBellows;
 import com.leclowndu93150.thaumaturge.content.essentia.bellows.BlockEntityBellows;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeBuffer;
@@ -19,7 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.standalone.StandaloneModelKey;
 import org.jspecify.annotations.Nullable;
 
 public class BellowsRenderer implements BlockEntityRenderer<BlockEntityBellows, BellowsRenderState> {
@@ -60,7 +61,7 @@ public class BellowsRenderer implements BlockEntityRenderer<BlockEntityBellows, 
             StandaloneModelKey<BlockStateModel> key = MODEL_KEYS[index];
             state.models[index] = key == null ? null : Minecraft.getInstance().getModelManager().getStandaloneModel(key);
             if (state.models[index] != null && level instanceof ClientLevel clientLevel) {
-                state.models[index].collectParts(clientLevel, pos, blockState, clientLevel.getRandom(), state.parts[index]);
+                TTBlockModelSubmits.collectParts(state.models[index], clientLevel, pos, blockState, clientLevel.getRandom(), state.parts[index]);
             }
         }
     }
@@ -75,9 +76,9 @@ public class BellowsRenderer implements BlockEntityRenderer<BlockEntityBellows, 
         for (int index = 0; index < parts.length; index++) {
             poseStack.pushPose();
             place(poseStack, state.facing, index, state.scale);
-            collector.submitMultiLayerBlockModel(poseStack, state.parts[index], true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);
+            TTBlockModelSubmits.submitMultiLayer(collector, poseStack, state.parts[index], true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);
             if (state.breakProgress != null) {
-                collector.submitBreakingBlockModel(poseStack, state.models[index], state.seed, state.breakProgress.progress());
+                collector.submitBreakingBlockModel(poseStack, state.parts[index], state.breakProgress.progress(), true);
             }
             poseStack.popPose();
         }

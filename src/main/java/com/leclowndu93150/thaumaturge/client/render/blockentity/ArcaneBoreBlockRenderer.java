@@ -60,10 +60,13 @@ public final class ArcaneBoreBlockRenderer implements BlockEntityRenderer<BlockE
     public void submit(ArcaneBoreBlockRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0.0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.translate(0.0F, EntityModel.MODEL_Y_OFFSET, 0.0F);
-        collector.submitModel(model, state.pose, poseStack, RenderTypes.entityTranslucent(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, OUTLINE_NONE, state.breakProgress);
+        collector.submitModel(model, state.pose, poseStack, RenderTypes.entityTranslucent(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(model, state.pose, poseStack, RenderTypes.entityTranslucent(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
         poseStack.popPose();
         if (state.digging) {
             BoreDrillFx.submit(poseStack, collector, camera, state.tip, state.yaw, state.pitch, state.beamUvScroll, state.beamSpin, state.tipFrame);

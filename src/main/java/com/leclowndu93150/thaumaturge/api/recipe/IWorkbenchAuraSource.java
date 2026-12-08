@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.api.recipe;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.transaction.TransactionContext;
 
 /**
  * A supplier of aura vis for arcane crafts that do not run at a Thaumaturge arcane workbench.

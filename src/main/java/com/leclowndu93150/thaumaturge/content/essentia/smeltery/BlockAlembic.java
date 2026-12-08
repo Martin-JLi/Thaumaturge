@@ -7,7 +7,6 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.LabelledVesselActions;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -42,7 +41,6 @@ public class BlockAlembic extends BaseEntityBlock implements ILabelable {
     public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
     public static final BooleanProperty WEST = BlockStateProperties.WEST;
 
-    private static final MapCodec<BlockAlembic> CODEC = simpleCodec(BlockAlembic::new);
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     private static final Map<Direction, BooleanProperty> SIDE_PROPERTIES = sideProperties();
     private static final VoxelShape[] SHAPES = buildShapes();
@@ -82,11 +80,6 @@ public class BlockAlembic extends BaseEntityBlock implements ILabelable {
             shapes[mask] = shape;
         }
         return shapes;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

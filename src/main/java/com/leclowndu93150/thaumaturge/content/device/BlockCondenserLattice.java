@@ -7,9 +7,6 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -43,9 +40,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockCondenserLattice extends Block {
-    public static final MapCodec<BlockCondenserLattice> CODEC = RecordCodecBuilder
-            .mapCodec(instance -> instance.group(Codec.BOOL.fieldOf("dirty").forGetter(BlockCondenserLattice::isDirty), propertiesCodec()).apply(instance, BlockCondenserLattice::new));
-
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final int MASK_COUNT = 1 << DIRECTIONS.length;
     private static final double FACE_SHIFT_DIVISOR = 3.0;
@@ -118,11 +112,6 @@ public final class BlockCondenserLattice extends Block {
             linked = linked.setValue(arm.getValue(), connectsTo(side, level.getBlockState(pos.relative(side))));
         }
         return linked;
-    }
-
-    @Override
-    protected MapCodec<BlockCondenserLattice> codec() {
-        return CODEC;
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.registry;
 
 import com.leclowndu93150.thaumaturge.content.infusion.grindstone.BlockArcaneGrindstone;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.PressurePlateBlock;
@@ -159,9 +160,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.extensions.PoweredRailBlocks;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredBlock;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
 
 public final class TTBlocks {
     private static final int WOODEN_BUTTON_PRESS_TICKS = 30;
@@ -175,7 +177,7 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.STONE).strength(2.0F, 20.0F).sound(SoundType.STONE).noOcclusion());
 
     public static final DeferredBlock<BlockResearchTable> RESEARCH_TABLE = BLOCKS.registerBlock("research_table", BlockResearchTable::new,
-            props -> props.mapColor(MapColor.WOOD).strength(1.5F, 2.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK));
+            props -> props.mapColor(MapColor.WOOD).strength(1.5F, 2.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
 
     public static final DeferredBlock<BlockDeconstructionTable> DECONSTRUCTION_TABLE = BLOCKS.registerBlock("deconstruction_table", BlockDeconstructionTable::new,
             props -> props.mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
@@ -205,7 +207,7 @@ public final class TTBlocks {
             .sound(SoundType.METAL).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().lightLevel(bs -> bs.getValue(BlockSmelter.LIT) ? 13 : 0));
 
     public static final DeferredBlock<BlockAdvancedAlchemicalFurnace> ADVANCED_ALCHEMICAL_FURNACE = BLOCKS.registerBlock("advanced_alchemical_furnace", BlockAdvancedAlchemicalFurnace::new,
-            props -> props.mapColor(MapColor.METAL).strength(5.0F, 12.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.BLOCK)
+            props -> props.mapColor(MapColor.METAL).strength(5.0F, 12.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
                     .lightLevel(state -> state.getValue(BlockAdvancedAlchemicalFurnace.LIT) ? 10 : 0));
 
     public static final DeferredBlock<BlockPlaceholder> ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER = BLOCKS.registerBlock("advanced_alchemical_furnace_alembic_placeholder", BlockPlaceholder::new,
@@ -257,16 +259,16 @@ public final class TTBlocks {
     public static final DeferredBlock<BlockTubeBuffer> TUBE_BUFFER = BLOCKS.registerBlock("tube_buffer", BlockTubeBuffer::new, TTBlocks::tubeProps);
 
     public static final DeferredBlock<BlockFluxGoo> FLUX_GOO = BLOCKS.registerBlock("flux_goo", props -> new BlockFluxGoo(FluxGooRefs.sourceFluid(), props), props -> props
-            .mapColor(MapColor.COLOR_PINK).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.DESTROY).sound(TTSoundTypes.GORE.get()).noLootTable().liquid().randomTicks());
+            .mapColor(MapColor.COLOR_PINK).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).sound(TTSoundTypes.GORE.get()).noLootTable().liquid().randomTicks());
 
     public static final DeferredBlock<BlockFluxGas> FLUX_GAS = BLOCKS.registerBlock("flux_gas", BlockFluxGas::new, props -> props.mapColor(MapColor.COLOR_PINK).replaceable().noCollision()
-            .noOcclusion().strength(100.0F).pushReaction(PushReaction.DESTROY).lightLevel(state -> 7).sound(TTSoundTypes.GORE.get()).noLootTable().randomTicks());
+            .noOcclusion().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 7).sound(TTSoundTypes.GORE.get()).noLootTable().randomTicks());
 
     public static final DeferredBlock<BlockPurifyingFluid> PURIFYING_FLUID = BLOCKS.registerBlock("purifying_fluid", props -> new BlockPurifyingFluid(TTFluids.PURIFYING_SOURCE.get(), props),
-            props -> props.mapColor(MapColor.METAL).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.DESTROY).lightLevel(state -> 5).noLootTable().liquid());
+            props -> props.mapColor(MapColor.METAL).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 5).noLootTable().liquid());
 
     public static final DeferredBlock<BlockLiquidDeath> LIQUID_DEATH = BLOCKS.registerBlock("liquid_death", props -> new BlockLiquidDeath(TTFluids.LIQUID_DEATH_SOURCE.get(), props),
-            props -> props.mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.DESTROY).noLootTable().liquid());
+            props -> props.mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid());
 
     public static final DeferredBlock<BlockSpa> SPA = BLOCKS.registerBlock("spa", BlockSpa::new,
             props -> props.mapColor(MapColor.STONE).strength(2.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
@@ -283,10 +285,10 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.COLOR_PURPLE).strength(3.0F, 100.0F).sound(TTSoundTypes.GORE.get()).randomTicks().ignitedByLava());
 
     public static final DeferredBlock<BlockTaintFeature> TAINT_FEATURE = BLOCKS.registerBlock("taint_feature", BlockTaintFeature::new,
-            props -> props.mapColor(MapColor.COLOR_PURPLE).strength(0.1F, 0.1F).sound(TTSoundTypes.GORE.get()).noOcclusion().lightLevel(s -> 10).pushReaction(PushReaction.DESTROY).randomTicks());
+            props -> props.mapColor(MapColor.COLOR_PURPLE).strength(0.1F, 0.1F).sound(TTSoundTypes.GORE.get()).noOcclusion().lightLevel(s -> 10).pushReaction(PushReaction.POPPED).randomTicks());
 
     public static final DeferredBlock<BlockTaintFibre> TAINT_FIBRE = BLOCKS.registerBlock("taint_fibre", BlockTaintFibre::new, props -> props.mapColor(MapColor.COLOR_PURPLE).strength(1.0F)
-            .sound(TTSoundTypes.GORE.get()).noOcclusion().noCollision().replaceable().pushReaction(PushReaction.DESTROY).randomTicks().lightLevel(s -> {
+            .sound(TTSoundTypes.GORE.get()).noOcclusion().noCollision().replaceable().pushReaction(PushReaction.POPPED).randomTicks().lightLevel(s -> {
                 if (s.getValue(BlockTaintFibre.GROWTH3))
                     return 12;
                 if (s.getValue(BlockTaintFibre.GROWTH2) || s.getValue(BlockTaintFibre.GROWTH4))
@@ -295,7 +297,7 @@ public final class TTBlocks {
             }));
 
     public static final DeferredBlock<BlockTaintSporeStalk> TAINT_SPORE_STALK = BLOCKS.registerBlock("taint_spore_stalk", BlockTaintSporeStalk::new,
-            props -> props.mapColor(MapColor.COLOR_PURPLE).strength(0.4F).sound(TTSoundTypes.GORE.get()).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).randomTicks()
+            props -> props.mapColor(MapColor.COLOR_PURPLE).strength(0.4F).sound(TTSoundTypes.GORE.get()).noOcclusion().noCollision().pushReaction(PushReaction.POPPED).randomTicks()
                     .lightLevel(state -> state.getValue(BlockTaintSporeStalk.MATURE) ? 10 : 0));
 
     private static BlockBehaviour.Properties pressPlaceholderProps(BlockBehaviour.Properties props) {
@@ -316,7 +318,7 @@ public final class TTBlocks {
 
     private static BlockBehaviour.Properties amberProps(BlockBehaviour.Properties props) {
         return props.mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.STONE).noOcclusion().isValidSpawn((state, level, pos, entityType) -> false)
-                .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false);
+                .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, nearPlane) -> false);
     }
 
     private static BlockBehaviour.Properties taintBlockProps(BlockBehaviour.Properties props) {
@@ -397,7 +399,7 @@ public final class TTBlocks {
     }
 
     private static BlockBehaviour.Properties nitorProps(DyeColor dye) {
-        return BlockBehaviour.Properties.of().mapColor(dye.getMapColor()).strength(0.1F).sound(SoundType.WOOL).lightLevel(state -> 15).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY);
+        return BlockBehaviour.Properties.of().mapColor(dye.getMapColor()).strength(0.1F).sound(SoundType.WOOL).lightLevel(state -> 15).noOcclusion().noCollision().pushReaction(PushReaction.POPPED);
     }
 
     public static final DeferredBlock<BlockCrystal> CRYSTAL_AER = registerCrystal("crystal_aer", TTAspects.AER, false);
@@ -410,11 +412,11 @@ public final class TTBlocks {
 
     private static DeferredBlock<BlockCrystal> registerCrystal(String name, ResourceKey<IAspect> aspect, boolean flux) {
         return BLOCKS.registerBlock(name, props -> new BlockCrystal(props, aspect, flux),
-                props -> props.mapColor(MapColor.NONE).strength(0.25F).sound(TTSoundTypes.CRYSTAL.get()).lightLevel(state -> 1).noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY));
+                props -> props.mapColor(MapColor.NONE).strength(0.25F).sound(TTSoundTypes.CRYSTAL.get()).lightLevel(state -> 1).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     }
 
     public static final DeferredBlock<BlockArcaneGrindstone> ARCANE_GRINDSTONE = BLOCKS.registerBlock("arcane_grindstone", BlockArcaneGrindstone::new,
-            props -> props.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.STONE).pushReaction(PushReaction.BLOCK));
+            props -> props.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.STONE).pushReaction(PushReaction.IMMOVEABLE));
 
     public static final DeferredBlock<BlockInfusionMatrix> INFUSION_MATRIX = BLOCKS.registerBlock("infusion_matrix", BlockInfusionMatrix::new,
             props -> props.mapColor(MapColor.STONE).strength(1.5F, 1.2F).sound(SoundType.STONE).noOcclusion());
@@ -632,10 +634,10 @@ public final class TTBlocks {
     }
 
     public static final DeferredBlock<BlockSaplingTT> SAPLING_GREATWOOD = BLOCKS.registerBlock("sapling_greatwood", props -> new BlockSaplingTT(TTTreeGrowers.GREATWOOD, props),
-            props -> props.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<BlockSaplingTT> SAPLING_SILVERWOOD = BLOCKS.registerBlock("sapling_silverwood", props -> new BlockSaplingTT(TTTreeGrowers.SILVERWOOD, props),
-            props -> props.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<BlockWideTrunkLog> LOG_GREATWOOD = BLOCKS.registerBlock("log_greatwood", BlockWideTrunkLog::new,
             props -> props.mapColor(MapColor.WOOD).strength(2.0F, 5.0F).sound(SoundType.WOOD).ignitedByLava());
@@ -667,11 +669,11 @@ public final class TTBlocks {
     public static final DeferredBlock<TintedParticleLeavesBlock> LEAVES_GREATWOOD = BLOCKS.registerBlock("leaves_greatwood", props -> new TintedParticleLeavesBlock(LEAF_PARTICLE_CHANCE, props),
             TTBlocks::leavesProps);
 
-    public static final DeferredBlock<UntintedParticleLeavesBlock> LEAVES_SILVERWOOD = BLOCKS.registerBlock("leaves_silverwood",
-            props -> new UntintedParticleLeavesBlock(LEAF_PARTICLE_CHANCE, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, SILVERWOOD_LEAF_PARTICLE_COLOR), props),
+    public static final DeferredBlock<UntintedParticleLeavesBlock> LEAVES_SILVERWOOD = BLOCKS.registerBlock("leaves_silverwood", props -> new UntintedParticleLeavesBlock(LEAF_PARTICLE_CHANCE,
+            ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, SILVERWOOD_LEAF_PARTICLE_COLOR), AmbientLeavesBlockSoundPlayer.noAmbientSound(), props),
             props -> leavesProps(props).mapColor(MapColor.COLOR_LIGHT_BLUE));
 
-    public static final DeferredBlock<PoweredRailBlock> ACTIVATOR_RAIL = BLOCKS.registerBlock("activator_rail", props -> new PoweredRailBlock(props, true),
+    public static final DeferredBlock<PoweredRailBlock> ACTIVATOR_RAIL = BLOCKS.registerBlock("activator_rail", props -> PoweredRailBlocks.create(props, true),
             props -> props.noCollision().strength(0.7F).sound(SoundType.METAL));
 
     public static final DeferredBlock<Block> PLANK_GREATWOOD = BLOCKS.registerBlock("plank_greatwood", Block::new,
@@ -681,25 +683,25 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava());
 
     private static BlockBehaviour.Properties leavesProps(BlockBehaviour.Properties props) {
-        return props.mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY);
+        return props.mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED);
     }
 
     public static final DeferredBlock<MagicPlantBlock> PLANT_SHIMMERLEAF = BLOCKS.registerBlock("shimmerleaf",
             props -> new MagicPlantBlock(TTBlockTags.SHIMMERLEAF_SOIL, MagicPlantTraits.SHIMMERLEAF_GLINTS, Optional.empty(), props),
-            props -> props.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 6).pushReaction(PushReaction.DESTROY).noOcclusion());
+            props -> props.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 6).pushReaction(PushReaction.POPPED).noOcclusion());
 
     public static final DeferredBlock<MagicPlantBlock> PLANT_CINDERPEARL = BLOCKS.registerBlock("cinderpearl",
             props -> new MagicPlantBlock(TTBlockTags.CINDERPEARL_SOIL, MagicPlantTraits.CINDERPEARL_EMBERS, Optional.empty(), props),
-            props -> props.mapColor(MapColor.COLOR_ORANGE).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 8).pushReaction(PushReaction.DESTROY).noOcclusion());
+            props -> props.mapColor(MapColor.COLOR_ORANGE).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 8).pushReaction(PushReaction.POPPED).noOcclusion());
 
     public static final DeferredBlock<MagicPlantBlock> PLANT_VISHROOM = BLOCKS.registerBlock("vishroom",
             props -> new MagicPlantBlock(TTBlockTags.VISHROOM_SOIL, MagicPlantTraits.VISHROOM_SPORES, MagicPlantTraits.VISHROOM_NAUSEA, props),
-            props -> props.mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 6).pushReaction(PushReaction.DESTROY).noOcclusion());
+            props -> props.mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 6).pushReaction(PushReaction.POPPED).noOcclusion());
 
     public static final DeferredBlock<FlowerPotBlock> POTTED_SAPLING_GREATWOOD = pottedPlant("potted_sapling_greatwood", SAPLING_GREATWOOD);
     public static final DeferredBlock<FlowerPotBlock> POTTED_SAPLING_SILVERWOOD = pottedPlant("potted_sapling_silverwood", SAPLING_SILVERWOOD);
     public static final DeferredBlock<BlockEtherealBloom> ETHEREAL_BLOOM = BLOCKS.registerBlock("ethereal_bloom", BlockEtherealBloom::new,
-            props -> props.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 12).pushReaction(PushReaction.DESTROY).noOcclusion());
+            props -> props.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(state -> 12).pushReaction(PushReaction.POPPED).noOcclusion());
 
     public static final DeferredBlock<FlowerPotBlock> POTTED_SHIMMERLEAF = pottedPlant("potted_shimmerleaf", PLANT_SHIMMERLEAF);
     public static final DeferredBlock<FlowerPotBlock> POTTED_CINDERPEARL = pottedPlant("potted_cinderpearl", PLANT_CINDERPEARL);
@@ -748,7 +750,7 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.QUARTZ).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava());
 
     public static final DeferredBlock<DoorBlock> DOOR_GREATWOOD = BLOCKS.registerBlock("door_greatwood", props -> new DoorBlock(BlockSetType.OAK, props),
-            props -> props.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<TrapDoorBlock> TRAPDOOR_GREATWOOD = BLOCKS.registerBlock("trapdoor_greatwood", props -> new TrapDoorBlock(BlockSetType.OAK, props),
             props -> props.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().isValidSpawn((state, level, pos, type) -> false).ignitedByLava());
@@ -760,13 +762,13 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava());
 
     public static final DeferredBlock<ButtonBlock> BUTTON_GREATWOOD = BLOCKS.registerBlock("button_greatwood", props -> new ButtonBlock(BlockSetType.OAK, WOODEN_BUTTON_PRESS_TICKS, props),
-            props -> props.noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+            props -> props.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<PressurePlateBlock> PRESSURE_PLATE_GREATWOOD = BLOCKS.registerBlock("pressure_plate_greatwood", props -> new PressurePlateBlock(BlockSetType.OAK, props),
-            props -> props.mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).ignitedByLava().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<DoorBlock> DOOR_SILVERWOOD = BLOCKS.registerBlock("door_silverwood", props -> new DoorBlock(BlockSetType.OAK, props),
-            props -> props.mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<TrapDoorBlock> TRAPDOOR_SILVERWOOD = BLOCKS.registerBlock("trapdoor_silverwood", props -> new TrapDoorBlock(BlockSetType.OAK, props),
             props -> props.mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().isValidSpawn((state, level, pos, type) -> false).ignitedByLava());
@@ -778,10 +780,10 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.QUARTZ).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava());
 
     public static final DeferredBlock<ButtonBlock> BUTTON_SILVERWOOD = BLOCKS.registerBlock("button_silverwood", props -> new ButtonBlock(BlockSetType.OAK, WOODEN_BUTTON_PRESS_TICKS, props),
-            props -> props.noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+            props -> props.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<PressurePlateBlock> PRESSURE_PLATE_SILVERWOOD = BLOCKS.registerBlock("pressure_plate_silverwood", props -> new PressurePlateBlock(BlockSetType.OAK, props),
-            props -> props.mapColor(MapColor.QUARTZ).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.QUARTZ).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).ignitedByLava().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<BlockTable> TABLE_WOOD = BLOCKS.registerBlock("table_wood", BlockTable::new,
             props -> props.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
@@ -799,7 +801,7 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.NONE).strength(-1.0F, 999.0F).noOcclusion().noLootTable().dynamicShape().isValidSpawn((state, level, pos, type) -> false));
 
     public static final DeferredBlock<BlockManaPod> MANA_POD = BLOCKS.registerBlock("mana_pod", BlockManaPod::new, props -> props.mapColor(MapColor.PLANT).strength(0.5F).sound(SoundType.CROP)
-            .noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(BlockManaPod.AGE)).isValidSpawn((state, level, pos, type) -> false));
+            .noOcclusion().randomTicks().pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(BlockManaPod.AGE)).isValidSpawn((state, level, pos, type) -> false));
 
     public static final DeferredBlock<BlockNode> NODE = BLOCKS.registerBlock("node", BlockNode::new,
             props -> props.mapColor(MapColor.NONE).strength(2.0F, 3600000.0F).noOcclusion().noLootTable().isValidSpawn((state, level, pos, type) -> false));
@@ -825,7 +827,7 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.COLOR_RED).strength(0.25F, 2.0F).sound(TTSoundTypes.GORE.get()));
 
     public static final DeferredBlock<BlockEffectShock> EFFECT_SHOCK = BLOCKS.registerBlock("effect_shock", BlockEffectShock::new, props -> props.mapColor(MapColor.COLOR_CYAN).strength(0.0F, 999.0F)
-            .replaceable().noCollision().noOcclusion().lightLevel(state -> 7).randomTicks().noLootTable().pushReaction(PushReaction.DESTROY));
+            .replaceable().noCollision().noOcclusion().lightLevel(state -> 7).randomTicks().noLootTable().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<Block> OBSIDIAN_TILE = BLOCKS.registerBlock("obsidian_tile", Block::new,
             props -> props.mapColor(MapColor.COLOR_BLACK).strength(50.0F, 1200.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
@@ -891,10 +893,10 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 6000000.0F).sound(SoundType.WOOL).lightLevel(state -> 3).noOcclusion().noLootTable().dynamicShape());
 
     public static final DeferredBlock<BlockEldritchNothingDormant> ELDRITCH_NOTHING_DORMANT = BLOCKS.registerBlock("eldritch_nothing_dormant", BlockEldritchNothingDormant::new, props -> props
-            .mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 6000000.0F).sound(SoundType.WOOL).noLootTable().pushReaction(PushReaction.BLOCK).isValidSpawn((state, level, pos, type) -> false));
+            .mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 6000000.0F).sound(SoundType.WOOL).noLootTable().pushReaction(PushReaction.IMMOVEABLE).isValidSpawn((state, level, pos, type) -> false));
 
     public static final DeferredBlock<BlockEldritchReliquary> ELDRITCH_RELIQUARY = BLOCKS.registerBlock("eldritch_reliquary", BlockEldritchReliquary::new, props -> props.mapColor(MapColor.COLOR_BLACK)
-            .strength(-1.0F, 6000000.0F).sound(SoundType.STONE).noLootTable().noOcclusion().pushReaction(PushReaction.BLOCK).isValidSpawn((state, level, pos, type) -> false));
+            .strength(-1.0F, 6000000.0F).sound(SoundType.STONE).noLootTable().noOcclusion().pushReaction(PushReaction.IMMOVEABLE).isValidSpawn((state, level, pos, type) -> false));
 
     public static final DeferredBlock<BlockEldritchLock> ELDRITCH_LOCK = BLOCKS.registerBlock("eldritch_lock", BlockEldritchLock::new,
             props -> props.mapColor(MapColor.COLOR_BLACK).strength(-1.0F, Float.MAX_VALUE).sound(SoundType.STONE).lightLevel(state -> 5).noLootTable());
@@ -918,19 +920,19 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.COLOR_BLACK).strength(50.0F, 20000.0F).sound(SoundType.STONE).lightLevel(state -> 8).noOcclusion().noLootTable());
 
     public static final DeferredBlock<BlockEldritchPortal> ELDRITCH_PORTAL = BLOCKS.registerBlock("eldritch_portal", BlockEldritchPortal::new,
-            props -> props.mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 200000.0F).lightLevel(state -> 15).noOcclusion().noLootTable().noCollision().pushReaction(PushReaction.BLOCK));
+            props -> props.mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 200000.0F).lightLevel(state -> 15).noOcclusion().noLootTable().noCollision().pushReaction(PushReaction.IMMOVEABLE));
 
     public static final DeferredBlock<BlockAmber> AMBER_BLOCK = BLOCKS.registerBlock("amber_block", BlockAmber::new, TTBlocks::amberProps);
 
     public static final DeferredBlock<BlockWardedGlass> WARDED_GLASS = BLOCKS.registerBlock("warded_glass", BlockWardedGlass::new,
             props -> props.strength(0.3F).sound(SoundType.GLASS).noOcclusion().isValidSpawn((state, level, pos, entityType) -> false).isRedstoneConductor((state, level, pos) -> false)
-                    .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false));
+                    .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, nearPlane) -> false));
 
     public static final DeferredBlock<BlockArcaneDoor> ARCANE_DOOR = BLOCKS.registerBlock("arcane_door", BlockArcaneDoor::new,
-            props -> props.mapColor(MapColor.WOOD).strength(3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.WOOD).strength(3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<BlockArcanePressurePlate> ARCANE_PRESSURE_PLATE = BLOCKS.registerBlock("arcane_pressure_plate", BlockArcanePressurePlate::new,
-            props -> props.mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noCollision().pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noCollision().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<BlockPlaceholder> OBSIDIAN_PLACEHOLDER = BLOCKS.registerBlock("placeholder_obsidian", props -> new BlockPlaceholder(props, true),
             props -> props.mapColor(MapColor.STONE).strength(2.5F, 3600000.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
@@ -942,13 +944,13 @@ public final class TTBlocks {
             props -> props.mapColor(MapColor.STONE).strength(2.5F, 3600000.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion().noLootTable().lightLevel(_ -> 13));
 
     public static final DeferredBlock<BlockHole> HOLE = BLOCKS.registerBlock("hole", BlockHole::new,
-            props -> props.mapColor(MapColor.STONE).strength(-1.0F, 6000000.0F).sound(SoundType.WOOL).lightLevel(state -> 10).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));
+            props -> props.mapColor(MapColor.STONE).strength(-1.0F, 6000000.0F).sound(SoundType.WOOL).lightLevel(state -> 10).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE));
 
     public static final DeferredBlock<BlockEffectSap> EFFECT_SAP = BLOCKS.registerBlock("effect_sap", BlockEffectSap::new, props -> props.mapColor(MapColor.COLOR_PURPLE).strength(0.0F, 999.0F)
-            .replaceable().noCollision().noOcclusion().lightLevel(state -> 7).randomTicks().noLootTable().pushReaction(PushReaction.DESTROY));
+            .replaceable().noCollision().noOcclusion().lightLevel(state -> 7).randomTicks().noLootTable().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<BlockEffectGlimmer> EFFECT_GLIMMER = BLOCKS.registerBlock("effect_glimmer", BlockEffectGlimmer::new,
-            props -> props.mapColor(MapColor.NONE).strength(0.0F, 999.0F).replaceable().noCollision().noOcclusion().lightLevel(state -> 15).noLootTable().pushReaction(PushReaction.DESTROY));
+            props -> props.mapColor(MapColor.NONE).strength(0.0F, 999.0F).replaceable().noCollision().noOcclusion().lightLevel(state -> 15).noLootTable().pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<BlockLoot> LOOT_URN_COMMON = lootBlock("loot_urn_common", BlockLoot.LootType.COMMON, false);
     public static final DeferredBlock<BlockLoot> LOOT_URN_UNCOMMON = lootBlock("loot_urn_uncommon", BlockLoot.LootType.UNCOMMON, false);
@@ -965,8 +967,7 @@ public final class TTBlocks {
     private TTBlocks() {}
 
     private static DeferredBlock<FlowerPotBlock> pottedPlant(String name, DeferredBlock<? extends Block> plant) {
-        return BLOCKS.registerBlock(name, props -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, plant, props),
-                props -> props.instabreak().noOcclusion().pushReaction(PushReaction.DESTROY));
+        return BLOCKS.registerBlock(name, props -> new FlowerPotBlock(plant.get(), props), props -> props.instabreak().noOcclusion().pushReaction(PushReaction.POPPED));
     }
 
     public static void register(IEventBus modBus) {

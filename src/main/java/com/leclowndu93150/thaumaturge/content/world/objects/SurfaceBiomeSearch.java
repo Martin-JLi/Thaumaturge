@@ -1,9 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.world.objects;
 
-import com.leclowndu93150.thaumaturge.registry.TTPlacementModifiers;
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
@@ -12,9 +11,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-public final class SurfaceBiomeSearch extends PlacementModifier {
+public final class SurfaceBiomeSearch implements PlacementModifier {
     public static final SurfaceBiomeSearch INSTANCE = new SurfaceBiomeSearch();
     public static final MapCodec<SurfaceBiomeSearch> CODEC = MapCodec.unit(INSTANCE);
     private static final int CELL_CENTER = QuartPos.SIZE / 2;
@@ -22,10 +20,11 @@ public final class SurfaceBiomeSearch extends PlacementModifier {
     private SurfaceBiomeSearch() {}
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos origin) {
+    public void modify(PlacementContext context, RandomSource random, BlockPos origin, Consumer<BlockPos> output) {
         Optional<PlacedFeature> feature = context.topFeature();
         if (feature.isEmpty()) {
-            return Stream.of(origin);
+            output.accept(origin);
+            return;
         }
         int minX = SectionPos.sectionToBlockCoord(SectionPos.blockToSectionCoord(origin.getX()));
         int minZ = SectionPos.sectionToBlockCoord(SectionPos.blockToSectionCoord(origin.getZ()));
@@ -35,15 +34,15 @@ public final class SurfaceBiomeSearch extends PlacementModifier {
                 int z = minZ + dz;
                 BlockPos surface = new BlockPos(x, context.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z);
                 if (context.generator().getBiomeGenerationSettings(context.getLevel().getBiome(surface)).hasFeature(feature.get())) {
-                    return Stream.of(surface);
+                    output.accept(surface);
+                    return;
                 }
             }
         }
-        return Stream.empty();
     }
 
     @Override
-    public PlacementModifierType<?> type() {
-        return TTPlacementModifiers.SURFACE_BIOME_SEARCH.get();
+    public MapCodec<SurfaceBiomeSearch> codec() {
+        return CODEC;
     }
 }

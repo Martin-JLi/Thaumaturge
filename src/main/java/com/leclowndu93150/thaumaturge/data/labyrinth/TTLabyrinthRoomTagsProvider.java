@@ -4,10 +4,10 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.Room
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.KeyTagProvider;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.TagKey;
 
-public final class TTLabyrinthRoomTagsProvider extends KeyTagProvider<RoomType> {
+public final class TTLabyrinthRoomTagsProvider extends TagsProvider<RoomType> {
     public TTLabyrinthRoomTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, RoomType.REGISTRY_KEY, lookupProvider);
     }

@@ -14,9 +14,11 @@ import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneShapedCraft
 import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneShapelessCraftingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.bus.api.IEventBus;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.DeferredRegister;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 
 public final class TTRecipeSerializers {
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, TTIds.MODID);
@@ -55,5 +57,13 @@ public final class TTRecipeSerializers {
 
     public static void register(IEventBus modBus) {
         RECIPE_SERIALIZERS.register(modBus);
+        // Fabric syncs recipes to clients per serializer (NeoForge did it per recipe type through
+        // OnDatapackSyncEvent#sendRecipes): sync every Thaumaturge recipe plus vanilla smelting, as TTRecipeTypes asks.
+        RECIPE_SERIALIZERS.getEntries().forEach(serializer -> {
+            if (serializer.get().streamCodec() != null) {
+                RecipeSynchronization.synchronizeRecipeSerializer(serializer.get());
+            }
+        });
+        RecipeSynchronization.synchronizeRecipeSerializer(SmeltingRecipe.SERIALIZER);
     }
 }

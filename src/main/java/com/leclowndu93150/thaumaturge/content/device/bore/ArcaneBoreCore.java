@@ -36,8 +36,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.CommonHooks;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayer;
 import org.jspecify.annotations.Nullable;
 
 public final class ArcaneBoreCore {

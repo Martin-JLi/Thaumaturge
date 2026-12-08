@@ -60,7 +60,7 @@ public final class PatternCrafterRenderer implements BlockEntityRenderer<BlockEn
         float u1 = (float) (state.patternType + 1) / MODE_FRAMES;
         poseStack.pushPose();
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(yaw(state.facing)));
+        poseStack.rotate(Axis.YP.rotationDegrees(yaw(state.facing)));
         RenderType modes = RenderTypes.entityCutout(MODES_TEXTURE);
         collector.submitCustomGeometry(poseStack, modes, (pose, buffer) -> symbol(pose, buffer, u0, u1, light));
         RenderType gear = RenderTypes.entityCutout(GEAR_TEXTURE);
@@ -72,7 +72,7 @@ public final class PatternCrafterRenderer implements BlockEntityRenderer<BlockEn
     private static void submitGear(PoseStack poseStack, SubmitNodeCollector collector, RenderType type, float x, float angle, int light) {
         poseStack.pushPose();
         poseStack.translate(x, GEAR_HEIGHT, GEAR_PLANE);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
+        poseStack.rotate(Axis.ZP.rotationDegrees(angle));
         collector.submitCustomGeometry(poseStack, type, (pose, buffer) -> gearQuad(pose, buffer, light));
         poseStack.popPose();
     }

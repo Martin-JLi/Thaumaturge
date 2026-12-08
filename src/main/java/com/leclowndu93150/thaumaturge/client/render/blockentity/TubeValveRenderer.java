@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.render.TTBlockModelSubmits;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeValve;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -17,7 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.standalone.StandaloneModelKey;
 import org.jspecify.annotations.Nullable;
 
 public final class TubeValveRenderer implements BlockEntityRenderer<BlockEntityTubeValve, TubeValveRenderState> {
@@ -51,7 +52,7 @@ public final class TubeValveRenderer implements BlockEntityRenderer<BlockEntityT
         state.parts.clear();
         state.model = Minecraft.getInstance().getModelManager().getStandaloneModel(MODEL);
         if (state.model != null && valve.getLevel() instanceof ClientLevel level) {
-            state.model.collectParts(level, valve.getBlockPos(), blockState, level.getRandom(), state.parts);
+            TTBlockModelSubmits.collectParts(state.model, level, valve.getBlockPos(), blockState, level.getRandom(), state.parts);
         }
     }
 
@@ -63,23 +64,23 @@ public final class TubeValveRenderer implements BlockEntityRenderer<BlockEntityT
         poseStack.pushPose();
         poseStack.translate(CENTER, CENTER, CENTER);
         orient(poseStack, state.facing);
-        poseStack.mulPose(Axis.YP.rotationDegrees(SPIN_RATIO * state.rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(SPIN_RATIO * state.rotation));
         poseStack.translate(0.0F, REST_SINK - state.rotation / FULL_TURN * SINK_TRAVEL, 0.0F);
         poseStack.translate(-CENTER, -CENTER, -CENTER);
-        collector.submitMultiLayerBlockModel(poseStack, state.parts, true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        TTBlockModelSubmits.submitMultiLayer(collector, poseStack, state.parts, true, NO_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         if (state.breakProgress != null) {
-            collector.submitBreakingBlockModel(poseStack, state.model, state.seed, state.breakProgress.progress());
+            collector.submitBreakingBlockModel(poseStack, state.parts, state.breakProgress.progress(), true);
         }
         poseStack.popPose();
     }
 
     private static void orient(PoseStack poseStack, Direction facing) {
         switch (facing) {
-            case DOWN -> poseStack.mulPose(Axis.XP.rotationDegrees(HALF_TURN));
-            case NORTH -> poseStack.mulPose(Axis.XN.rotationDegrees(QUARTER_TURN));
-            case SOUTH -> poseStack.mulPose(Axis.XP.rotationDegrees(QUARTER_TURN));
-            case WEST -> poseStack.mulPose(Axis.ZP.rotationDegrees(QUARTER_TURN));
-            case EAST -> poseStack.mulPose(Axis.ZN.rotationDegrees(QUARTER_TURN));
+            case DOWN -> poseStack.rotate(Axis.XP.rotationDegrees(HALF_TURN));
+            case NORTH -> poseStack.rotate(Axis.XN.rotationDegrees(QUARTER_TURN));
+            case SOUTH -> poseStack.rotate(Axis.XP.rotationDegrees(QUARTER_TURN));
+            case WEST -> poseStack.rotate(Axis.ZP.rotationDegrees(QUARTER_TURN));
+            case EAST -> poseStack.rotate(Axis.ZN.rotationDegrees(QUARTER_TURN));
             default -> {
             }
         }

@@ -80,8 +80,8 @@ public final class CopperGolemRig extends CopperGolemModel {
             body.xRot *= 0.2F;
             body.zRot *= 0.2F;
         }
-        if (state.attackTime > 0.0F) {
-            rightArm.xRot -= Mth.sin(state.attackTime * Mth.PI) * 1.8F;
+        if (state.swingAnimation > 0.0F) {
+            rightArm.xRot -= Mth.sin(state.swingAnimation * Mth.PI) * 1.8F;
         }
         if (state.combat && state.props.arms() == TTGolemParts.ARMS_DARTS.get()) {
             rightArm.xRot = leftArm.xRot = -Mth.HALF_PI + state.xRot * Mth.DEG_TO_RAD;

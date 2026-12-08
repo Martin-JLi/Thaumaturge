@@ -8,7 +8,7 @@ import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.event.level.ChunkEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.level.ChunkEvent;
 
 public final class AuraRetrogenTests {
     private static final BlockPos SPOT = new BlockPos(2, 1, 3);

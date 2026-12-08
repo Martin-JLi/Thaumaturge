@@ -1,7 +1,8 @@
 package com.leclowndu93150.thaumaturge.client.particle;
 
+import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.leclowndu93150.thaumaturge.Thaumaturge;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -46,7 +47,7 @@ public final class ParticleSheet {
     }
 
     SingleQuadParticle.Layer layer(boolean sorted, RenderPipeline pipeline) {
-        return layers.computeIfAbsent(pipeline, p -> new SingleQuadParticle.Layer(sorted, texture, p));
+        return layers.computeIfAbsent(pipeline, p -> new SingleQuadParticle.Layer(sorted, texture, p, TTFXPipelines.oit(p)));
     }
 
     void invalidate() {

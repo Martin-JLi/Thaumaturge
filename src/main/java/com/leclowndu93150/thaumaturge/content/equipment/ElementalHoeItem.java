@@ -1,12 +1,13 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.EventHooks;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoneMealItem;
-import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
@@ -15,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-public final class ElementalHoeItem extends HoeItem {
+public final class ElementalHoeItem extends Item {
     private static final int TILL_RADIUS = 1;
     private static final int GRID_SIDE = TILL_RADIUS * 2 + 1;
     private static final int GRID_CELLS = GRID_SIDE * GRID_SIDE;
@@ -30,7 +31,7 @@ public final class ElementalHoeItem extends HoeItem {
     private static final float PUFF_BLUE = 0.1F;
 
     public ElementalHoeItem(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Properties properties) {
-        super(material, attackDamageBaseline, attackSpeedBaseline, properties);
+        super(properties.hoe(material, attackDamageBaseline, attackSpeedBaseline));
     }
 
     @Override
@@ -51,7 +52,7 @@ public final class ElementalHoeItem extends HoeItem {
         if (tilled) {
             return InteractionResult.SUCCESS;
         }
-        if (!BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, origin, player)) {
+        if (!EventHooks.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, origin, player)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {

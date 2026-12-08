@@ -60,7 +60,7 @@ public final class WispRenderer extends EntityRenderer<WispEntity, WispRenderSta
         }
         poseStack.pushPose();
         poseStack.translate(0.0F, CENTER_Y, 0.0F);
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         int nodeFrame = NODE_FRAME_START + state.tick % FRAME_SPREAD;
         submitQuad(collector, poseStack, NODES_TYPE, NODE_GRID, nodeFrame, AURA_SCALE, state.color, AURA_ALPHA);
         submitQuad(collector, poseStack, NODES_TYPE, NODE_GRID, nodeFrame, CORE_SCALE, 0xFFFFFF, CORE_ALPHA);

@@ -101,18 +101,18 @@ public final class EldritchCapRenderer<T extends BlockEntity> implements BlockEn
         RenderType type = RenderTypes.entityCutout(state.outerLands ? outerTexture : texture);
         poseStack.pushPose();
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.XN.rotationDegrees(UPRIGHT_DEGREES));
+        poseStack.rotate(Axis.XN.rotationDegrees(UPRIGHT_DEGREES));
         EldritchObeliskRenderer.submitCap(meshId, poseStack, collector, type, state.lightCoords);
         poseStack.popPose();
     }
 
     private static void placeEye(PoseStack poseStack, int side) {
         poseStack.translate(CENTER, 0.0F, CENTER);
-        poseStack.mulPose(Axis.YP.rotationDegrees(EYE_BASE_YAW + side * EYE_SIDE_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(EYE_BASE_YAW + side * EYE_SIDE_DEGREES));
         poseStack.translate(0.0F, EYE_HEIGHT, EYE_REACH);
-        poseStack.mulPose(Axis.XP.rotationDegrees(EYE_TILT_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(EYE_TILT_DEGREES));
         poseStack.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
         poseStack.translate(0.0F, EYE_LIFT, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(FLIP_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(FLIP_DEGREES));
     }
 }

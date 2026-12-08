@@ -17,7 +17,7 @@ public final class WandTipTracker {
     private WandTipTracker() {}
 
     public static void capture(PoseStack poseStack, float tipModelY) {
-        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
         Vector3f offset = poseStack.last().pose().transformPosition(new Vector3f(0.0F, tipModelY, 0.0F));
         tip = camera.position().add(offset.x, offset.y, offset.z);
         captureTime = Util.getMillis();

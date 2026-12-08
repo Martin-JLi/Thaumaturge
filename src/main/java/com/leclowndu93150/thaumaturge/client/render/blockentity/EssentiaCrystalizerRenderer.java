@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
+import com.leclowndu93150.thaumaturge.client.render.TTBlockModelSubmits;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.essentia.crystalizer.BlockEntityEssentiaCrystalizer;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -19,7 +20,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.standalone.StandaloneModelKey;
 import org.jspecify.annotations.Nullable;
 
 public final class EssentiaCrystalizerRenderer implements BlockEntityRenderer<BlockEntityEssentiaCrystalizer, EssentiaCrystalizerRenderState> {
@@ -49,7 +50,7 @@ public final class EssentiaCrystalizerRenderer implements BlockEntityRenderer<Bl
         state.crystalParts.clear();
         BlockStateModel model = Minecraft.getInstance().getModelManager().getStandaloneModel(CRYSTAL_MODEL);
         if (state.active && model != null && crystalizer.getLevel() instanceof ClientLevel clientLevel) {
-            model.collectParts(clientLevel, crystalizer.getBlockPos(), crystalizer.getBlockState(), clientLevel.getRandom(), state.crystalParts);
+            TTBlockModelSubmits.collectParts(model, clientLevel, crystalizer.getBlockPos(), crystalizer.getBlockState(), clientLevel.getRandom(), state.crystalParts);
         }
     }
 
@@ -66,10 +67,10 @@ public final class EssentiaCrystalizerRenderer implements BlockEntityRenderer<Bl
         for (CrystalPlacement crystal : CRYSTALS) {
             poseStack.pushPose();
             poseStack.translate(crystal.x() * PIXEL, 0.0F, crystal.z() * PIXEL);
-            poseStack.mulPose(Axis.YP.rotationDegrees(crystal.turn() + state.spin));
+            poseStack.rotate(Axis.YP.rotationDegrees(crystal.turn() + state.spin));
             poseStack.scale(crystal.scale(), crystal.scale(), crystal.scale());
             poseStack.translate(-0.5F, 0.0F, -0.5F);
-            collector.submitMultiLayerBlockModel(poseStack, state.crystalParts, true, state.tints, light, OverlayTexture.NO_OVERLAY, 0);
+            TTBlockModelSubmits.submitMultiLayer(collector, poseStack, state.crystalParts, true, state.tints, light, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }
         poseStack.popPose();

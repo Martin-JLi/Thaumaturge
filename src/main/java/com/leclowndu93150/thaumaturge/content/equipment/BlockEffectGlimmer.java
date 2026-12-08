@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -12,15 +11,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockEffectGlimmer extends Block {
-    public static final MapCodec<BlockEffectGlimmer> CODEC = simpleCodec(BlockEffectGlimmer::new);
-
     public BlockEffectGlimmer(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockEffectGlimmer> codec() {
-        return CODEC;
     }
 
     @Override

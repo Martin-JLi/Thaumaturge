@@ -97,7 +97,7 @@ public final class ResearchTableRenderer implements BlockEntityRenderer<BlockEnt
             collector.submitModelPart(model.scrollTube, poseStack, RenderTypes.entityCutout(SCROLL_TEXTURE), light, OverlayTexture.NO_OVERLAY, null);
             poseStack.pushPose();
             poseStack.scale(RIBBON_SCALE, RIBBON_SCALE, RIBBON_SCALE);
-            collector.submitModelPart(model.scrollRibbon, poseStack, RenderTypes.entityCutout(SCROLL_TEXTURE), light, OverlayTexture.NO_OVERLAY, null, OPAQUE | state.noteColor, null);
+            collector.submitModelPart(model.scrollRibbon, poseStack, RenderTypes.entityCutout(SCROLL_TEXTURE), light, OverlayTexture.NO_OVERLAY, null, OPAQUE | state.noteColor);
             poseStack.popPose();
         }
         poseStack.popPose();
@@ -106,7 +106,7 @@ public final class ResearchTableRenderer implements BlockEntityRenderer<BlockEnt
     private static void submitInkwell(PoseStack poseStack, SubmitNodeCollector collector, int light) {
         poseStack.pushPose();
         poseStack.translate(INKWELL_X, 0.0F, INKWELL_Z);
-        poseStack.mulPose(Axis.XP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.XP.rotationDegrees(HALF_TURN));
         for (TTMeshPart part : GolemMeshes.get(INKWELL_MESH).parts()) {
             collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(INKWELL_TEXTURE), (pose, buffer) -> GolemMeshes.renderPart(part, pose, buffer, light, WHITE));
         }
@@ -116,8 +116,8 @@ public final class ResearchTableRenderer implements BlockEntityRenderer<BlockEnt
     private static void submitQuill(PoseStack poseStack, SubmitNodeCollector collector, int light) {
         poseStack.pushPose();
         poseStack.translate(QUILL_X, QUILL_Y, QUILL_Z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(QUILL_YAW));
-        poseStack.mulPose(Axis.XP.rotationDegrees(HALF_TURN));
+        poseStack.rotate(Axis.YP.rotationDegrees(QUILL_YAW));
+        poseStack.rotate(Axis.XP.rotationDegrees(HALF_TURN));
         poseStack.scale(QUILL_SCALE, QUILL_SCALE, QUILL_SCALE);
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(QUILL_TEXTURE), (pose, buffer) -> quill(pose, buffer, light));
         poseStack.popPose();

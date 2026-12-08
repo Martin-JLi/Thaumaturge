@@ -22,11 +22,11 @@ import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.datamaps.AdvancedDataMapType;
-import net.neoforged.neoforge.registries.datamaps.DataMapValueRemover;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.datamaps.AdvancedDataMapType;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.datamaps.DataMapValueRemover;
+import com.leclowndu93150.thaumaturge.platform.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 @EventBusSubscriber(modid = TTIds.MODID)
 public record InfernalBonus(HolderSet<Item> items, IntProvider count, float chance) {

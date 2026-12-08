@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 public final class CrystalUnbakedModel implements CustomUnbakedBlockStateModel {
     public static final CrystalUnbakedModel INSTANCE = new CrystalUnbakedModel();

@@ -39,9 +39,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     private static final double UNSET_MAP_POSITION = -9999.0;
@@ -156,6 +156,8 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     private @Nullable EditBox searchBox;
     private @Nullable EntryNode hovered;
     private final DragTracker drag = new DragTracker();
+    /** Tracked from this screen's own events: in 26.3 {@code MouseHandler#isLeftPressed} only updates while no screen is open. */
+    private boolean leftHeld;
     private final MapAxis axisX = new MapAxis(rememberedX);
     private final MapAxis axisY = new MapAxis(rememberedY);
     private int boundLeft;
@@ -188,6 +190,8 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
 
     @Override
     protected void init() {
+        // Returning from an entry page: the release of the click that opened it went to that page.
+        leftHeld = false;
         if (minecraft == null || minecraft.player == null) {
             return;
         }
@@ -244,7 +248,8 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            leftHeld = false;
             drag.release();
         }
         return super.mouseReleased(event);
@@ -253,7 +258,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         if (searching) {
-            if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+            if (event.key() == InputConstants.KEY_ESCAPE) {
                 setSearchMode(false);
                 return true;
             }
@@ -272,7 +277,10 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != GLFW.GLFW_MOUSE_BUTTON_LEFT || model == null) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            leftHeld = true;
+        }
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || model == null) {
             return super.mouseClicked(event, doubleClick);
         }
         double mx = event.x();
@@ -519,7 +527,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     }
 
     private void updateDrag(int mouseX, int mouseY) {
-        boolean down = GLFW.glfwGetMouseButton(minecraft.getWindow().handle(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+        boolean down = leftHeld;
         if (!down || !inViewport(mouseX, mouseY)) {
             drag.release();
             return;
@@ -779,7 +787,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     private void openDetail(EntryNode node) {
         storeState();
         playSound(TTSounds.PAGE, PAGE_VOLUME);
-        minecraft.setScreen(new EntryDetailScreen(node.holder(), node.id(), this));
+        minecraft.gui.setScreen(new EntryDetailScreen(node.holder(), node.id(), this));
     }
 
     private boolean clickEntry(EntryNode node) {

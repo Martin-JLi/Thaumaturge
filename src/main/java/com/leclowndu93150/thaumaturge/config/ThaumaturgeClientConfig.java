@@ -1,6 +1,6 @@
 package com.leclowndu93150.thaumaturge.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.ModConfigSpec;
 
 public final class ThaumaturgeClientConfig {
     public static final String DONATOR_CAPE_KEY = "donator_cape";

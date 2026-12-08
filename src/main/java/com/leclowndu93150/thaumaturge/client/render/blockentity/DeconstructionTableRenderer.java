@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 public final class DeconstructionTableRenderer implements BlockEntityRenderer<BlockEntityDeconstructionTable, DeconstructionTableRenderState> {
@@ -86,14 +86,14 @@ public final class DeconstructionTableRenderer implements BlockEntityRenderer<Bl
         float spin = state.ticks % TIME_PERIOD;
         poseStack.pushPose();
         poseStack.translate(CENTER, TABLE_Y, CENTER);
-        poseStack.mulPose(Axis.XP.rotationDegrees(FLIP_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(FLIP_DEGREES));
         collector.submitModelPart(model.root, poseStack, RenderTypes.entityCutout(TEXTURE), light, OverlayTexture.NO_OVERLAY, null);
         poseStack.popPose();
         if (state.book != null) {
             poseStack.pushPose();
             poseStack.translate(CENTER, BOOK_Y, CENTER);
-            poseStack.mulPose(Axis.XP.rotationDegrees(LAY_FLAT_DEGREES));
-            poseStack.mulPose(Axis.YP.rotationDegrees(FLIP_DEGREES));
+            poseStack.rotate(Axis.XP.rotationDegrees(LAY_FLAT_DEGREES));
+            poseStack.rotate(Axis.YP.rotationDegrees(FLIP_DEGREES));
             poseStack.scale(BOOK_SCALE, BOOK_SCALE, BOOK_SCALE);
             state.book.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);
             poseStack.popPose();
@@ -101,7 +101,7 @@ public final class DeconstructionTableRenderer implements BlockEntityRenderer<Bl
         if (state.input != null) {
             poseStack.pushPose();
             poseStack.translate(CENTER, ITEM_Y, CENTER);
-            poseStack.mulPose(Axis.YP.rotationDegrees(spin + FLIP_DEGREES));
+            poseStack.rotate(Axis.YP.rotationDegrees(spin + FLIP_DEGREES));
             poseStack.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
             state.input.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, OUTLINE_NONE);
             poseStack.popPose();
@@ -109,8 +109,8 @@ public final class DeconstructionTableRenderer implements BlockEntityRenderer<Bl
         if (state.aspect != null && state.aspect.isBound()) {
             poseStack.pushPose();
             poseStack.translate(CENTER, ASPECT_Y, CENTER);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-spin));
-            poseStack.mulPose(Axis.XP.rotationDegrees(LAY_FLAT_DEGREES));
+            poseStack.rotate(Axis.YP.rotationDegrees(-spin));
+            poseStack.rotate(Axis.XP.rotationDegrees(LAY_FLAT_DEGREES));
             poseStack.scale(ASPECT_SIZE, ASPECT_SIZE, ASPECT_SIZE);
             Holder<IAspect> aspect = state.aspect;
             collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(aspect.value().texture()),

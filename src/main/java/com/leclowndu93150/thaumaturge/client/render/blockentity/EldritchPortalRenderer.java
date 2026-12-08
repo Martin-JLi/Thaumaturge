@@ -54,7 +54,7 @@ public final class EldritchPortalRenderer implements BlockEntityRenderer<BlockEn
         int frame = Math.floorMod((int) state.animationTime, FRAME_COUNT);
         poseStack.pushPose();
         poseStack.translate(CENTER, CENTER, CENTER);
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         collector.submitCustomGeometry(poseStack, TTFXRenderTypes.translucent(state.towardOverworld ? TEXTURE_OVERWORLD : TEXTURE),
                 (pose, buffer) -> PortalStrip.write(pose, buffer, halfWidth, halfHeight, frame, FRAME_COUNT, WHITE));
         poseStack.popPose();

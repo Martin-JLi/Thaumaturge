@@ -1,5 +1,7 @@
 package com.leclowndu93150.thaumaturge.data.model;
 
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.item.TrimmedArmorModel;
+import net.minecraft.util.CommonColors;
 import com.leclowndu93150.thaumaturge.client.color.AspectColorTint;
 import com.leclowndu93150.thaumaturge.client.color.AspectFilterTint;
 import com.leclowndu93150.thaumaturge.client.color.CrystalAspectTint;
@@ -79,7 +81,7 @@ import net.minecraft.client.color.item.Dye;
 import net.minecraft.client.color.item.GrassColorSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.ModelProvider;
+import com.leclowndu93150.thaumaturge.platform.datagen.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -109,8 +111,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.StairsShape;
-import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
-import net.neoforged.neoforge.client.model.generators.template.RootTransformsBuilder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.generators.template.RootTransformsBuilder;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
@@ -402,7 +404,7 @@ public final class TTModelProvider extends ModelProvider {
         Material baseTex = new Material(TTIds.rl("item/" + name));
         Material overTex = new Material(TTIds.rl("item/" + name + "_over"));
         ModelTemplates.TWO_LAYERED_ITEM.create(itemModelId, TextureMapping.layered(baseTex, overTex), itemModels.modelOutput);
-        itemModels.generateDynamicTrimmableItem(item, itemModelId, slotTrimPrefix, ROBES_UNDYED_ARGB);
+        dynamicTrimmableItem(itemModels, item, itemModelId, slotTrimPrefix, ROBES_UNDYED_ARGB);
     }
 
     private static void registerDyeableCrimsonArmor(ItemModelGenerators itemModels, Item item) {
@@ -413,9 +415,15 @@ public final class TTModelProvider extends ModelProvider {
                 ItemModelUtils.plainModel(plainModel)));
     }
 
+    // NeoForge 26.3 ItemModelGeneratorsExtension#generateDynamicTrimmableItem (neoforge:trimmed_armor item model)
+    private static void dynamicTrimmableItem(ItemModelGenerators itemModels, Item armor, Identifier baseArmorModel, Identifier slotTrimPrefix, int color) {
+        ItemModel.Unbaked armorModel = color != CommonColors.WHITE ? ItemModelUtils.tintedModel(baseArmorModel, new Dye(color)) : ItemModelUtils.plainModel(baseArmorModel);
+        itemModels.itemModelOutput.accept(armor, new TrimmedArmorModel.Unbaked(armorModel, slotTrimPrefix, Optional.empty()));
+    }
+
     private static void registerTrimmableArmor(ItemModelGenerators itemModels, Item item, Identifier slotTrimPrefix) {
         Identifier itemModelId = ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(item), itemModels.modelOutput);
-        itemModels.generateDynamicTrimmableItem(item, itemModelId, slotTrimPrefix);
+        dynamicTrimmableItem(itemModels, item, itemModelId, slotTrimPrefix, CommonColors.WHITE);
     }
 
     private static void registerMirrorItem(ItemModelGenerators itemModels, Item item, String frameTexture) {
@@ -1953,8 +1961,10 @@ public final class TTModelProvider extends ModelProvider {
     }
 
     private void paving(BlockModelGenerators blockModels, Block block, String name) {
-        TextureMapping mapping = new TextureMapping().put(TextureSlot.DIRT, texture("arcane_brick_stone")).put(TextureSlot.TOP, texture(name)).put(TextureSlot.PARTICLE, texture(name));
-        Identifier model = ModelTemplates.FARMLAND.create(block, mapping, blockModels.modelOutput);
+        // 26.3 dropped the farmland template; farmland now uses the indented bottom/top cube (dirt -> side + bottom)
+        TextureMapping mapping = new TextureMapping().put(TextureSlot.SIDE, texture("arcane_brick_stone")).put(TextureSlot.BOTTOM, texture("arcane_brick_stone")).put(TextureSlot.TOP, texture(name))
+                .put(TextureSlot.PARTICLE, texture(name));
+        Identifier model = ModelTemplates.CUBE_BOTTOM_TOP_INDENTED.create(block, mapping, blockModels.modelOutput);
         blockModels.blockStateOutput.accept(new SingleModelDefinition(block, new ConnectedSheetModel(Optional.of(model), Map.of(Direction.UP, connectedTexture(name, false)), Optional.empty())));
         blockModels.registerSimpleItemModel(block.asItem(), model);
     }

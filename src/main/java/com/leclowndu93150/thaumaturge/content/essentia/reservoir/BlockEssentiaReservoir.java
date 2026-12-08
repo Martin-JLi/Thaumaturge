@@ -1,9 +1,9 @@
 package com.leclowndu93150.thaumaturge.content.essentia.reservoir;
 
 import com.leclowndu93150.thaumaturge.api.casters.IInteractWithCaster;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEssentiaTransport;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -26,17 +26,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEssentiaReservoir extends BaseEntityBlock implements IInteractWithCaster {
-    public static final MapCodec<BlockEssentiaReservoir> CODEC = simpleCodec(BlockEssentiaReservoir::new);
     private static final int MAX_COMPARATOR_STEP = 14;
 
     public BlockEssentiaReservoir(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.FACING, Direction.DOWN));
-    }
-
-    @Override
-    protected MapCodec<BlockEssentiaReservoir> codec() {
-        return CODEC;
     }
 
     @Override
@@ -100,7 +94,7 @@ public final class BlockEssentiaReservoir extends BaseEntityBlock implements IIn
             level.invalidateCapabilities(pos);
             BlockEssentiaTransport.refreshConnectionsAround(level, pos);
         }
-        player.swing(hand);
+        EntityActions.swing(player, hand);
         return true;
     }
 }

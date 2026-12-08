@@ -25,7 +25,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.neoforged.fml.ModList;
+import com.leclowndu93150.thaumaturge.platform.fml.ModList;
 
 public final class AmuletVisItem extends Item {
     private static final String TEXT_KEY = "item.thaumaturge.amulet_vis.text";
@@ -160,7 +160,7 @@ public final class AmuletVisItem extends Item {
     private record CurioSource(int priority) implements RechargeSource {
         @Override
         public void collect(ServerPlayer player, List<Target> targets) {
-            if (!ModList.get().isLoaded(TTIds.CURIOS)) {
+            if (!ThaumaturgeCuriosCompat.ENABLED) {
                 return;
             }
             for (ItemStack curio : ThaumaturgeCuriosCompat.equippedCurios(player)) {

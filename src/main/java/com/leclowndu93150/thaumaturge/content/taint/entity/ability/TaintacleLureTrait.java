@@ -41,7 +41,7 @@ public final class TaintacleLureTrait implements MobTrait {
         for (int attempt = 0; attempt < LANDING_ATTEMPTS; attempt++) {
             double x = taintacle.getX() + random.nextInt(LANDING_SPREAD * 2 + 1) - LANDING_SPREAD;
             double z = taintacle.getZ() + random.nextInt(LANDING_SPREAD * 2 + 1) - LANDING_SPREAD;
-            if (target.randomTeleport(x, taintacle.getY(), z, true)) {
+            if (target.randomTeleport(x, taintacle.getY(), z, true, state -> false)) {
                 level.playSound(null, fromX, fromY, fromZ, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, SOUND_VOLUME, SOUND_PITCH);
                 level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, SOUND_VOLUME, SOUND_PITCH);
                 return;

@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.world.plant;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -25,9 +24,6 @@ public abstract class AbstractTTPlant extends VegetationBlock {
     protected AbstractTTPlant(BlockBehaviour.Properties properties) {
         super(properties.offsetType(BlockBehaviour.OffsetType.XZ));
     }
-
-    @Override
-    protected abstract MapCodec<? extends AbstractTTPlant> codec();
 
     @Override
     protected abstract boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos);

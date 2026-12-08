@@ -10,6 +10,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,11 +37,11 @@ public record GrowAction(float base, float perPower) implements SpellAction {
             }
             for (int pulse = 0; pulse < pulses; pulse++) {
                 BlockState state = level.getBlockState(pos);
-                if (!(state.getBlock() instanceof BonemealableBlock growable) || !growable.isValidBonemealTarget(level, pos, state)) {
+                if (!(state.getBlock() instanceof BonemealableBlock growable) || !growable.isValidBonemealTarget(level, pos, state, BonemealSource.INTERACTION)) {
                     break;
                 }
-                if (growable.isBonemealSuccess(level, level.getRandom(), pos, state)) {
-                    growable.performBonemeal(level, level.getRandom(), pos, state);
+                if (growable.isBonemealSuccess(level, level.getRandom(), pos, state, BonemealSource.INTERACTION)) {
+                    growable.performBonemeal(level, level.getRandom(), pos, state, BonemealSource.INTERACTION);
                 }
                 level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 0);
             }

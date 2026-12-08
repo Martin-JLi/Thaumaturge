@@ -1,23 +1,119 @@
 import com.diffplug.spotless.LineEnding
-import net.neoforged.moddevgradle.dsl.NeoForgeExtension
-import org.gradle.external.javadoc.CoreJavadocOptions
-import org.gradle.jvm.tasks.Jar
 
 plugins {
-    id("dev.prism")
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
     id("com.diffplug.spotless") version "8.9.0"
+    `maven-publish`
 }
 
 fun prop(name: String): String = providers.gradleProperty(name).get()
 
-val minecraftVersion = prop("minecraft_version")
-
 group = prop("mod_group_id")
-version = prop("mod_version")
+version = "${prop("mod_version")}+${prop("minecraft_version")}-fabric"
+base { archivesName = prop("mod_id") }
 
 repositories {
+    maven("https://maven.blamejared.com/") { name = "BlameJared" }
+    maven("https://api.modrinth.com/maven") {
+        name = "Modrinth"
+        content { includeGroup("maven.modrinth") }
+    }
     mavenCentral()
 }
+
+// Integrations whose mods have no Fabric 26.3 build are excluded from compilation.
+val excludedSources = listOf(
+    "com/leclowndu93150/thaumaturge/compat/dynamictrees/**",
+    "com/leclowndu93150/thaumaturge/compat/apothicenchanting/**",
+    "com/leclowndu93150/thaumaturge/compat/ftblibrary/**",
+)
+
+sourceSets {
+    main {
+        java { excludedSources.forEach { exclude(it) } }
+    }
+}
+
+loom {
+    mods {
+        register(prop("mod_id")) { sourceSet(sourceSets.main.get()) }
+    }
+    runs {
+        named("client") { runDir("run") }
+        named("server") { runDir("run"); programArg("--nogui") }
+    }
+}
+
+// Generated resources (models, lang, recipes, loot, tags, worldgen, data maps, ...) are produced by `runDatagen`
+// into src/generated/resources (gitignored) and added to the main resources.
+fabricApi {
+    configureDataGeneration {
+        client = true
+        modId = prop("mod_id")
+        outputDirectory = file("src/generated/resources")
+        addToResources = true
+    }
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${prop("minecraft_version")}")
+    implementation("net.fabricmc:fabric-loader:${prop("loader_version")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${prop("fabric_api_version")}")
+
+    // NeoForge-style TOML configs (ModConfigSpec) are backed by NightConfig, shipped jar-in-jar.
+    implementation("com.electronwill.night-config:core:${prop("night_config_version")}")
+    implementation("com.electronwill.night-config:toml:${prop("night_config_version")}")
+    include("com.electronwill.night-config:core:${prop("night_config_version")}")
+    include("com.electronwill.night-config:toml:${prop("night_config_version")}")
+
+    compileOnly("mezz.jei:jei-${prop("minecraft_version")}-common-api:${prop("jei_version")}")
+    compileOnly("mezz.jei:jei-${prop("minecraft_version")}-fabric-api:${prop("jei_version")}")
+    compileOnly("mezz.jei:jei-${prop("minecraft_version")}-fabric:${prop("jei_version")}")
+    runtimeOnly("mezz.jei:jei-${prop("minecraft_version")}-fabric:${prop("jei_version")}")
+    compileOnly("net.mezzdev.config:mezz_config-${prop("minecraft_version")}-fabric:0.7.1")
+
+    compileOnly("maven.modrinth:jade:${prop("jade_version")}")
+    runtimeOnly("maven.modrinth:jade:${prop("jade_version")}")
+    runtimeOnly("maven.modrinth:lithostitched:${prop("lithostitched_version")}")
+    compileOnly("maven.modrinth:iris:${prop("iris_version")}")
+    compileOnly("maven.modrinth:distanthorizons:${prop("distant_horizons_version")}")
+}
+
+tasks.processResources {
+    val props = mapOf(
+        "version" to project.version,
+        "mod_id" to prop("mod_id"),
+        "mod_name" to prop("mod_name"),
+        "description" to prop("mod_description"),
+        "license" to prop("mod_license"),
+        "minecraft_version_range" to prop("minecraft_version_range"),
+        "loader_version" to prop("loader_version"),
+    )
+    inputs.properties(props)
+    // Plain token replacement (not Groovy templates): fabric.mod.json contains '$' in injected class names.
+    filesMatching(listOf("fabric.mod.json", "pack.mcmeta")) {
+        filter { line -> props.entries.fold(line) { acc, (k, v) -> acc.replace("\${" + k + "}", v.toString()) } }
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release = 25
+    options.encoding = "UTF-8"
+    options.compilerArgs.add("-Xmaxerrs")
+    options.compilerArgs.add("100000")
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+tasks.jar {
+    exclude("com/leclowndu93150/thaumaturge/debug/**")
+    from("LICENSE") { rename { "${it}_${prop("mod_id")}" } }
+}
+
+tasks.named("test") { enabled = false }
 
 spotless {
     lineEndings = LineEnding.UNIX
@@ -43,117 +139,5 @@ spotless {
         )
         trimTrailingWhitespace()
         endWithNewline()
-    }
-}
-
-prism {
-    curseMaven()
-    modrinthMaven()
-    maven("BlameJared", "https://maven.blamejared.com/")
-    maven("IllusiveSoulworks", "https://maven.theillusivec4.top/")
-    maven("FTB", "https://maven.ftb.dev/releases")
-
-    metadata {
-        modId = prop("mod_id")
-        name = prop("mod_name")
-        description = prop("mod_description")
-        license = prop("mod_license")
-        prop("mod_authors").split(",").forEach { author(it.trim()) }
-        expand("minecraft_version_range", prop("minecraft_version_range"))
-        expand("neoforge_version_range", prop("neo_version_range"))
-    }
-
-    version(minecraftVersion) {
-        parchmentMinecraftVersion = prop("parchment_minecraft_version")
-        parchmentMappingsVersion = prop("parchment_mappings_version")
-
-        neoforge {
-            loaderVersion = prop("neo_version")
-
-            dependencies {
-                implementation("maven.modrinth:XaDC71GB:84kuUpr4")
-
-                compileOnly("mezz.jei:jei-$minecraftVersion-common-api:${prop("jei_version")}")
-                compileOnly("mezz.jei:jei-$minecraftVersion-neoforge-api:${prop("jei_version")}")
-                compileOnly("mezz.jei:jei-$minecraftVersion-neoforge:${prop("jei_version")}")
-                runtimeOnly("mezz.jei:jei-$minecraftVersion-neoforge:${prop("jei_version")}")
-
-                compileOnly("top.theillusivec4.curios:curios-neoforge:${prop("curios_version")}+$minecraftVersion:api")
-                runtimeOnly("top.theillusivec4.curios:curios-neoforge:${prop("curios_version")}+$minecraftVersion")
-
-                compileOnly("maven.modrinth:jade:${prop("jade_version")}")
-                compileOnly("dev.ftb.mods:ftb-library-neoforge:${prop("ftb_library_version")}")
-                runtimeOnly("maven.modrinth:jade:${prop("jade_version")}")
-
-                compileOnly("maven.modrinth:distanthorizons:${prop("distant_horizons_version")}")
-                compileOnly("maven.modrinth:vdjF5PL5:${prop("dynamic_trees_version")}")
-                compileOnly("maven.modrinth:iris:${prop("iris_version")}")
-                runtimeOnly("maven.modrinth:iris:${prop("iris_version")}")
-                runtimeOnly("maven.modrinth:sodium:${prop("sodium_version")}")
-                runtimeOnly("maven.modrinth:spark:${prop("spark_version")}")
-            }
-
-            rawProject {
-                val sourceSets = extensions.getByType<SourceSetContainer>()
-                val main = sourceSets.getByName("main")
-                val test = sourceSets.getByName("test")
-                test.compileClasspath += main.output + main.compileClasspath
-                test.runtimeClasspath += main.output + main.runtimeClasspath
-                tasks.named("test") { enabled = false }
-
-                extensions.configure<JavaPluginExtension> { withJavadocJar() }
-                tasks.withType<Javadoc>().configureEach {
-                    (options as CoreJavadocOptions).addStringOption("Xdoclint:none", "-quiet")
-                    isFailOnError = false
-                }
-                tasks.named<Jar>("jar") { exclude("com/leclowndu93150/thaumaturge/debug/**") }
-
-                extensions.configure<NeoForgeExtension> {
-                    mods.named(prop("mod_id")) { sourceSet(test) }
-                    runs.named("client") { gameDirectory.set(file("run")) }
-                    runs.named("server") {
-                        gameDirectory.set(file("run"))
-                        programArgument("--nogui")
-                    }
-                    runs.create("gameTestServer") {
-                        type.set("gameTestServer")
-                        systemProperty("thaumaturge.gametest", "true")
-                        gameDirectory.set(file("run-gametest"))
-                    }
-                }
-
-                val gameTestClasses = files(test.output)
-                configurations.matching { it.name == "runGameTestServerAdditionalRuntimeClasspath" }.configureEach {
-                    extendsFrom(configurations.getByName("runtimeClasspath"))
-                    project.dependencies.add(name, gameTestClasses)
-                }
-            }
-        }
-    }
-
-    publishing {
-        changelogFile = "changelog.md"
-
-        curseforge {
-            accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-            projectId = prop("curseforge_id")
-        }
-
-        github {
-            repository = prop("github_repo")
-            tagName = "${prop("mod_version")}-$minecraftVersion"
-        }
-
-        maven {
-            name = "Leclown"
-            url = prop("leclown_maven_url")
-            credentialsFromEnv("MAVEN_USER", "MAVEN_PASS")
-        }
-
-        dependencies {
-            requires("curios")
-            requires("lithostitched")
-            optional("jei")
-        }
     }
 }

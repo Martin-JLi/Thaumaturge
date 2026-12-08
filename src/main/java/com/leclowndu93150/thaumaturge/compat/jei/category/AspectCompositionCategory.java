@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.compat.jei.category;
 
+import net.minecraft.network.chat.TextColor;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectComponents;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
@@ -17,7 +18,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -90,22 +90,22 @@ public final class AspectCompositionCategory implements IRecipeCategory<AspectCo
     public void draw(Composition recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
 
-        guiGraphics.text(font, "+", ((LEFT_X + 16) + RIGHT_X) / 2 - 3, 10, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
-        guiGraphics.text(font, "=", ((RIGHT_X + 16) + RESULT_X) / 2 - 3, 10, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
+        guiGraphics.text(font, "+", ((LEFT_X + 16) + RIGHT_X) / 2 - 3, 10, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
+        guiGraphics.text(font, "=", ((RIGHT_X + 16) + RESULT_X) / 2 - 3, 10, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
 
         guiGraphics.pose().pushMatrix();
         guiGraphics.pose().scale(0.5F);
         Component left = AspectComponents.shortName(recipe.left());
         int leftWidth = font.width(left) / 2;
-        guiGraphics.text(font, left, (LEFT_X + 8 - (leftWidth / 2)) * 2, 45, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
+        guiGraphics.text(font, left, (LEFT_X + 8 - (leftWidth / 2)) * 2, 45, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
 
         Component right = AspectComponents.shortName(recipe.right());
         int rightWidth = font.width(right) / 2;
-        guiGraphics.text(font, right, (RIGHT_X + 8 - (rightWidth / 2)) * 2, 45, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
+        guiGraphics.text(font, right, (RIGHT_X + 8 - (rightWidth / 2)) * 2, 45, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
 
         Component result = AspectComponents.shortName(recipe.result());
         int resultWidth = font.width(result) / 2;
-        guiGraphics.text(font, result, (RESULT_X + 8 - (resultWidth / 2)) * 2, 45, 0xFF000000 | ChatFormatting.DARK_GRAY.getColor(), false);
+        guiGraphics.text(font, result, (RESULT_X + 8 - (resultWidth / 2)) * 2, 45, 0xFF000000 | TextColor.DARK_GRAY.getValue(), false);
 
         guiGraphics.pose().popMatrix();
     }

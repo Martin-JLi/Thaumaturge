@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.research.scan.ScanKeys;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScannedSky;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.item.CelestialBody;
 import com.leclowndu93150.thaumaturge.content.item.CelestialNotesItem;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -165,7 +166,7 @@ public final class ScanSky implements IScannable {
             inventory.getItem(paperSlot).shrink(1);
             ItemStack note = CelestialNotesItem.stackOf(observation.body());
             if (!inventory.add(note)) {
-                player.drop(note, false);
+                EntityActions.drop(player, note, false);
             }
             ScanningManager.progressResearch(player, key);
             return Filing.NOTED;

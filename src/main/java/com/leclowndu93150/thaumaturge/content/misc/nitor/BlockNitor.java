@@ -1,8 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.misc.nitor;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
@@ -21,9 +19,6 @@ import org.jspecify.annotations.Nullable;
 public final class BlockNitor extends BaseEntityBlock {
     private static final String DYE_FIELD = "dye";
 
-    public static final MapCodec<BlockNitor> CODEC = RecordCodecBuilder
-            .mapCodec(instance -> instance.group(DyeColor.CODEC.fieldOf(DYE_FIELD).forGetter(BlockNitor::dye), propertiesCodec()).apply(instance, BlockNitor::new));
-
     private static final double SHAPE_MIN = 5.28;
     private static final double SHAPE_MAX = 10.56;
     private static final VoxelShape SHAPE = box(SHAPE_MIN, SHAPE_MIN, SHAPE_MIN, SHAPE_MAX, SHAPE_MAX, SHAPE_MAX);
@@ -41,11 +36,6 @@ public final class BlockNitor extends BaseEntityBlock {
 
     public int dyeColor() {
         return dye.getMapColor().col;
-    }
-
-    @Override
-    protected MapCodec<BlockNitor> codec() {
-        return CODEC;
     }
 
     @Override

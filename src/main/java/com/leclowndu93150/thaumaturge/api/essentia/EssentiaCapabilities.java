@@ -2,8 +2,8 @@ package com.leclowndu93150.thaumaturge.api.essentia;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.ItemCapability;
+import com.leclowndu93150.thaumaturge.platform.neoforge.capabilities.BlockCapability;
+import com.leclowndu93150.thaumaturge.platform.neoforge.capabilities.ItemCapability;
 
 /**
  * Registry-style holder for the essentia capability types.

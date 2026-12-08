@@ -24,7 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.FakePlayerFactory;
 import org.jspecify.annotations.Nullable;
 
 public final class InventoryScanTests {

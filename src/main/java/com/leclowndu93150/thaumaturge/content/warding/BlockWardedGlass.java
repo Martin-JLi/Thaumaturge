@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,15 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockWardedGlass extends TransparentBlock {
-    public static final MapCodec<BlockWardedGlass> CODEC = simpleCodec(BlockWardedGlass::new);
-
     public BlockWardedGlass(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<BlockWardedGlass> codec() {
-        return CODEC;
     }
 
     @Override

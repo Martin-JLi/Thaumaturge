@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.AbstractWindCharge;
 import net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.WindCharge;
 import net.minecraft.world.level.Level;
@@ -32,7 +33,7 @@ public record WindBurstAction(float base, float perPower, float max) implements 
         ServerLevel level = ctx.cast().level();
         Vec3 at = ctx.target().position();
         float radius = Math.min(max, ActionTargets.magnitude(base, perPower, ctx) + ctx.radius());
-        WindCharge charge = new WindCharge(EntityType.WIND_CHARGE, level);
+        WindCharge charge = new WindCharge(EntityTypes.WIND_CHARGE, level);
         charge.setPos(at);
         charge.setOwner(ctx.cast().caster());
         level.explode(charge, null, AbstractWindCharge.EXPLOSION_DAMAGE_CALCULATOR, at.x, at.y, at.z, radius, false, Level.ExplosionInteraction.TRIGGER, ParticleTypes.GUST_EMITTER_SMALL,

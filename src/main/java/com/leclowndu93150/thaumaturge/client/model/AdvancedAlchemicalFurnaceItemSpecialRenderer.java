@@ -24,7 +24,7 @@ public final class AdvancedAlchemicalFurnaceItemSpecialRenderer implements NoDat
         poseStack.pushPose();
         poseStack.translate(0.5F, LIFT, 0.5F);
         poseStack.scale(SCALE, SCALE, SCALE);
-        poseStack.mulPose(Axis.XN.rotationDegrees(UPRIGHT_ANGLE));
+        poseStack.rotate(Axis.XN.rotationDegrees(UPRIGHT_ANGLE));
         AdvancedAlchemicalFurnaceRenderer.submitMesh(false, false, poseStack, collector, lightCoords);
         poseStack.popPose();
     }

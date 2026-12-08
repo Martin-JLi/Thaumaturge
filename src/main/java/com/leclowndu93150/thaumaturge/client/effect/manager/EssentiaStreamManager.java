@@ -17,7 +17,9 @@ import java.util.Map;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import com.leclowndu93150.thaumaturge.client.effect.TTWorldSubmits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -114,23 +116,26 @@ public final class EssentiaStreamManager extends AbstractFXManager<EssentiaStrea
     }
 
     @Override
-    public void renderAll(PoseStack poseStack, Camera camera, float partialTick) {
+    public void renderAll(SubmitNodeCollector collector, Camera camera, float partialTick) {
         if (ACTIVE.isEmpty())
             return;
-        MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer consumer = bufferSource.getBuffer(EssentiaStreamRenderType.RENDER_TYPE);
         double cx = camera.position().x;
         double cy = camera.position().y;
         double cz = camera.position().z;
+        java.util.List<StreamInstance.Snapshot> snapshots = new java.util.ArrayList<>();
         for (EssentiaStreamInstance inst : ACTIVE.values()) {
             StreamInstance.Snapshot snap = inst.snapshot(partialTick);
-            if (snap == null)
-                continue;
-            poseStack.pushPose();
-            poseStack.translate(snap.originX() - cx, snap.originY() - cy, snap.originZ() - cz);
-            PolyCone.render(poseStack, consumer, snap.points(), snap.colours(), snap.radii(), 0x00F000F0, snap.texSlice(), snap.start());
-            poseStack.popPose();
+            if (snap != null)
+                snapshots.add(snap);
         }
-        bufferSource.endBatch(EssentiaStreamRenderType.RENDER_TYPE);
+        TTWorldSubmits.afterTerrain(collector, EssentiaStreamRenderType.RENDER_TYPE, (unused, consumer) -> {
+            PoseStack poseStack = new PoseStack();
+            for (StreamInstance.Snapshot snap : snapshots) {
+                poseStack.pushPose();
+                poseStack.translate(snap.originX() - cx, snap.originY() - cy, snap.originZ() - cz);
+                PolyCone.render(poseStack, consumer, snap.points(), snap.colours(), snap.radii(), 0x00F000F0, snap.texSlice(), snap.start());
+                poseStack.popPose();
+            }
+        });
     }
 }

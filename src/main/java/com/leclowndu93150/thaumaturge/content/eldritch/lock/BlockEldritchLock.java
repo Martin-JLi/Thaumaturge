@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.lock;
 
 import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchSparkFX;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -23,17 +22,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchLock extends BaseEntityBlock {
-    public static final MapCodec<BlockEldritchLock> CODEC = simpleCodec(BlockEldritchLock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public BlockEldritchLock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<BlockEldritchLock> codec() {
-        return CODEC;
     }
 
     @Override

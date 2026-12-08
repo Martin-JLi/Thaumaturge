@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -60,7 +61,7 @@ final class ReliquaryClaims {
             roll(level, pos, player, table);
         }
         if (reliquary.role() == ReliquaryRole.KEY_ROOM && record.state().phase() == LabyrinthPhase.SEALED) {
-            player.getInventory().placeItemBackInInventory(LabyrinthKeys.bound(record.plan().id()));
+            player.getInventory().placeItemBackInInventory(LabyrinthKeys.bound(record.plan().id()), Prediction.SERVER_ONLY);
         }
         record.state().claims().claim(reliquary.claimKey(), player.getUUID());
         LabyrinthData.get(level).setDirty();
@@ -73,7 +74,7 @@ final class ReliquaryClaims {
     private static void reissue(BlockEntityEldritchReliquary reliquary, MazeRecord record, ServerPlayer player) {
         if (ThaumaturgeServerConfig.LABYRINTH.reissueTablets.get() && reliquary.role() == ReliquaryRole.KEY_ROOM && record.state().phase() == LabyrinthPhase.SEALED
                 && !LabyrinthKeys.carries(player, record.plan().id())) {
-            player.getInventory().placeItemBackInInventory(LabyrinthKeys.bound(record.plan().id()));
+            player.getInventory().placeItemBackInInventory(LabyrinthKeys.bound(record.plan().id()), Prediction.SERVER_ONLY);
             TTActionBar.sendPurple(player, "gui.thaumaturge.reliquary.reissued");
             return;
         }
@@ -110,7 +111,7 @@ final class ReliquaryClaims {
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos)).withParameter(LootContextParams.THIS_ENTITY, player).withLuck(player.getLuck())
                 .create(LootContextParamSets.CHEST);
         for (ItemStack stack : table.getRandomItems(params)) {
-            player.getInventory().placeItemBackInInventory(stack);
+            player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
         }
     }
 }

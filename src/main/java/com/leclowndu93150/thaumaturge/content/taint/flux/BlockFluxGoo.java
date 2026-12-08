@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.taint.flux;
 
 import com.leclowndu93150.thaumaturge.content.particle.BubbleParticleOptions;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ARGB;
@@ -19,8 +18,6 @@ import net.minecraft.world.level.material.FluidState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock {
-    public static final MapCodec<LiquidBlock> CODEC = simpleCodec(properties -> new BlockFluxGoo(FluxGooRefs.sourceFluid(), properties));
-
     private static final int REPLACEABLE_AMOUNT = 2;
     private static final float AURA_FLOOR_PER_QUANTUM = 0.5F;
     private static final float TAINT_WEIGHT_PER_QUANTUM = 1.0F;
@@ -40,11 +37,6 @@ public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock
 
     public BlockFluxGoo(FlowingFluid fluid, BlockBehaviour.Properties properties) {
         super(fluid, properties);
-    }
-
-    @Override
-    public MapCodec<LiquidBlock> codec() {
-        return CODEC;
     }
 
     @Override

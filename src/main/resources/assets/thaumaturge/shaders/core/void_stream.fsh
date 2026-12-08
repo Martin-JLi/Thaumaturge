@@ -1,13 +1,17 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:globals.glsl>
+#include <minecraft:globals.glsl>
+#include <minecraft:oit.glsl>
 
 uniform sampler2D Sampler0;
 
-in vec3 viewPosition;
-in vec4 vertexColor;
+layout(location = 0) in vec3 viewPosition;
+layout(location = 1) in vec4 vertexColor;
 
-out vec4 fragColor;
+#ifndef OIT_ALPHA_ONLY
+layout(location = 0) out vec4 fragColor;
+#endif
 
 const float TAU = 6.283185307179586;
 const float PI = 3.141592653589793;
@@ -57,5 +61,13 @@ void main() {
     float pitch = vertexColor.g * PI - PI * 0.5;
     vec3 look = normalize(-viewPosition);
     look = spin(spin(look, 0.0, pitch), yaw, 0.0);
-    fragColor = vec4(starfield(look, GameTime * 24000.0 * SCROLL_RATE), vertexColor.a);
+    #ifdef OIT_ALPHA_ONLY
+    executeAlphaOnlyPhase(gl_FragCoord.z, vertexColor.a);
+    #else
+    vec4 color = vec4(starfield(look, GameTime * 24000.0 * SCROLL_RATE), vertexColor.a);
+    #ifdef OIT_ACCUMULATE
+    color = sampleColorForAccumulation(color);
+    #endif
+    fragColor = color;
+    #endif
 }

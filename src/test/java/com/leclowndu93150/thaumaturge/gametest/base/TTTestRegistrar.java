@@ -10,7 +10,7 @@ import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Rotation;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.RegisterGameTestsEvent;
 
 public final class TTTestRegistrar {
     private static final Identifier STRUCTURE = TTIds.rl("empty_5x5x7");

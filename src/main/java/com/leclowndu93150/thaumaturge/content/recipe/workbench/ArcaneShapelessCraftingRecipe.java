@@ -23,7 +23,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.RecipeMatcher;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.util.RecipeMatcher;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -47,7 +47,7 @@ public class ArcaneShapelessCraftingRecipe extends ArcaneCraftingRecipe {
         super(commonInfo, vis, researchGate, aspects);
         this.result = result;
         this.ingredients = ingredients;
-        this.isSimple = ingredients.stream().allMatch(Ingredient::isSimple);
+        this.isSimple = ingredients.stream().noneMatch(Ingredient::requiresTesting);
     }
 
     public @NonNull RecipeSerializer<ArcaneShapelessCraftingRecipe> getSerializer() {

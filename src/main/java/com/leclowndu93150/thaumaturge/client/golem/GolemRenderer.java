@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.golem;
 
+import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.leclowndu93150.thaumaturge.api.client.golems.GolemAccessoryAnchor;
 import com.leclowndu93150.thaumaturge.api.golems.ISealDisplayer;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemPart;
@@ -23,7 +24,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -117,11 +117,11 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem, 
         state.walkSpeed = walkSpeed;
         state.walkAnimationSpeed = walkSpeed;
         state.idleAnimationState.start(0);
-        state.attackTime = golem.getAttackAnim(partialTick);
+        state.swingAnimation = golem.getSwingAnimation(partialTick);
         state.speedSq = moveX * moveX + moveZ * moveZ;
         state.yawDelta = golem.getYRot() - golem.yRotO;
         state.wheelRotation = golem.wheelRotation;
-        state.grinderRot = GRINDER_DEGREES_PER_TICK * state.ageInTicks + GRINDER_ATTACK_DEGREES * state.attackTime;
+        state.grinderRot = GRINDER_DEGREES_PER_TICK * state.ageInTicks + GRINDER_ATTACK_DEGREES * state.swingAnimation;
         state.combat = golem.isInCombat();
     }
 
@@ -158,7 +158,7 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem, 
             return;
         }
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.bodyRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F - state.bodyRot));
         poseStack.scale(-CopperGolemRig.SCALE, -CopperGolemRig.SCALE, CopperGolemRig.SCALE);
         poseStack.translate(0.0F, -ANCHOR_DROP, 0.0F);
         rig.setupAnim(state);
@@ -194,7 +194,7 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem, 
 
     private static RenderType createXrayType(Identifier texture) {
         return RenderType.create(XRAY_TYPE_PREFIX + texture.getPath().hashCode(),
-                RenderSetup.builder(TTRenderPipelines.ENTITY_TRANSLUCENT_NO_DEPTH).withTexture(XRAY_SAMPLER, texture).createRenderSetup());
+                TTFXPipelines.setup(TTRenderPipelines.ENTITY_TRANSLUCENT_NO_DEPTH).withTexture(XRAY_SAMPLER, texture).createRenderSetup());
     }
 
     private static List<GolemPartModel> modelsAt(GolemProperties props, GolemPartModel.AttachPoint point) {
@@ -222,10 +222,10 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem, 
             GolemProperties props = state.props;
             Identifier materialTexture = props.material().texture();
             RenderType bodyType = renderType(GolemSkins.forMaterial(materialTexture), xray, color);
-            collector.submitModel(rig, state, pose, bodyType, state.lightCoords, OverlayTexture.NO_OVERLAY, color, null, state.outlineColor, null);
+            collector.submitModel(rig, state, pose, bodyType, state.lightCoords, OverlayTexture.NO_OVERLAY, color, null, state.outlineColor);
             if (!xray) {
                 RenderType eyesType = ARGB.alpha(color) < OPAQUE_ALPHA ? RenderTypes.entityTranslucent(GolemSkins.EYES) : RenderTypes.eyes(GolemSkins.EYES);
-                collector.submitModel(rig, state, pose, eyesType, state.lightCoords, OverlayTexture.NO_OVERLAY, color, null, state.outlineColor, null);
+                collector.submitModel(rig, state, pose, eyesType, state.lightCoords, OverlayTexture.NO_OVERLAY, color, null, state.outlineColor);
             }
             submitAnchor(GolemAccessoryAnchor.HEAD, GolemPartModel.AttachPoint.HEAD, materialTexture);
             submitAnchor(GolemAccessoryAnchor.BODY, GolemPartModel.AttachPoint.BODY, materialTexture);

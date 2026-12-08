@@ -14,7 +14,9 @@ import java.util.List;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import com.leclowndu93150.thaumaturge.client.effect.TTWorldSubmits;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.Mth;
 
@@ -70,44 +72,53 @@ public final class BoreVoidStreamManager extends AbstractFXManager<IFXInstance> 
     }
 
     @Override
-    public void renderAll(PoseStack poseStack, Camera camera, float partialTick) {
+    public void renderAll(SubmitNodeCollector collector, Camera camera, float partialTick) {
         if (BORES.isEmpty() && VOIDS.isEmpty()) {
             return;
         }
         double camX = camera.position().x;
         double camY = camera.position().y;
         double camZ = camera.position().z;
-        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
-        drawBores(poseStack, buffers, camX, camY, camZ, partialTick);
+        drawBores(collector, camX, camY, camZ, partialTick);
         if (!VOIDS.isEmpty()) {
             float yaw = Mth.positiveModulo((float) Math.toRadians(camera.yRot()), TWO_PI) / TWO_PI;
             float pitch = ((float) Math.toRadians(camera.xRot()) + HALF_PI) / Mth.PI;
-            drawVoids(poseStack, buffers, VoidStreamRenderType.ADDITIVE, GLOW_RADIUS_MULTIPLIER, yaw, pitch, camX, camY, camZ, partialTick);
-            drawVoids(poseStack, buffers, VoidStreamRenderType.TRANSLUCENT, CORE_RADIUS_MULTIPLIER, yaw, pitch, camX, camY, camZ, partialTick);
+            drawVoids(collector.order(0), VoidStreamRenderType.ADDITIVE, GLOW_RADIUS_MULTIPLIER, yaw, pitch, camX, camY, camZ, partialTick);
+            drawVoids(collector.order(1), VoidStreamRenderType.TRANSLUCENT, CORE_RADIUS_MULTIPLIER, yaw, pitch, camX, camY, camZ, partialTick);
         }
     }
 
-    private static void drawBores(PoseStack poseStack, MultiBufferSource.BufferSource buffers, double camX, double camY, double camZ, float partialTick) {
+    private static void drawBores(OrderedSubmitNodeCollector collector, double camX, double camY, double camZ, float partialTick) {
         if (BORES.isEmpty()) {
             return;
         }
-        VertexConsumer consumer = buffers.getBuffer(EssentiaStreamRenderType.RENDER_TYPE);
+        List<StreamInstance.Snapshot> snapshots = new ArrayList<>();
         for (BoreStreamInstance bore : BORES) {
-            emit(poseStack, consumer, bore.snapshot(partialTick), camX, camY, camZ);
+            snapshots.add(bore.snapshot(partialTick));
         }
-        buffers.endBatch(EssentiaStreamRenderType.RENDER_TYPE);
+        TTWorldSubmits.afterTerrain(collector, EssentiaStreamRenderType.RENDER_TYPE, (unused, consumer) -> {
+            PoseStack poseStack = new PoseStack();
+            for (StreamInstance.Snapshot snapshot : snapshots) {
+                emit(poseStack, consumer, snapshot, camX, camY, camZ);
+            }
+        });
     }
 
-    private static void drawVoids(PoseStack poseStack, MultiBufferSource.BufferSource buffers, RenderType type, float radiusMultiplier, float yaw, float pitch, double camX, double camY, double camZ, float partialTick) {
-        VertexConsumer consumer = buffers.getBuffer(type);
+    private static void drawVoids(OrderedSubmitNodeCollector collector, RenderType type, float radiusMultiplier, float yaw, float pitch, double camX, double camY, double camZ, float partialTick) {
+        List<StreamInstance.Snapshot> snapshots = new ArrayList<>();
         for (VoidStreamInstance stream : VOIDS) {
             StreamInstance.Snapshot snapshot = stream.snapshotWithRadiusMul(partialTick, radiusMultiplier);
             if (snapshot != null) {
                 packAngles(snapshot.colours(), yaw, pitch);
             }
-            emit(poseStack, consumer, snapshot, camX, camY, camZ);
+            snapshots.add(snapshot);
         }
-        buffers.endBatch(type);
+        TTWorldSubmits.afterTerrain(collector, type, (unused, consumer) -> {
+            PoseStack poseStack = new PoseStack();
+            for (StreamInstance.Snapshot snapshot : snapshots) {
+                emit(poseStack, consumer, snapshot, camX, camY, camZ);
+            }
+        });
     }
 
     private static void emit(PoseStack poseStack, VertexConsumer consumer, StreamInstance.Snapshot snapshot, double camX, double camY, double camZ) {

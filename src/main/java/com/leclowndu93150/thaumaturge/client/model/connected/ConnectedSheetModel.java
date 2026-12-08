@@ -22,7 +22,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 

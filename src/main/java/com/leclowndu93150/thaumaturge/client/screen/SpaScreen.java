@@ -19,7 +19,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import com.leclowndu93150.thaumaturge.platform.neoforge.transfer.fluid.FluidResource;
 
 public class SpaScreen extends AbstractTTContainerScreen<MenuSpa> {
     private static final Identifier TEXTURE = TTIds.rl("textures/gui/gui_spa.png");

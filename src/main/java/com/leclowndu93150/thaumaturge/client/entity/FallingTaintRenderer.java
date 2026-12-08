@@ -46,7 +46,7 @@ public final class FallingTaintRenderer extends EntityRenderer<EntityFallingTain
         }
         poseStack.pushPose();
         poseStack.translate(-BLOCK_CENTRE, 0.0, -BLOCK_CENTRE);
-        collector.submitMovingBlock(poseStack, state.movingBlockRenderState);
+        collector.submitMovingBlock(poseStack, state.movingBlockRenderState, state.outlineColor);
         poseStack.popPose();
         super.submit(state, poseStack, collector, camera);
     }

@@ -26,13 +26,13 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import com.leclowndu93150.thaumaturge.platform.api.distmarker.Dist;
+import com.leclowndu93150.thaumaturge.platform.bus.api.SubscribeEvent;
+import com.leclowndu93150.thaumaturge.platform.fml.common.EventBusSubscriber;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.network.ClientPacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.ClientTickEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.event.ScreenEvent;
+import com.leclowndu93150.thaumaturge.platform.neoforge.event.entity.player.ItemTooltipEvent;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
@@ -120,7 +120,7 @@ public final class InventoryScanHandler {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (player == null || target == NO_TARGET || !(minecraft.screen instanceof AbstractContainerScreen<?>) || !(player.containerMenu.getCarried().getItem() instanceof ThaumometerItem)) {
+        if (player == null || target == NO_TARGET || !(minecraft.gui.screen() instanceof AbstractContainerScreen<?>) || !(player.containerMenu.getCarried().getItem() instanceof ThaumometerItem)) {
             target = NO_TARGET;
             ticks = 0;
             return;

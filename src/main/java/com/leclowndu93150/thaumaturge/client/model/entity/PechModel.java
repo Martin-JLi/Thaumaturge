@@ -134,10 +134,10 @@ public final class PechModel extends EntityModel<PechRenderState> {
         this.pouch.zRot = stride * POUCH_SWAY;
         this.pouch.xRot = POUCH_BOUNCE * speed * Mth.abs(Mth.cos(phase));
         this.pack.zRot = stride * PACK_SWAY;
-        if (state.attackTime > 0.0F) {
-            float arc = Mth.sin(Mth.sqrt(state.attackTime) * Mth.PI);
+        if (state.swingAnimation > 0.0F) {
+            float arc = Mth.sin(Mth.sqrt(state.swingAnimation) * Mth.PI);
             this.rightArm.xRot -= arc * ATTACK_LIFT;
-            this.rightArm.yRot = -Mth.sin(state.attackTime * Mth.PI) * ATTACK_TWIST;
+            this.rightArm.yRot = -Mth.sin(state.swingAnimation * Mth.PI) * ATTACK_TWIST;
         }
     }
 }

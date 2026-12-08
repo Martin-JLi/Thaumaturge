@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor;
 
-import com.leclowndu93150.thaumaturge.registry.TTStructureProcessors;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,11 +10,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import org.jspecify.annotations.Nullable;
 
-public final class StairMirrorProcessor extends StructureProcessor {
+public final class StairMirrorProcessor implements StructureProcessor {
     public static final StairMirrorProcessor INSTANCE = new StairMirrorProcessor();
     public static final MapCodec<StairMirrorProcessor> CODEC = MapCodec.unit(INSTANCE);
 
@@ -24,7 +22,7 @@ public final class StairMirrorProcessor extends StructureProcessor {
     private StairMirrorProcessor() {}
 
     @Override
-    public StructureTemplate.@Nullable StructureBlockInfo process(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
+    public StructureTemplate.@Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings) {
         Mirror mirror = settings.getMirror();
         BlockState state = processedBlockInfo.state();
         if (mirror == Mirror.NONE || !state.hasProperty(BlockStateProperties.STAIRS_SHAPE) || !state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
@@ -53,7 +51,7 @@ public final class StairMirrorProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return TTStructureProcessors.STAIR_MIRROR.get();
+    public MapCodec<StairMirrorProcessor> codec() {
+        return CODEC;
     }
 }

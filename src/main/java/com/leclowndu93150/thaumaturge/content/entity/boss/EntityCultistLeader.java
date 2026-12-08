@@ -183,7 +183,7 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
         if (!(level() instanceof ServerLevel level) || !hasLineOfSight(target)) {
             return;
         }
-        swing(InteractionHand.MAIN_HAND);
+        swingForAttack(InteractionHand.MAIN_HAND);
         EntityGolemOrb orb = new EntityGolemOrb(level, this, target, true);
         Vec3 aim = arcedAim(orb, target);
         orb.setPos(orb.position().add(aim.normalize().scale(ORB_CLEARANCE)));

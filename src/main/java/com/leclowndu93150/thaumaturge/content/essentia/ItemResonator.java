@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspectContainer;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaAccess;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityCondenser;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeBuffer;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.TubeGeometry;
 import net.minecraft.core.BlockPos;
@@ -56,7 +57,7 @@ public final class ItemResonator extends Item {
             return InteractionResult.FAIL;
         }
         if (level.isClientSide()) {
-            player.swing(context.getHand());
+            EntityActions.swing(player, context.getHand());
             return InteractionResult.SUCCESS;
         }
         reportContents(player, level, pos, face, transport);

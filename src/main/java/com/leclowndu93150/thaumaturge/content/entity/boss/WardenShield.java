@@ -36,7 +36,7 @@ final class WardenShield {
     void tick() {
         int capacity = capacity();
         float absorption = bearer.getAbsorptionAmount();
-        if (bearer.tickCount % REGENERATION_INTERVAL == 0 && absorption < capacity && bearer.invulnerableTime <= 0) {
+        if (bearer.tickCount % REGENERATION_INTERVAL == 0 && absorption < capacity && bearer.damageCooldownTime <= 0) {
             bearer.setAbsorptionAmount(absorption + REGENERATION_AMOUNT);
         }
         bar.setProgress(capacity > 0 ? Mth.clamp(bearer.getAbsorptionAmount() / capacity, 0.0F, 1.0F) : 0.0F);

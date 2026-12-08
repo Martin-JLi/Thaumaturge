@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.api.research.IResearchStage;
 import com.leclowndu93150.thaumaturge.api.research.KnowledgeReward;
+import com.leclowndu93150.thaumaturge.content.entity.EntityActions;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.table.MenuResearchTable;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -136,7 +137,7 @@ public final class ResearchNotes {
         ItemStack note = new ItemStack(TTItems.RESEARCH_NOTE.get());
         note.set(TTDataComponents.RESEARCH_NOTE.get(), data);
         if (!player.getInventory().add(note)) {
-            player.drop(note, false);
+            EntityActions.drop(player, note, false);
         }
         player.level().playSound(null, player, TTSounds.WRITE.get(), SoundSource.UI, 0.5F, 1.0F);
         return true;

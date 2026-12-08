@@ -76,7 +76,7 @@ public final class FireBatAttackGoal extends Goal {
     }
 
     private void detonate(ServerLevel world, LivingEntity prey) {
-        prey.invulnerableTime = 0;
+        prey.damageCooldownTime = 0;
         world.explode(flyer, flyer.getX(), flyer.getY(), flyer.getZ(), EXPLOSION_POWER, false, Level.ExplosionInteraction.NONE);
         flyer.discard();
     }

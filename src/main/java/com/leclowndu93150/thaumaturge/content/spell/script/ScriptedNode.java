@@ -10,7 +10,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.function.Supplier;
-import net.neoforged.neoforge.common.NeoForge;
+import com.leclowndu93150.thaumaturge.platform.neoforge.common.NeoForge;
 
 public final class ScriptedNode implements SpellBehavior {
     private final String key;

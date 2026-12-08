@@ -320,8 +320,8 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
     }
 
     @Override
-    public void knockback(double power, double xd, double zd) {
-        super.knockback(power, xd, zd);
+    public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
+        super.knockback(power, xd, zd, source, damage, comesFromEffect);
         capRise();
     }
 

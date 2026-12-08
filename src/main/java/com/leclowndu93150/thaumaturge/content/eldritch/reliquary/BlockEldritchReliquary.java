@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.reliquary;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +32,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchReliquary extends BaseEntityBlock {
-    public static final MapCodec<BlockEldritchReliquary> CODEC = simpleCodec(BlockEldritchReliquary::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(Block.box(1, 0, 2, 15, 2, 14), Block.box(2, 2, 3, 14, 4, 13), Block.box(4, 2, 2, 12, 5, 3),
             Block.box(2, 4, 3, 4, 13, 13), Block.box(12, 4, 3, 14, 13, 13), Block.box(4, 4, 8, 12, 13, 13), Block.box(1, 13, 2, 15, 15, 14), Block.box(7, 12, 1, 9, 15, 2),
@@ -42,11 +40,6 @@ public final class BlockEldritchReliquary extends BaseEntityBlock {
     public BlockEldritchReliquary(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<BlockEldritchReliquary> codec() {
-        return CODEC;
     }
 
     @Override

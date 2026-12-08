@@ -43,7 +43,7 @@ public final class DeconTableItemSpecialRenderer implements NoDataSpecialModelRe
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
         poseStack.pushPose();
         poseStack.translate(CENTER, BODY_Y, CENTER);
-        poseStack.mulPose(Axis.XP.rotationDegrees(FLIP_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(FLIP_DEGREES));
         collector.submitModelPart(model.root, poseStack, RenderTypes.entityCutout(TEXTURE), lightCoords, OverlayTexture.NO_OVERLAY, null);
         poseStack.popPose();
         submitBook(poseStack, collector, lightCoords);
@@ -55,8 +55,8 @@ public final class DeconTableItemSpecialRenderer implements NoDataSpecialModelRe
         minecraft.getItemModelResolver().updateForTopItem(bookState, new ItemStack(TTItems.THAUMOMETER.get()), ItemDisplayContext.FIXED, minecraft.level, null, BOOK_SEED);
         poseStack.pushPose();
         poseStack.translate(CENTER, BOOK_Y, CENTER);
-        poseStack.mulPose(Axis.XP.rotationDegrees(BOOK_PITCH_DEGREES));
-        poseStack.mulPose(Axis.YP.rotationDegrees(BOOK_YAW_DEGREES));
+        poseStack.rotate(Axis.XP.rotationDegrees(BOOK_PITCH_DEGREES));
+        poseStack.rotate(Axis.YP.rotationDegrees(BOOK_YAW_DEGREES));
         poseStack.scale(BOOK_SCALE, BOOK_SCALE, BOOK_SCALE);
         bookState.submit(poseStack, collector, lightCoords, OverlayTexture.NO_OVERLAY, NO_OUTLINE);
         poseStack.popPose();

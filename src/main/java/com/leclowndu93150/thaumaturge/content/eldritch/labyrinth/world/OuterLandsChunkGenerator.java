@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazePlan;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -29,7 +30,9 @@ import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import org.jspecify.annotations.Nullable;
 
 public final class OuterLandsChunkGenerator extends ChunkGenerator {
     public static final MapCodec<OuterLandsChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
@@ -59,16 +62,13 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunk) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, BiomeManager biomeManager, @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
         ChunkPos pos = chunk.getPos();
         if (runtime.index().planAt(pos.x(), pos.z(), LabyrinthIndex.MARGIN_CHUNKS) != null) {
             BandFiller.fill(chunk, band);
         }
         return CompletableFuture.completedFuture(chunk);
     }
-
-    @Override
-    public void buildSurface(WorldGenRegion level, StructureManager structureManager, RandomState randomState, ChunkAccess chunk) {}
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
@@ -87,9 +87,6 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
     public void createReferences(WorldGenLevel level, StructureManager structureManager, ChunkAccess centerChunk) {}
 
     @Override
-    public void applyCarvers(WorldGenRegion region, long seed, RandomState randomState, BiomeManager biomeManager, StructureManager structureManager, ChunkAccess chunk) {}
-
-    @Override
     public void spawnOriginalMobs(WorldGenRegion region) {}
 
     @Override
@@ -103,7 +100,7 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> result, RandomState randomState, BlockPos feetPos) {
+    public void addDebugScreenInfo(List<String> result, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
         MazePlan plan = runtime.index().planAtBlock(feetPos.getX(), feetPos.getZ());
         if (plan == null) {
             return;

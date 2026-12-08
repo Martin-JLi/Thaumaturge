@@ -3,14 +3,14 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import org.jspecify.annotations.Nullable;
 
-public final class VoidShovelItem extends ShovelItem {
+public final class VoidShovelItem extends Item {
     public VoidShovelItem(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Properties properties) {
-        super(material, attackDamageBaseline, attackSpeedBaseline, GearWarp.with(properties, VoidGearItem.VOID_GEAR_WARP));
+        super(GearWarp.with(properties, VoidGearItem.VOID_GEAR_WARP).shovel(material, attackDamageBaseline, attackSpeedBaseline));
     }
 
     @Override

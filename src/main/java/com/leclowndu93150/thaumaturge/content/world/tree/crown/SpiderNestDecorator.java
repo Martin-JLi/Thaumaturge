@@ -11,7 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
@@ -57,7 +57,7 @@ public final class SpiderNestDecorator extends TreeDecorator {
         BlockPos spawnerPos = foot.below();
         context.setBlock(spawnerPos, Blocks.SPAWNER.defaultBlockState());
         if (context.level().getBlockEntity(spawnerPos) instanceof SpawnerBlockEntity spawner) {
-            spawner.setEntityId(EntityType.CAVE_SPIDER, random);
+            spawner.setEntityId(EntityTypes.CAVE_SPIDER, random);
             scatterWebs(context, foot, random);
             placeLootChest(context, foot.below(CHEST_DEPTH), random);
         }

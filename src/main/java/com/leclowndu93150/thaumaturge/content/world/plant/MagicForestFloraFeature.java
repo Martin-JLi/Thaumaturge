@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.world.plant;
 
 import com.leclowndu93150.thaumaturge.content.world.plant.MagicForestFloraConfig.PlantPatch;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -16,12 +16,11 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import org.jspecify.annotations.Nullable;
 
-public final class MagicForestFloraFeature extends Feature<MagicForestFloraConfig> {
+public final class MagicForestFloraFeature implements Feature {
     private static final int CHUNK_SIZE = 16;
     private static final int CHUNK_MASK = -CHUNK_SIZE;
     private static final int MUSHROOM_GRID = 4;
@@ -35,18 +34,28 @@ public final class MagicForestFloraFeature extends Feature<MagicForestFloraConfi
     private static final double NOISE_MAX_SAMPLE = 0.9999;
     private static final int PLACE_FLAGS = 19;
 
-    public MagicForestFloraFeature(Codec<MagicForestFloraConfig> codec) {
-        super(codec);
+    public static final MapCodec<MagicForestFloraFeature> CODEC = MagicForestFloraConfig.CODEC.xmap(MagicForestFloraFeature::new, MagicForestFloraFeature::config);
+
+    private final MagicForestFloraConfig config;
+
+    public MagicForestFloraFeature(MagicForestFloraConfig config) {
+        this.config = config;
+    }
+
+    public MagicForestFloraConfig config() {
+        return this.config;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<MagicForestFloraConfig> context) {
-        WorldGenLevel level = context.level();
-        MagicForestFloraConfig config = context.config();
-        RandomSource random = context.random();
-        int chunkX = context.origin().getX() & CHUNK_MASK;
-        int chunkZ = context.origin().getZ() & CHUNK_MASK;
-        boolean placed = placeHugeMushrooms(context, chunkX, chunkZ);
+    public MapCodec<MagicForestFloraFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        int chunkX = origin.getX() & CHUNK_MASK;
+        int chunkZ = origin.getZ() & CHUNK_MASK;
+        boolean placed = placeHugeMushrooms(level, chunkGenerator, config, random, chunkX, chunkZ);
         placed |= placeFlowers(level, config, random, chunkX, chunkZ);
         placed |= placePatches(level, config, random, chunkX, chunkZ);
         placed |= placeAmbientGrass(level, config, random, chunkX, chunkZ);
@@ -54,14 +63,11 @@ public final class MagicForestFloraFeature extends Feature<MagicForestFloraConfi
         return placed;
     }
 
-    private static boolean placeHugeMushrooms(FeaturePlaceContext<MagicForestFloraConfig> context, int chunkX, int chunkZ) {
-        MagicForestFloraConfig config = context.config();
-        HolderSet<ConfiguredFeature<?, ?>> features = config.hugeMushrooms();
+    private static boolean placeHugeMushrooms(WorldGenLevel level, ChunkGenerator chunkGenerator, MagicForestFloraConfig config, RandomSource random, int chunkX, int chunkZ) {
+        HolderSet<Feature> features = config.hugeMushrooms();
         if (features.size() == 0) {
             return false;
         }
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
         boolean placed = false;
         for (int cell = 0; cell < MUSHROOM_GRID * MUSHROOM_GRID; cell++) {
             if (random.nextInt(config.hugeMushroomRarity()) == 0) {
@@ -69,8 +75,8 @@ public final class MagicForestFloraFeature extends Feature<MagicForestFloraConfi
                 int z = chunkZ + MUSHROOM_INSET + cell % MUSHROOM_GRID * MUSHROOM_SPACING;
                 BlockPos grass = findGrass(level, x, z, GRASS_MIN_HEIGHT);
                 if (grass != null) {
-                    ConfiguredFeature<?, ?> feature = features.get(random.nextInt(features.size())).value();
-                    placed |= feature.place(level, context.chunkGenerator(), random, grass.above());
+                    Feature feature = features.get(random.nextInt(features.size())).value();
+                    placed |= feature.place(level, chunkGenerator, random, grass.above());
                 }
             }
         }
@@ -87,7 +93,7 @@ public final class MagicForestFloraFeature extends Feature<MagicForestFloraConfi
             BlockPos grass = findGrass(level, chunkX + random.nextInt(CHUNK_SIZE), chunkZ + random.nextInt(CHUNK_SIZE), GRASS_MIN_HEIGHT);
             if (grass != null) {
                 BlockPos cell = grass.above();
-                double noise = Biome.BIOME_INFO_NOISE.getValue(cell.getX() / FLOWER_NOISE_SCALE, cell.getZ() / FLOWER_NOISE_SCALE, false);
+                double noise = Biome.BIOME_INFO_NOISE.get(cell.getX() / FLOWER_NOISE_SCALE, cell.getZ() / FLOWER_NOISE_SCALE);
                 double sample = Mth.clamp((1.0 + noise) / 2.0, 0.0, NOISE_MAX_SAMPLE);
                 Holder<Block> flower = flowers.get((int) (sample * flowers.size()));
                 placed |= plant(level, cell, flower.value().defaultBlockState());
@@ -105,7 +111,7 @@ public final class MagicForestFloraFeature extends Feature<MagicForestFloraConfi
                 BlockPos grass = skipped ? null : findGrass(level, chunkX + random.nextInt(CHUNK_SIZE), chunkZ + random.nextInt(CHUNK_SIZE), GRASS_MIN_HEIGHT);
                 if (grass != null) {
                     BlockPos cell = grass.above();
-                    placed |= plant(level, cell, patch.state().getState(level, random, cell));
+                    placed |= plant(level, cell, patch.state().value().getState(level, random, cell));
                 }
             }
         }

@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import com.leclowndu93150.thaumaturge.client.model.TTModelsHandlers;
 import java.util.Objects;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.model.generators.template.CustomLoaderBuilder;
+import com.leclowndu93150.thaumaturge.platform.neoforge.client.model.generators.template.CustomLoaderBuilder;
 import org.jspecify.annotations.Nullable;
 
 public final class TTMeshLoaderBuilder extends CustomLoaderBuilder {

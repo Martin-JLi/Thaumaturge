@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.device.grate;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -26,7 +25,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockItemGrate extends BaseEntityBlock {
-    public static final MapCodec<BlockItemGrate> CODEC = simpleCodec(BlockItemGrate::new);
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final VoxelShape SHAPE = Block.box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0);
@@ -36,11 +34,6 @@ public final class BlockItemGrate extends BaseEntityBlock {
     public BlockItemGrate(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(OPEN, false).setValue(POWERED, false));
-    }
-
-    @Override
-    protected MapCodec<BlockItemGrate> codec() {
-        return CODEC;
     }
 
     @Override
