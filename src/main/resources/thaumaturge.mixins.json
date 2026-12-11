@@ -11,6 +11,7 @@
     "world.entity.LivingEntityInvoker",
     "world.entity.MobAccessor",
     "world.entity.ai.BrainMixin",
+    "world.entity.ai.attributes.RangedAttributeMixin",
     "world.entity.item.ItemEntityAccessor",
     "world.entity.monster.SlimeAccessor",
     "world.item.crafting.SmithingTrimRecipeMixin",

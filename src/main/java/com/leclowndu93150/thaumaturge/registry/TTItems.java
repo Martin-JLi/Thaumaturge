@@ -371,7 +371,7 @@ public final class TTItems {
     }
 
     public static final DeferredItem<TravellerBootsItem> TRAVELLER_BOOTS = ITEMS.registerItem("traveller_boots", TravellerBootsItem::new,
-            props -> props.humanoidArmor(TTMaterials.ARMOR_TRAVELLER, ArmorType.BOOTS).durability(350).rarity(Rarity.RARE));
+            props -> props.humanoidArmor(TTMaterials.ARMOR_TRAVELLER, ArmorType.BOOTS).durability(350 * TTMaterials.ARMOR_MULTIPLIER).rarity(Rarity.RARE));
 
     public static final DeferredItem<ThaumostaticHarnessItem> THAUMOSTATIC_HARNESS = ITEMS.registerItem("thaumostatic_harness", ThaumostaticHarnessItem::new,
             props -> props.humanoidArmor(TTMaterials.ARMOR_THAUMOSTATIC_HARNESS, ArmorType.CHESTPLATE).rarity(Rarity.EPIC));
@@ -711,19 +711,21 @@ public final class TTItems {
     public static final DeferredItem<PrimordialPearlItem> PRIMORDIAL_PEARL = ITEMS.registerItem("primordial_pearl", PrimordialPearlItem::new,
             props -> props.stacksTo(1).rarity(Rarity.UNCOMMON).durability(PrimordialPearlItem.MAX_DAMAGE));
 
-    public static final int GOGGLES_DURABILITY = 350;
+    public static final int GOGGLES_DURABILITY = 350 * TTMaterials.ARMOR_MULTIPLIER;
 
     public static final int GOGGLES_ENCHANTMENT_VALUE = 25;
 
     public static final ResourceKey<EquipmentAsset> GOGGLES_REVEALING_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, TTIds.rl("goggles_revealing"));
 
-    public static final DeferredItem<GogglesItem> GOGGLES_REVEALING = ITEMS.registerItem("goggles_revealing", GogglesItem::new,
-            props -> props.stacksTo(1).durability(GOGGLES_DURABILITY).enchantable(GOGGLES_ENCHANTMENT_VALUE).rarity(Rarity.RARE)
-                    .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).setAsset(GOGGLES_REVEALING_ASSET).build())
-                    .component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
-                    .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.ARMOR, new AttributeModifier(GOGGLES_REVEALING_ASSET.identifier(), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD)
-                            .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(GOGGLES_REVEALING_ASSET.identifier(), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD).build()));
+    public static final DeferredItem<GogglesItem> GOGGLES_REVEALING = ITEMS.registerItem("goggles_revealing", GogglesItem::new, props -> props.stacksTo(1).durability(GOGGLES_DURABILITY)
+            .enchantable(GOGGLES_ENCHANTMENT_VALUE).rarity(Rarity.RARE)
+            .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).setAsset(GOGGLES_REVEALING_ASSET).build())
+            .component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
+            .attributes(ItemAttributeModifiers.builder()
+                    .add(Attributes.ARMOR, new AttributeModifier(GOGGLES_REVEALING_ASSET.identifier(), TTMaterials.ARMOR_MULTIPLIER, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD)
+                    .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(GOGGLES_REVEALING_ASSET.identifier(), TTMaterials.ARMOR_MULTIPLIER, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.HEAD)
+                    .build()));
 
     public static final DeferredItem<FortressArmorItem> FORTRESS_HELM = ITEMS.registerItem("fortress_helm", FortressArmorItem::new,
             props -> props.humanoidArmor(TTMaterials.ARMOR_FORTRESS, ArmorType.HELMET).rarity(Rarity.RARE));

@@ -25,6 +25,8 @@ public final class TTMaterials {
     private static final float TOUGHNESS_LIGHT = 1.0F;
     private static final float TOUGHNESS_HEAVY = 2.0F;
     private static final float TOUGHNESS_FORTRESS = 3.0F;
+    /** Multiplier on every armor material's durability, armor points and toughness. */
+    public static final int ARMOR_MULTIPLIER = 2;
 
     public static final ToolMaterial TOOL_THAUMIUM = tool(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 500, 7.0F, 2.5F, 22, TTItemTags.INGOTS_THAUMIUM);
     public static final ToolMaterial TOOL_VOID = tool(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 150, 8.0F, 3.0F, 10, TTItemTags.INGOTS_VOID_METAL);
@@ -73,10 +75,11 @@ public final class TTMaterials {
     }
 
     private static Map<ArmorType, Integer> defense(int boots, int leggings, int chestplate, int helmet) {
-        return Map.of(ArmorType.BOOTS, boots, ArmorType.LEGGINGS, leggings, ArmorType.CHESTPLATE, chestplate, ArmorType.HELMET, helmet);
+        return Map.of(ArmorType.BOOTS, boots * ARMOR_MULTIPLIER, ArmorType.LEGGINGS, leggings * ARMOR_MULTIPLIER, ArmorType.CHESTPLATE, chestplate * ARMOR_MULTIPLIER, ArmorType.HELMET,
+                helmet * ARMOR_MULTIPLIER);
     }
 
     private static ArmorMaterial armor(int durability, Map<ArmorType, Integer> defense, int enchantability, Holder<SoundEvent> sound, float toughness, TagKey<Item> repair, ResourceKey<EquipmentAsset> asset) {
-        return new ArmorMaterial(durability, defense, enchantability, sound, toughness, NO_KNOCKBACK_RESISTANCE, repair, asset);
+        return new ArmorMaterial(durability * ARMOR_MULTIPLIER, defense, enchantability, sound, toughness * ARMOR_MULTIPLIER, NO_KNOCKBACK_RESISTANCE, repair, asset);
     }
 }
